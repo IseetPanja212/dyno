@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--quick", action="store_true", help="1 run, short and medium prompts only")
     r.add_argument("--skip-quality", action="store_true", help="speed only")
     r.add_argument("--out", type=Path, default=Path("showdown-results"), help="folder for the report (default showdown-results)")
-    r.add_argument("--title", default="Local Engine Showdown")
+    r.add_argument("--title", default="Dyno")
     args = ap.parse_args(argv)
 
     if args.cmd == "detect":

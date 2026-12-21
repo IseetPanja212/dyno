@@ -1,4 +1,4 @@
-# Local Engine Showdown
+# Dyno: a fair benchmark for local AI engines
 
 [![Tests](https://github.com/IseetPanja212/local-engine-showdown/actions/workflows/tests.yml/badge.svg)](https://github.com/IseetPanja212/local-engine-showdown/actions/workflows/tests.yml)
 
@@ -20,11 +20,11 @@ It writes a report you can open in any browser, plus CSV, JSON and Excel.
 
 New local engines make big speed claims. [Magnitude](https://github.com/magnitudedev/magnitude), for example, runs mixture-of-experts models bigger than your RAM by streaming experts from the SSD. Its published speeds come from its makers, and the benchmarks use 2-bit files without measuring whether answer quality holds up. Speed means little if the answers get worse, and a claim means little if nobody can repeat it. This tool tests both on your own hardware, with the same prompts for every engine.
 
-It pairs with [Model Fit Planner](https://github.com/IseetPanja212/model-fit-planner), which estimates how a model should run before you download it. This tool measures what actually happens.
+It pairs with [Headroom](https://github.com/IseetPanja212/model-fit-planner), which estimates how a model should run before you download it. This tool measures what actually happens.
 
 ## Windows app
 
-[Download Local Engine Showdown.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Local.Engine.Showdown.exe). Start LM Studio's server (and any other engines you want to compare), then double-click the app. It finds every engine that's running, asks two quick questions, runs the tests and opens the report in your browser. You don't need to install anything, Python included.
+[Download Dyno.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Dyno.exe). Start LM Studio's server (and any other engines you want to compare), then double-click the app. It finds every engine that's running, asks two quick questions, runs the tests and opens the report in your browser. You don't need to install anything, Python included.
 
 ## Use it from Python
 

@@ -1,4 +1,4 @@
-"""Local Engine Showdown for Windows: double-click to benchmark every local AI engine
+"""Dyno for Windows: double-click to benchmark every local AI engine
 running on this computer. Opens the report in your browser when it's done."""
 import os
 import subprocess
@@ -38,7 +38,7 @@ def app_dir() -> Path:
 
 
 def main(extra: dict | None = None) -> int:
-    print("Local Engine Showdown: the same prompts for every local AI engine\n")
+    print("Dyno: the same prompts for every local AI engine\n")
     print("Looking for LM Studio, Ollama, Magnitude and llama.cpp on this computer...")
     found = detect(extra)
     urls = {**client.KNOWN, **(extra or {})}
@@ -66,8 +66,8 @@ def main(extra: dict | None = None) -> int:
     full = ask("\nQuick test (about 3 minutes per engine) or full test (about 10)? Type F for full, or press Enter for quick: ").lower().startswith("f")
     print("\nClose other heavy apps for fairer numbers. Starting...\n")
     data = run_all(targets, runs=3 if full else 1, max_tokens=256, sizes=("short", "medium", "long") if full else ("short", "medium"), quality=True)
-    out = app_dir() / "Showdown results" / time.strftime("%Y-%m-%d %H%M")
-    paths = write_all(out, data, "Local Engine Showdown")
+    out = app_dir() / "Dyno results" / time.strftime("%Y-%m-%d %H%M")
+    paths = write_all(out, data, "Dyno")
     print("\nResults")
     for s in data["summary"]:
         speed = f"{s['gen_tps']:.1f} tok/s" if s["gen_tps"] else "no speed result"

@@ -153,7 +153,7 @@ class App(unittest.TestCase):
                         self.assertEqual(app.main({}), 1)
                     finally:
                         c.KNOWN.update(saved)
-                    reports = list(Path(d, "Showdown results").glob("*/report.html"))
+                    reports = list(Path(d, "Dyno results").glob("*/report.html"))
                     self.assertEqual(len(reports), 1)
                 finally:
                     os.chdir(cwd)

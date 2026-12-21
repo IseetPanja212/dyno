@@ -88,12 +88,12 @@ td small{{display:block;color:#6a7682;font-size:.76rem}} td.ok{{color:#2f7a55;fo
 <h2>Every question</h2><div class="card"><table><thead><tr><th>Question</th>{qhead}</tr></thead><tbody>{qrows}</tbody></table>
 <p class="fine">Each answer is checked by a fixed rule (a number, a word, a JSON shape, a word count), not by another AI, so the score is repeatable.</p></div>
 {f'<h2>Errors</h2><div class="card"><ul>{errs}</ul></div>' if errs else ''}
-<p class="fine">Made with Local Engine Showdown.</p>
+<p class="fine">Made with Dyno.</p>
 </main></body></html>"""
     path.write_text(doc, encoding="utf-8")
 
 
-def write_all(out_dir: Path, data: dict, title: str = "Local Engine Showdown") -> dict:
+def write_all(out_dir: Path, data: dict, title: str = "Dyno") -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = {"json": out_dir / "results.json", "csv": out_dir / "summary.csv", "html": out_dir / "report.html"}
     paths["json"].write_text(json.dumps(data, indent=2), encoding="utf-8")
