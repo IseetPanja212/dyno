@@ -1,0 +1,42 @@
+name: Windows app
+on:
+  push:
+    branches: [main]
+    paths: ["showdown/**", "app.py", ".github/workflows/windows-app.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests on Windows
+        run: |
+          pip install pyinstaller openpyxl psutil
+          python -m unittest discover -s tests -v
+      - name: Build
+        run: pyinstaller --onefile --console --name "Local Engine Showdown" app.py
+      - name: Try it on Windows (no engines here, so it should explain how to start one)
+        env:
+          NO_PAUSE: "1"
+          NO_OPEN: "1"
+        run: |
+          $out = & ".\dist\Local Engine Showdown.exe" | Out-String
+          Write-Output $out
+          if ($out -notmatch "None found") { exit 1 }
+          exit 0
+      - name: Publish the download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-app
+          name: Windows app
+          body: |
+            **Local Engine Showdown for Windows.** No install and no Python needed.
+            Start LM Studio's server (and Ollama or Magnitude if you want to compare them) with the same model loaded in each, then double-click `Local Engine Showdown.exe`. It finds them, asks two quick questions, runs the tests and opens the report in your browser. Results are saved in a "Showdown results" folder next to the app.
+            Windows may warn about an unrecognized app the first time. Click "More info", then "Run anyway". The app is built from this repository's code by GitHub Actions.
+          files: dist/Local Engine Showdown.exe
+          make_latest: true

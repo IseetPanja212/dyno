@@ -133,3 +133,29 @@ class Showdown(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class App(unittest.TestCase):
+    def test_double_click_flow(self):
+        import os
+        import app
+        os.environ["NO_PAUSE"] = os.environ["NO_OPEN"] = "1"
+        srv, url = serve(make_handler(tps=200, ttft=0.01, usage=True))
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                cwd = os.getcwd(); os.chdir(d)
+                try:
+                    # pretend only our fake engine is running; real ports are empty in tests
+                    import showdown.client as c
+                    saved = dict(c.KNOWN); c.KNOWN.clear()
+                    try:
+                        self.assertEqual(app.main({"Fake": url}), 0)
+                        self.assertEqual(app.main({}), 1)
+                    finally:
+                        c.KNOWN.update(saved)
+                    reports = list(Path(d, "Showdown results").glob("*/report.html"))
+                    self.assertEqual(len(reports), 1)
+                finally:
+                    os.chdir(cwd)
+        finally:
+            srv.shutdown()

@@ -22,7 +22,11 @@ New local engines make big speed claims. [Magnitude](https://github.com/magnitud
 
 It pairs with [Model Fit Planner](https://github.com/IseetPanja212/model-fit-planner), which estimates how a model should run before you download it. This tool measures what actually happens.
 
-## Use it
+## Windows app
+
+[Download Local Engine Showdown.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Local.Engine.Showdown.exe). Start LM Studio's server (and any other engines you want to compare), then double-click the app. It finds every engine that's running, asks two quick questions, runs the tests and opens the report in your browser. You don't need to install anything, Python included.
+
+## Use it from Python
 
 Python 3.10 or newer. No required packages. `pip install openpyxl psutil` adds Excel output and better memory readings on Windows and Mac.
 
