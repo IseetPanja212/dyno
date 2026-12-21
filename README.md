@@ -1,6 +1,6 @@
 # Local Engine Showdown
 
-[![Tests](https://github.com/IseetPanja212/Test---2/actions/workflows/tests.yml/badge.svg)](https://github.com/IseetPanja212/Test---2/actions/workflows/tests.yml)
+[![Tests](https://github.com/IseetPanja212/local-engine-showdown/actions/workflows/tests.yml/badge.svg)](https://github.com/IseetPanja212/local-engine-showdown/actions/workflows/tests.yml)
 
 A fair, repeatable benchmark for local AI engines. It sends the same prompts to LM Studio, Ollama, Magnitude or a llama.cpp server, and measures:
 
@@ -20,7 +20,7 @@ It writes a report you can open in any browser, plus CSV, JSON and Excel.
 
 New local engines make big speed claims. [Magnitude](https://github.com/magnitudedev/magnitude), for example, runs mixture-of-experts models bigger than your RAM by streaming experts from the SSD. Its published speeds come from its makers, and the benchmarks use 2-bit files without measuring whether answer quality holds up. Speed means little if the answers get worse, and a claim means little if nobody can repeat it. This tool tests both on your own hardware, with the same prompts for every engine.
 
-It pairs with [Model Fit Planner](https://github.com/IseetPanja212/Test-1), which estimates how a model should run before you download it. This tool measures what actually happens.
+It pairs with [Model Fit Planner](https://github.com/IseetPanja212/model-fit-planner), which estimates how a model should run before you download it. This tool measures what actually happens.
 
 ## Use it
 
