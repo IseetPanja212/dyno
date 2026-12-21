@@ -1,1 +1,78 @@
-# Test---2
+# Local Engine Showdown
+
+[![Tests](https://github.com/IseetPanja212/Test---2/actions/workflows/tests.yml/badge.svg)](https://github.com/IseetPanja212/Test---2/actions/workflows/tests.yml)
+
+A fair, repeatable benchmark for local AI engines. It sends the same prompts to LM Studio, Ollama, Magnitude or a llama.cpp server, and measures:
+
+- **Writing speed:** tokens per second once the reply starts
+- **Time to first token** for short, medium and long prompts, plus how fast each engine reads a long prompt
+- **Warm-up time:** how long the first request takes, including loading the model
+- **Peak video memory and RAM** while the test runs
+- **Answer quality** on 25 questions (math, reasoning, facts, code and following instructions), each checked by a fixed rule
+
+It writes a report you can open in any browser, plus CSV, JSON and Excel.
+
+![Example report, made with fake servers for the screenshot](docs/example-report.png)
+
+*The screenshot uses fake servers from the test suite, not real measurements.*
+
+## Why I built it
+
+New local engines make big speed claims. [Magnitude](https://github.com/magnitudedev/magnitude), for example, runs mixture-of-experts models bigger than your RAM by streaming experts from the SSD. Its published speeds come from its makers, and the benchmarks use 2-bit files without measuring whether answer quality holds up. Speed means little if the answers get worse, and a claim means little if nobody can repeat it. This tool tests both on your own hardware, with the same prompts for every engine.
+
+It pairs with [Model Fit Planner](https://github.com/IseetPanja212/Test-1), which estimates how a model should run before you download it. This tool measures what actually happens.
+
+## Use it
+
+Python 3.10 or newer. No required packages. `pip install openpyxl psutil` adds Excel output and better memory readings on Windows and Mac.
+
+```
+python -m showdown detect
+```
+lists the engines running on your computer and the models each one has loaded. Then:
+
+```
+python -m showdown run --auto --model qwen3-30b
+```
+tests every engine it found, using the model whose name contains `qwen3-30b` on each. Or name them yourself:
+
+```
+python -m showdown run ^
+  --target "LM Studio@qwen3-30b-a3b" ^
+  --target "Ollama@qwen3:30b-a3b" ^
+  --target "Magnitude=http://localhost:10100/v1@qwen3-30b-a3b"
+```
+
+| Option | What it does |
+| --- | --- |
+| `--runs N` | Runs per prompt size (default 3). The report uses the median. |
+| `--max-tokens N` | Reply length for the speed test (default 256) |
+| `--quick` | One run, short and medium prompts only |
+| `--skip-quality` | Speed only |
+| `--out FOLDER` | Where the report goes (default `showdown-results`) |
+
+Known engines and their default addresses: LM Studio `localhost:1234`, Ollama `localhost:11434`, Magnitude `localhost:10100`, llama.cpp server `localhost:8080`.
+
+## Making the comparison fair
+
+- Test the **same model file** in each engine where you can. LM Studio and Magnitude both read GGUF files, so you can point them at the same download. Ollama keeps its own copies, so match the quantization.
+- Load one model at a time and close other heavy apps. Peak memory is measured for the whole computer.
+- Every request uses temperature 0 and a fixed seed, and the speed prompts are identical across engines.
+- Speed is measured from the first token to the last, so prompt reading is reported separately and doesn't blur the writing speed.
+- If an engine doesn't report token counts, the tool counts streamed pieces instead, which are usually one token each. The JSON results mark when that happened.
+
+## How quality is scored
+
+Every question has an answer a rule can check: a number, a single word, an exact string, a JSON shape, a word count. There's no AI judge, so the same answers always get the same score, and anyone can read `showdown/quality.py` to see what counts as right. Reasoning models' thinking is stripped before grading. The report shows every answer next to its pass or fail.
+
+## Tests
+
+```
+python -m unittest discover -s tests -v
+```
+
+The tests start fake servers that stream at known speeds, with and without token counts, some giving right answers and some wrong ones wrapped in reasoning tags. They check that the measured speed and time to first token match what the servers were set to, that every question's rule accepts a right answer and rejects a wrong one, and that every report format is written correctly. They run on every push.
+
+## License
+
+MIT. Built by [Iseet Panja](https://www.linkedin.com/in/iseetpanja/).

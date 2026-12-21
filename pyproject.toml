@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-engine-showdown"
+version = "1.0.0"
+description = "Benchmark local AI engines (LM Studio, Ollama, Magnitude, llama.cpp) on the same prompts: speed, time to first token, memory and graded answer quality"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Iseet Panja" }]
+dependencies = []
+
+[project.optional-dependencies]
+full = ["openpyxl>=3.1", "psutil>=5.9"]
+
+[project.scripts]
+showdown = "showdown.cli:main"
+
+[tool.setuptools]
+packages = ["showdown"]
