@@ -37,10 +37,7 @@ python -m showdown run --auto --model qwen3-30b
 tests every engine it found, using the model whose name contains `qwen3-30b` on each. Or name them yourself:
 
 ```
-python -m showdown run ^
-  --target "LM Studio@qwen3-30b-a3b" ^
-  --target "Ollama@qwen3:30b-a3b" ^
-  --target "Magnitude=http://localhost:10100/v1@qwen3-30b-a3b"
+python -m showdown run --target "LM Studio@qwen3-30b-a3b" --target "Ollama@qwen3:30b-a3b" --target "Magnitude@qwen3-30b-a3b"
 ```
 
 | Option | What it does |
@@ -51,7 +48,7 @@ python -m showdown run ^
 | `--skip-quality` | Speed only |
 | `--out FOLDER` | Where the report goes (default `showdown-results`) |
 
-Known engines and their default addresses: LM Studio `localhost:1234`, Ollama `localhost:11434`, Magnitude `localhost:10100`, llama.cpp server `localhost:8080`.
+Known engines and their default addresses: LM Studio `localhost:1234`, Ollama `localhost:11434`, Magnitude `localhost:10100`, llama.cpp server `localhost:8080`. If yours runs elsewhere, use `Name=http://host:port/v1@model`.
 
 ## Making the comparison fair
 
