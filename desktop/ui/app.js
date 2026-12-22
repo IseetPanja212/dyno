@@ -242,5 +242,5 @@ async function start() {
 // Start once Python's side is really there, however long that takes, and try again if the first call fails
 (function boot() {
   if (inApp && !bridge()) { setTimeout(boot, 50); return; }
-  start().then(() => { window.appReady = true; }).catch((e) => { console.error(e); start.done = false; setTimeout(boot, 500); });
+  start().then(() => { window.appReady = true; window.appReadyAt = Date.now(); }).catch((e) => { console.error(e); start.done = false; setTimeout(boot, 500); });
 })();

@@ -50,8 +50,8 @@ jobs:
           DYNO_LOG: ${{ runner.temp }}\smoke-test.txt
           DYNO_OUT: ${{ runner.temp }}\runs
         run: |
-          # One try only: a slow or stuck launch here is a slow or stuck launch for people too
-          for ($try = 1; $try -le 1; $try++) {
+          # Two launches, and both must pass: the first on a fresh PC, the second like every one after it
+          for ($try = 1; $try -le 2; $try++) {
             Remove-Item $env:DYNO_LOG -ErrorAction SilentlyContinue
             $env:LAUNCHED_AT = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
             $p = Start-Process -FilePath ".\dist\Dyno.exe" -ArgumentList "--smoke-test" -PassThru
@@ -60,13 +60,13 @@ jobs:
             Start-Sleep -Seconds 2
             Write-Host "Try $try"
             if (Test-Path $env:DYNO_LOG) { Get-Content $env:DYNO_LOG } else { Write-Host "No log written" }
-            if ($done -and $p.ExitCode -eq 0) { exit 0 }
+            if (-not $done -or $p.ExitCode -ne 0) { $bad = $true }
             if (-not $done) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
             Get-Process Dyno, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
             Start-Sleep -Seconds 3
           }
-          Write-Host "The window was slow, stuck or wrong. See the log above."
-          exit 1
+          if ($bad) { Write-Host "The window was slow, stuck or wrong. See the log above."; exit 1 }
+          exit 0
       - name: Publish the download
         uses: softprops/action-gh-release@v2
         with:
