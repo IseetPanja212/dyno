@@ -50,3 +50,17 @@ jobs:
         run: |
           node tools/make_answers.mjs /tmp/gguf-samples
           git diff --exit-code tests/planner-answers.json
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install gguf numpy playwright && playwright install --with-deps --no-shell chromium
+      - run: python tools/build_extension.py --check
+      - run: python tools/make_samples.py /tmp/gguf-samples
+      - run: python tests/e2e_extension.py
+      - name: It works on the real Hugging Face
+        continue-on-error: true
+        run: python tests/live_extension.py

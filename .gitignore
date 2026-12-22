@@ -5,3 +5,4 @@ __pycache__/
 desktop/build/
 desktop/dist/
 showdown-results/
+dyno-extension.zip
