@@ -55,6 +55,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -86,7 +87,7 @@
    ],
    "next": [
     "Start a second engine with the same model, or add another model, to compare.",
-    "Open Headroom to see which other models fit your graphics card before you download them."
+    "Use Predict to see how another model would run before you download it."
    ]
   }
  },
@@ -146,6 +147,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -204,6 +206,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -253,7 +256,7 @@
     }
    ],
    "next": [
-    "Open Headroom to see which other models fit your graphics card before you download them."
+    "Use Predict to see how another model would run before you download it."
    ]
   }
  },
@@ -313,6 +316,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -371,6 +375,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -429,6 +434,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -495,7 +501,7 @@
     }
    ],
    "next": [
-    "Open Headroom to see which other models fit your graphics card before you download them."
+    "Use Predict to see how another model would run before you download it."
    ]
   }
  },
@@ -555,6 +561,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -613,6 +620,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -671,6 +679,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -729,6 +738,7 @@
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
     "errors": [],
+    "guess": null,
     "quant": "Q4_K_M",
     "gpu_share": null,
     "wait": null,
@@ -813,8 +823,918 @@
    ],
    "next": [
     "These are different models, so answers right matters as much as speed.",
-    "Open Headroom to see which other models fit your graphics card before you download them."
+    "Use Predict to see how another model would run before you download it."
    ]
   }
+ },
+ "predict": {
+  "setup": {
+   "hw": {
+    "vramGB": 12,
+    "ramGB": 32,
+    "gpuBW": 672,
+    "ramBW": 89.6,
+    "pcieBW": 16,
+    "ssdBW": 7,
+    "ctx": 8192,
+    "reuse": "typical",
+    "vramReserveGB": 1.0,
+    "ramReserveGB": 6
+   },
+   "found": {
+    "vramGB": 12,
+    "gpuBW": 672,
+    "ramGB": 32,
+    "ramBW": 89.6
+   },
+   "changed": [],
+   "gpu": {
+    "name": "RTX 5070 Ti Laptop GPU",
+    "total_gb": 12
+   },
+   "learned": {
+    "tests": 5,
+    "on": true,
+    "plain_off": 24,
+    "learned_off": 6,
+    "need": 0,
+    "odd": 0,
+    "points": [
+     {
+      "name": "Qwen3 8B in LM Studio",
+      "measured": 39.0,
+      "guess": 47.6,
+      "learned": 39.7
+     },
+     {
+      "name": "Gemma 3 12B in LM Studio",
+      "measured": 47.4,
+      "guess": 55.2,
+      "learned": 45.9
+     },
+     {
+      "name": "Llama 3.1 8B in Ollama",
+      "measured": 65.2,
+      "guess": 81.5,
+      "learned": 67.8
+     },
+     {
+      "name": "Qwen3 32B in Ollama",
+      "measured": 2.9,
+      "guess": 3.9,
+      "learned": 2.9
+     },
+     {
+      "name": "Qwen3 14B Instruct in LM Studio",
+      "measured": 38.3,
+      "guess": 45.6,
+      "learned": 38.0
+     }
+    ]
+   },
+   "files": [
+    {
+     "name": "Qwen3-14B-Instruct-Q4_K_M",
+     "path": "C:\\models\\0",
+     "bytes": 9019431321,
+     "source": "LM Studio",
+     "quant": "Q4_K_M"
+    },
+    {
+     "name": "Qwen3-30B-A3B-Q4_K_M",
+     "path": "C:\\models\\1",
+     "bytes": 18575733555,
+     "source": "LM Studio",
+     "quant": "Q4_K_M"
+    },
+    {
+     "name": "qwen3:32b",
+     "path": "C:\\models\\2",
+     "bytes": 20186346291,
+     "source": "Ollama",
+     "quant": ""
+    }
+   ],
+   "options": {
+    "gpus": [
+     [
+      "RTX 5090 Laptop (24 GB)",
+      24,
+      896
+     ],
+     [
+      "RTX 5080 Laptop (16 GB)",
+      16,
+      896
+     ],
+     [
+      "RTX 5070 Ti Laptop (12 GB)",
+      12,
+      672
+     ],
+     [
+      "RTX 5070 Laptop (8 GB)",
+      8,
+      384
+     ],
+     [
+      "RTX 5060 Laptop (8 GB)",
+      8,
+      384
+     ],
+     [
+      "RTX 4090 Laptop (16 GB)",
+      16,
+      576
+     ],
+     [
+      "RTX 4080 Laptop (12 GB)",
+      12,
+      432
+     ],
+     [
+      "RTX 4070 Laptop (8 GB)",
+      8,
+      256
+     ],
+     [
+      "RTX 4060 Laptop (8 GB)",
+      8,
+      256
+     ],
+     [
+      "RTX 4050 Laptop (6 GB)",
+      6,
+      192
+     ],
+     [
+      "RTX 3060 Laptop (6 GB)",
+      6,
+      336
+     ],
+     [
+      "RTX 5090 (32 GB)",
+      32,
+      1792
+     ],
+     [
+      "RTX 5080 (16 GB)",
+      16,
+      960
+     ],
+     [
+      "RTX 5070 Ti (16 GB)",
+      16,
+      896
+     ],
+     [
+      "RTX 5070 (12 GB)",
+      12,
+      672
+     ],
+     [
+      "RTX 4090 (24 GB)",
+      24,
+      1008
+     ],
+     [
+      "RTX 4080 (16 GB)",
+      16,
+      717
+     ],
+     [
+      "RTX 4070 Ti (12 GB)",
+      12,
+      504
+     ],
+     [
+      "RTX 4070 (12 GB)",
+      12,
+      504
+     ],
+     [
+      "RTX 4060 (8 GB)",
+      8,
+      272
+     ],
+     [
+      "RTX 3090 (24 GB)",
+      24,
+      936
+     ],
+     [
+      "RTX 3080 (10 GB)",
+      10,
+      760
+     ],
+     [
+      "RTX 3070 (8 GB)",
+      8,
+      448
+     ],
+     [
+      "RTX 3060 (12 GB)",
+      12,
+      360
+     ],
+     [
+      "No graphics card (CPU only)",
+      0,
+      1
+     ],
+     [
+      "Other (type your own)",
+      null,
+      null
+     ]
+    ],
+    "rams": [
+     [
+      "DDR5-6400, two sticks",
+      102.4
+     ],
+     [
+      "DDR5-5600, two sticks",
+      89.6
+     ],
+     [
+      "DDR5-4800, two sticks",
+      76.8
+     ],
+     [
+      "DDR5-5600, one stick",
+      44.8
+     ],
+     [
+      "DDR4-3200, two sticks",
+      51.2
+     ],
+     [
+      "DDR4-3200, one stick",
+      25.6
+     ]
+    ],
+    "ssds": [
+     [
+      "PCIe 5.0 NVMe",
+      12
+     ],
+     [
+      "PCIe 4.0 NVMe",
+      7
+     ],
+     [
+      "PCIe 3.0 NVMe",
+      3.5
+     ],
+     [
+      "SATA SSD",
+      0.55
+     ],
+     [
+      "Hard drive",
+      0.15
+     ]
+    ],
+    "ctx": [
+     2048,
+     4096,
+     8192,
+     16384,
+     32768,
+     65536,
+     131072
+    ],
+    "quants": [
+     [
+      "Q8_0",
+      8.5
+     ],
+     [
+      "Q6_K",
+      6.56
+     ],
+     [
+      "Q5_K_M",
+      5.69
+     ],
+     [
+      "Q4_K_M",
+      4.89
+     ],
+     [
+      "IQ4_XS",
+      4.25
+     ],
+     [
+      "Q3_K_M",
+      3.91
+     ],
+     [
+      "IQ3_XXS",
+      3.06
+     ],
+     [
+      "Q2_K",
+      2.96
+     ],
+     [
+      "IQ2_XXS",
+      2.06
+     ],
+     [
+      "IQ1_M",
+      1.75
+     ]
+    ]
+   }
+  },
+  "guesses": [
+   {
+    "model": {
+     "name": "Qwen3 14B Instruct",
+     "arch": "qwen3",
+     "quant": "Q4_K_M",
+     "weightBytes": 9046500000.0,
+     "expertBytes": 0.0,
+     "embedBytes": 0,
+     "bitsPerWeight": 4.89,
+     "moe": false,
+     "expertCount": 0,
+     "expertUsed": 0,
+     "layers": 40,
+     "kvPerToken": 163840,
+     "contextLength": 40960,
+     "params": 14800000000.0,
+     "manual": false
+    },
+    "ways": [
+     {
+      "key": "gpu",
+      "label": "All on the GPU",
+      "engines": "LM Studio, Ollama, llama.cpp, Magnitude",
+      "ok": "yes",
+      "place": {
+       "vram": 10388700000.0,
+       "ram": 0,
+       "ssd": 0
+      },
+      "note": "Fastest option. The whole model and its context fit in video memory.",
+      "tps": [
+       33.7924,
+       42.7622
+      ]
+     },
+     {
+      "key": "layers",
+      "label": "Split by layer (GPU + CPU)",
+      "engines": "LM Studio \"GPU offload\", Ollama, llama.cpp -ngl",
+      "ok": "yes",
+      "place": {
+       "vram": 10388700000.0,
+       "ram": 0.0,
+       "ssd": 0.0
+      },
+      "note": "Everything fits on the GPU, so this is the same as the row above.",
+      "tps": [
+       33.7924,
+       42.7622
+      ]
+     }
+    ],
+    "best": "gpu",
+    "sizes": [
+     {
+      "name": "Q8_0",
+      "bpw": 8.5,
+      "bytes": 15725000000.0,
+      "tps": [
+       4.2469,
+       5.6322
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q6_K",
+      "bpw": 6.56,
+      "bytes": 12136000000.0,
+      "tps": [
+       10.266,
+       13.2842
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q5_K_M",
+      "bpw": 5.69,
+      "bytes": 10526500000.0,
+      "tps": [
+       27.73,
+       35.0949
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q4_K_M",
+      "bpw": 4.89,
+      "bytes": 9046500000.0,
+      "tps": [
+       33.7924,
+       42.7622
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ4_XS",
+      "bpw": 4.25,
+      "bytes": 7862500000.0,
+      "tps": [
+       38.4722,
+       48.5956
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "Q3_K_M",
+      "bpw": 3.91,
+      "bytes": 7233500000.0,
+      "tps": [
+       41.5058,
+       52.4223
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ3_XXS",
+      "bpw": 3.06,
+      "bytes": 5661000000.0,
+      "tps": [
+       51.5915,
+       65.4195
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "Q2_K",
+      "bpw": 2.96,
+      "bytes": 5476000000.0,
+      "tps": [
+       53.0993,
+       67.3998
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ2_XXS",
+      "bpw": 2.06,
+      "bytes": 3811000000.0,
+      "tps": [
+       71.8843,
+       92.8865
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ1_M",
+      "bpw": 1.75,
+      "bytes": 3237500000.0,
+      "tps": [
+       81.7829,
+       106.914
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     }
+    ],
+    "kv": 1342177280,
+    "active": 9046500000.0,
+    "maxContext": 72089,
+    "ctx": 8192,
+    "room": {
+     "vram": 11811200000.0,
+     "ram": 27917287424
+    },
+    "words": {
+     "answer": "yes",
+     "headline": "Yes, with 1.3 GB of graphics memory to spare.",
+     "line": "Expect 34 to 43 tokens a second, faster than you can read.",
+     "tips": [
+      "The context can go up to about 16,000 tokens and still fit."
+     ]
+    },
+    "source": {
+     "kind": "file",
+     "path": "C:\\models\\0"
+    }
+   },
+   {
+    "model": {
+     "name": "Qwen3 30B A3B",
+     "arch": "qwen3moe",
+     "quant": "Q4_K_M",
+     "weightBytes": 18643100000.0,
+     "expertBytes": 17734400000.0,
+     "embedBytes": 0,
+     "bitsPerWeight": 4.89,
+     "moe": true,
+     "expertCount": 128,
+     "expertUsed": 8.0,
+     "layers": 48,
+     "kvPerToken": 196608,
+     "contextLength": 262144,
+     "params": 30500000000.0,
+     "manual": false
+    },
+    "ways": [
+     {
+      "key": "gpu",
+      "label": "All on the GPU",
+      "engines": "LM Studio, Ollama, llama.cpp, Magnitude",
+      "ok": "no",
+      "place": {
+       "vram": 20253700000.0,
+       "ram": 0,
+       "ssd": 0
+      },
+      "note": "Needs 18.9 GB of video memory, you have 11.0 GB free.",
+      "tps": null
+     },
+     {
+      "key": "layers",
+      "label": "Split by layer (GPU + CPU)",
+      "engines": "LM Studio \"GPU offload\", Ollama, llama.cpp -ngl",
+      "ok": "yes",
+      "place": {
+       "vram": 11811200000.0,
+       "ram": 8442580000.0,
+       "ssd": 0.0
+      },
+      "note": "55% of the model on the GPU, the rest computed by the CPU.",
+      "tps": [
+       22.1167,
+       34.7232
+      ]
+     },
+     {
+      "key": "cpumoe",
+      "label": "Experts on the CPU",
+      "engines": "llama.cpp --n-cpu-moe, LM Studio \"offload experts\"",
+      "ok": "yes",
+      "place": {
+       "vram": 11811200000.0,
+       "ram": 8442580000.0,
+       "ssd": 0.0
+      },
+      "note": "Shared weights on the GPU, 48% of experts computed by the CPU from RAM.",
+      "tps": [
+       33.2605,
+       51.1402
+      ]
+     },
+     {
+      "key": "stream",
+      "label": "Stream experts (GPU, RAM, SSD)",
+      "engines": "Magnitude",
+      "ok": "yes",
+      "place": {
+       "vram": 11811200000.0,
+       "ram": 8442580000.0,
+       "ssd": 0.0
+      },
+      "note": "About 68% of expert reads hit video memory, 32% come from RAM and 0% from the SSD.",
+      "tps": [
+       19.2615,
+       33.6054
+      ]
+     }
+    ],
+    "best": "cpumoe",
+    "sizes": [
+     {
+      "name": "Q8_0",
+      "bpw": 8.5,
+      "bytes": 32406200000.0,
+      "tps": [
+       15.1329,
+       22.2107
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "Q6_K",
+      "bpw": 6.56,
+      "bytes": 25010000000.0,
+      "tps": [
+       21.3181,
+       32.0147
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "Q5_K_M",
+      "bpw": 5.69,
+      "bytes": 21693100000.0,
+      "tps": [
+       26.1878,
+       39.804
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "Q4_K_M",
+      "bpw": 4.89,
+      "bytes": 18643100000.0,
+      "tps": [
+       33.2605,
+       51.1402
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ4_XS",
+      "bpw": 4.25,
+      "bytes": 16203100000.0,
+      "tps": [
+       42.597,
+       66.0394
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "Q3_K_M",
+      "bpw": 3.91,
+      "bytes": 14906900000.0,
+      "tps": [
+       50.1788,
+       78.0225
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ3_XXS",
+      "bpw": 3.06,
+      "bytes": 11666200000.0,
+      "tps": [
+       92.3945,
+       141.778
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "Q2_K",
+      "bpw": 2.96,
+      "bytes": 11285000000.0,
+      "tps": [
+       102.963,
+       156.852
+      ],
+      "way": "cpumoe",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ2_XXS",
+      "bpw": 2.06,
+      "bytes": 7853750000.0,
+      "tps": [
+       175.098,
+       264.99
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ1_M",
+      "bpw": 1.75,
+      "bytes": 6671880000.0,
+      "tps": [
+       187.189,
+       289.438
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     }
+    ],
+    "kv": 1610612736,
+    "active": 2017130000.0,
+    "maxContext": 55452,
+    "ctx": 8192,
+    "room": {
+     "vram": 11811200000.0,
+     "ram": 27917287424
+    },
+    "words": {
+     "answer": "partly",
+     "headline": "Yes, but it's 7.9 GB too big for the graphics card alone.",
+     "line": "Expect 33 to 51 tokens a second, faster than you can read. The rarely used parts sit in ordinary memory.",
+     "tips": [
+      "Turn on \"offload experts\" (or --n-cpu-moe in llama.cpp). Without it, this model runs slower than shown.",
+      "The IQ2_XXS version (7.3 GB) fits entirely on the card: 175 to 265 tokens a second. Below about 3 bits, answers get noticeably worse."
+     ]
+    },
+    "source": {
+     "kind": "file",
+     "path": "C:\\models\\1"
+    }
+   },
+   {
+    "model": {
+     "name": "Qwen3 32B",
+     "arch": "qwen3",
+     "quant": "Q4_K_M",
+     "weightBytes": 20049000000.0,
+     "expertBytes": 0.0,
+     "embedBytes": 0,
+     "bitsPerWeight": 4.89,
+     "moe": false,
+     "expertCount": 0,
+     "expertUsed": 0,
+     "layers": 64,
+     "kvPerToken": 262144,
+     "contextLength": 40960,
+     "params": 32800000000.0,
+     "manual": false
+    },
+    "ways": [
+     {
+      "key": "gpu",
+      "label": "All on the GPU",
+      "engines": "LM Studio, Ollama, llama.cpp, Magnitude",
+      "ok": "no",
+      "place": {
+       "vram": 22196500000.0,
+       "ram": 0,
+       "ssd": 0
+      },
+      "note": "Needs 20.7 GB of video memory, you have 11.0 GB free.",
+      "tps": null
+     },
+     {
+      "key": "layers",
+      "label": "Split by layer (GPU + CPU)",
+      "engines": "LM Studio \"GPU offload\", Ollama, llama.cpp -ngl",
+      "ok": "yes",
+      "place": {
+       "vram": 11811200000.0,
+       "ram": 10385300000.0,
+       "ssd": 0.0
+      },
+      "note": "48% of the model on the GPU, the rest computed by the CPU.",
+      "tps": [
+       2.31496,
+       3.10169
+      ]
+     }
+    ],
+    "best": "layers",
+    "sizes": [
+     {
+      "name": "Q8_0",
+      "bpw": 8.5,
+      "bytes": 34850000000.0,
+      "tps": [
+       0.992706,
+       1.35739
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q6_K",
+      "bpw": 6.56,
+      "bytes": 26896000000.0,
+      "tps": [
+       1.43537,
+       1.94043
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q5_K_M",
+      "bpw": 5.69,
+      "bytes": 23329000000.0,
+      "tps": [
+       1.79052,
+       2.40905
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q4_K_M",
+      "bpw": 4.89,
+      "bytes": 20049000000.0,
+      "tps": [
+       2.31496,
+       3.10169
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ4_XS",
+      "bpw": 4.25,
+      "bytes": 17425000000.0,
+      "tps": [
+       3.02084,
+       4.0332
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q3_K_M",
+      "bpw": 3.91,
+      "bytes": 16031000000.0,
+      "tps": [
+       3.60406,
+       4.80082
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ3_XXS",
+      "bpw": 3.06,
+      "bytes": 12546000000.0,
+      "tps": [
+       6.97092,
+       9.17069
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "Q2_K",
+      "bpw": 2.96,
+      "bytes": 12136000000.0,
+      "tps": [
+       7.8336,
+       10.2714
+      ],
+      "way": "layers",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ2_XXS",
+      "bpw": 2.06,
+      "bytes": 8446000000.0,
+      "tps": [
+       34.3915,
+       43.4703
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     },
+     {
+      "name": "IQ1_M",
+      "bpw": 1.75,
+      "bytes": 7175000000.0,
+      "tps": [
+       39.635,
+       50.061
+      ],
+      "way": "gpu",
+      "ok": "yes"
+     }
+    ],
+    "kv": 2147483648,
+    "active": 20049000000.0,
+    "maxContext": 45056,
+    "ctx": 8192,
+    "room": {
+     "vram": 11811200000.0,
+     "ram": 27917287424
+    },
+    "words": {
+     "answer": "partly",
+     "headline": "Yes, but it's 9.7 GB too big for the graphics card alone.",
+     "line": "Expect 2.3 to 3.1 tokens a second, slower than you read. The part that doesn't fit runs on the processor, which slows the whole thing down.",
+     "tips": [
+      "The IQ2_XXS version (7.9 GB) fits entirely on the card: 34 to 43 tokens a second. Below about 3 bits, answers get noticeably worse."
+     ]
+    },
+    "source": {
+     "kind": "file",
+     "path": "C:\\models\\2"
+    }
+   }
+  ]
  }
 }

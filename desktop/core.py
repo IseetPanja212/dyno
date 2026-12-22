@@ -11,6 +11,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -18,13 +19,13 @@ from pathlib import Path
 HERE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 sys.path.append(str(HERE.parent))  # the showdown package in this repo
 
-from showdown import bench, client, monitor  # noqa: E402
+from showdown import bench, client, computer, library, monitor, plan, predict  # noqa: E402
+from showdown.learn import Learner  # noqa: E402
 from showdown.quality import CATEGORIES, QUESTIONS  # noqa: E402
 from showdown.report import write_all  # noqa: E402
 
 MODES = {"quick": {"runs": 1, "sizes": ("short", "medium")}, "full": {"runs": 3, "sizes": ("short", "medium", "long")}}
 MAX_BENCH = 4
-HEADROOM = "https://iseetpanja212.github.io/headroom/"
 SIZE_NAMES = {"short": "Short question", "medium": "Medium summary", "long": "Long document"}
 
 
@@ -49,6 +50,18 @@ def settings() -> dict:
 
 def save_settings(s: dict) -> None:
     (data_dir() / "settings.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
+
+
+_saving = threading.Lock()
+
+
+def update_settings(**changes) -> dict:
+    """Changes some settings and keeps the rest, even when two calls from the window arrive together."""
+    with _saving:
+        s = settings()
+        s.update(changes)
+        save_settings(s)
+        return s
 
 
 def listening(url: str, wait: float = 0.4) -> bool:
@@ -78,16 +91,84 @@ def detect() -> list[dict]:
 
 
 def gpu_info() -> dict | None:
-    exe = shutil.which("nvidia-smi")
-    if not exe:
-        return None
-    try:
-        out = subprocess.run([exe, "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"], capture_output=True, text=True,
-                             timeout=5, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip().splitlines()
-        name, total = out[0].rsplit(",", 1)
-        return {"name": name.strip().replace("NVIDIA GeForce ", ""), "total_gb": round(float(total) / 1024, 1)}
-    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
-        return None
+    return computer.gpu()
+
+
+# ---------- this computer, for predictions
+RAMS = [["DDR5-6400, two sticks", 102.4], ["DDR5-5600, two sticks", 89.6], ["DDR5-4800, two sticks", 76.8], ["DDR5-5600, one stick", 44.8], ["DDR4-3200, two sticks", 51.2], ["DDR4-3200, one stick", 25.6]]
+SSDS = [["PCIe 5.0 NVMe", 12], ["PCIe 4.0 NVMe", 7], ["PCIe 3.0 NVMe", 3.5], ["SATA SSD", 0.55], ["Hard drive", 0.15]]
+CTX = [2048, 4096, 8192, 16384, 32768, 65536, 131072]
+LIMITS = {"vramGB": (0, 1000), "gpuBW": (1, 10000), "ramGB": (1, 4096), "ramBW": (1, 2000), "ssdBW": (0.05, 50), "ctx": (512, 2_000_000)}
+
+
+def look_at_computer(gpu: dict | None = None) -> dict:
+    """What can be read from this computer, as planner settings. Memory speed takes a second or two to look up, so it's kept."""
+    gpu = gpu if gpu is not None else gpu_info()
+    found = {"vramGB": 0, "gpuBW": 1}
+    if gpu:
+        found = {"vramGB": gpu["total_gb"], **({"gpuBW": gpu["speed"]} if gpu.get("speed") else {}), **({"pcieBW": gpu["link"]} if gpu.get("link") else {})}
+    ram = computer.ram_gb()
+    if ram:
+        found["ramGB"] = ram
+        kept = settings().get("ram_speed") or {}
+        if kept.get("ram") != ram:
+            kept = {"ram": ram, **(computer.ram_speed() or {})}
+            if kept.get("speed"):
+                update_settings(ram_speed=kept)
+        if kept.get("speed"):
+            found["ramBW"] = kept["speed"]
+    return found
+
+
+def hardware(found: dict, s: dict | None = None) -> dict:
+    """Planner settings: what the person typed, then what was found, then a typical PC."""
+    mine = (settings() if s is None else s).get("hw") or {}
+    return {**plan.DEFAULT_HW, **found, **clean_hw(mine)}
+
+
+def clean_hw(patch: dict) -> dict:
+    out = {}
+    for k, v in (patch or {}).items():
+        if k == "reuse" and v in plan.REUSE:
+            out[k] = v
+        elif k in LIMITS:
+            try:
+                out[k] = max(LIMITS[k][0], min(LIMITS[k][1], float(v)))
+            except (TypeError, ValueError):
+                continue
+            if k == "ctx":
+                out[k] = int(out[k])
+    return out
+
+
+def finished_tests(hw: dict, gpu: str, skip: str = "") -> list[dict]:
+    """Every saved test of a known file on this graphics card, for learning from. Oldest first."""
+    out = []
+    for f in sorted(runs_dir().glob("*/results.json"), key=lambda p: p.parent.name)[-200:]:
+        if str(f.parent) == skip:
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            out += [t for r, s in zip(d["results"], d["summary"]) if (t := predict.test_from(r, s.get("gen_tps"), hw, gpu))]
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return out
+
+
+def name_files(data: dict, targets: list[dict], files: list[dict], hw: dict, gpu: str) -> None:
+    """Notes which file each engine ran and how the result compares with the guess, so later guesses can learn from it."""
+    learner = Learner(finished_tests(hw, gpu))
+    for res, s, t in zip(data["results"], data["summary"], targets):
+        f = library.match(res["name"], res["model"], files, res.get("quant") or "", t["url"])
+        if not f:
+            continue
+        try:
+            m = library.open_model(f["path"])
+        except (OSError, ValueError):
+            continue
+        res["file"] = {k: m[k] for k in predict.KEEP}
+        res["gpu"] = gpu
+        res["guess"] = predict.compare(predict.test_from(res, s.get("gen_tps"), hw, gpu), learner)
 
 
 def view(data: dict, folder: str = "", gpu_total_gb: float | None = None) -> dict:
@@ -106,7 +187,7 @@ def view(data: dict, folder: str = "", gpu_total_gb: float | None = None) -> dic
             "by_topic": {c: [sum(x["passed"] for x in q if x["category"] == c), sum(x["category"] == c for x in q)] for c in CATEGORIES},
             "gpu_peak_gb": round(s["gpu_peak_mib"] / 1024, 1) if s.get("gpu_peak_mib") else None,
             "noise_pct": noise if (data.get("settings", {}).get("runs", 1) > 1) else None,
-            "errors": res.get("errors", []),
+            "errors": res.get("errors", []), "guess": res.get("guess"),
             "quant": s.get("quant") or "", "gpu_share": s.get("gpu_share"), "wait": s.get("wait_s"), "ran_out": s.get("ran_out") or 0,
             # graphics memory something else was holding when this one started
             "crowded_gb": round((s["gpu_start_mib"] - min(starts)) / 1024, 1) if starts and s.get("gpu_start_mib") else 0,
@@ -205,8 +286,20 @@ def explain(v: dict, gpu_total_gb: float | None = None) -> dict:
         if e.get("ran_out"):
             lines.append(f"{nm[id(e)]} ran out of room while thinking on {e['ran_out']} question{'s' if e['ran_out'] > 1 else ''}, which count as wrong.")
 
-    # anything that makes this an unfair comparison
+    # how the result compares with what Dyno guessed for the same file
     fair = []
+    for e in rank:
+        g = e.get("guess")
+        if not g:
+            continue
+        about = f"{g['low']:.0f} to {g['high']:.0f}"
+        if g.get("odd") == "slow":
+            fair.append(f"{nm[id(e)]} wrote {e['gen_tps']:g} tokens a second, but this file should reach {about} on this computer. Check that GPU offload is turned all the way up and nothing else is using the graphics card.")
+        elif g["verdict"] == "inside":
+            lines.append(f"Dyno guessed {about} tokens a second for {nm[id(e)]}, and it did {e['gen_tps']:g}.")
+        else:
+            lines.append(f"{nm[id(e)]} did {e['gen_tps']:g} tokens a second, {'less' if g['verdict'] == 'below' else 'more'} than the {about} Dyno guessed. The next guess takes this into account.")
+    # anything that makes this an unfair comparison
     quants = {e["quant"].upper() for e in es if e.get("quant")}
     if len(quants) > 1:
         fair.append("Not like for like: " + ", ".join(f"{nm[id(e)]} ran {e['quant']}" for e in es if e.get("quant")) + ". A smaller file runs faster and can be less accurate.")
@@ -246,7 +339,7 @@ def explain(v: dict, gpu_total_gb: float | None = None) -> dict:
         })
 
     if best["gen_tps"] < 12:
-        nxt.append("Try a smaller version of this model, like a Q4 file instead of Q8, or fewer parameters. Headroom shows what fits your graphics card.")
+        nxt.append("Try a smaller version of this model, like a Q4 file instead of Q8, or fewer parameters. Predict shows which sizes fit your graphics card.")
     full = [e for e in es if gpu_total_gb and e["gpu_peak_gb"] and e["gpu_peak_gb"] > 0.9 * gpu_total_gb]
     if full:
         nxt.append(f"The model nearly fills your {gpu_total_gb:g} GB of graphics memory. A smaller version leaves room for longer documents.")
@@ -256,7 +349,7 @@ def explain(v: dict, gpu_total_gb: float | None = None) -> dict:
         nxt.append("Start a second engine with the same model, or add another model, to compare.")
     if len({e["model"] for e in es}) > 1 and len({e["name"] for e in es}) < len(es):
         nxt.append("These are different models, so answers right matters as much as speed.")
-    nxt.append("Open Headroom to see which other models fit your graphics card before you download them.")
+    nxt.append("Use Predict to see how another model would run before you download it.")
     return {"headline": headline, "lines": lines, "fair": fair, "tasks": tasks, "next": nxt}
 
 
@@ -282,7 +375,7 @@ def sample_run(gpu_total_gb: float | None = 12) -> dict:
     return view(d, "", gpu_total_gb)
 
 
-def run(targets: list[dict], mode: str, progress=None, stop=None, gpu_total_gb: float | None = None) -> dict:
+def run(targets: list[dict], mode: str, progress=None, stop=None, gpu_total_gb: float | None = None, files=None, hw: dict | None = None, gpu: str = "") -> dict:
     """Runs the bench. progress(step, total, text, engine_index, live_tps) is called as it goes."""
     m = MODES.get(mode, MODES["quick"])
     tgts = [bench.Target(t["name"], t["url"], t["model"]) for t in targets]
@@ -331,6 +424,8 @@ def run(targets: list[dict], mode: str, progress=None, stop=None, gpu_total_gb: 
         data = bench.run_all(tgts, on_target=on_target, runs=m["runs"], sizes=m["sizes"], quality=True, log=log)
     finally:
         bench.stream_chat = original
+    if hw:
+        name_files(data, targets, library.find_all() if files is None else files, hw, gpu)
     folder = runs_dir() / time.strftime("%Y-%m-%d %H%M%S")
     write_all(folder, data, "Dyno")
     return view(data, str(folder), gpu_total_gb)

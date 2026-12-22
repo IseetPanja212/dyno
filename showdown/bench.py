@@ -61,6 +61,7 @@ def run_target(target: Target, runs: int = 3, max_tokens: int = 256, sizes=("sho
             warm = client.stream_chat(target.url, target.model, [{"role": "user", "content": "Say hello."}], max_tokens=16)
         res["cold_start_s"] = round(warm.total, 2)
         res["gpu_share"] = client.gpu_share(target.name, target.url, target.model)
+        res["ctx"] = client.loaded_context(target.name, target.url, target.model)
         if warm.error:
             res["errors"].append(f"warm-up: {warm.error}")
             res["memory"] = mon.summary()

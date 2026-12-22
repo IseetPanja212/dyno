@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Dyno: will this local AI model run on my PC?</title>
+<meta name="description" content="Pick a GGUF model file and see where it would sit across your GPU, RAM and SSD, and roughly how fast it would run with LM Studio, Ollama, llama.cpp or Magnitude. Reads only the file header, in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="favicon.svg" alt="" width="34" height="34"><span>Dyno</span></div>
+    <h1>Will this model run on my computer, and how fast?</h1>
+    <p>Pick a GGUF model file. The page reads its header (a few megabytes, even for a 200 GB file), works out what's inside, and plans where it would sit across your graphics card, RAM and SSD for each way of running it. Nothing is uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="inputs">
+    <section class="card">
+      <h2>Your model</h2>
+      <label id="drop" class="drop" for="file">
+        <input id="file" type="file" accept=".gguf" multiple hidden>
+        <strong>Choose a .gguf file</strong>
+        <span>For split models, select every part at once.</span>
+      </label>
+      <p id="file-msg" class="msg" aria-live="polite"></p>
+      <details id="manual-box">
+        <summary>No file yet? Enter the numbers from the model page</summary>
+        <div class="grid3">
+          <label>Total parameters (billions)<input id="m-total" type="number" min="0.1" step="0.1" value="30"></label>
+          <label>Active per token (billions)<input id="m-active" type="number" min="0.1" step="0.1" value="3"></label>
+          <label>Bits per weight<select id="m-bpw"></select></label>
+        </div>
+        <button id="m-go" class="btn small">Plan it</button>
+        <p class="fine">For a dense model, make active equal to total. Estimates from numbers are rougher than reading the file.</p>
+      </details>
+      <div class="examples">
+        <span class="fine">Or try an example:</span>
+        <button class="chip" data-ex="30,3,4.89">30B MoE, 3B active, 4-bit</button>
+        <button class="chip" data-ex="235,22,2.96">235B MoE, 22B active, 3-bit</button>
+        <button class="chip" data-ex="32,32,4.89">32B dense, 4-bit</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Your computer</h2>
+      <div class="grid2">
+        <label>Graphics card<select id="gpu"></select><span id="gpu-found" class="found"></span></label>
+        <label>Video memory (GB)<input id="vramGB" type="number" min="0" step="1"></label>
+        <label>GPU memory speed (GB/s)<input id="gpuBW" type="number" min="1" step="1"></label>
+        <label>System RAM (GB)<input id="ramGB" type="number" min="1" step="1"></label>
+        <label>RAM type<select id="ram"></select></label>
+        <label>RAM speed (GB/s)<input id="ramBW" type="number" min="1" step="0.1"></label>
+        <label>SSD<select id="ssd"></select></label>
+        <label>SSD read speed (GB/s)<input id="ssdBW" type="number" min="0.1" step="0.1"></label>
+        <label>GPU link to the CPU<select id="pcieBW"></select></label>
+        <label>Context length (tokens)<select id="ctx"></select></label>
+      </div>
+      <label class="wide">How often the same experts get reused (MoE models)
+        <select id="reuse">
+          <option value="none">Rarely: every expert about equally likely</option>
+          <option value="typical">Typically: some experts are used far more than others</option>
+          <option value="high">Often: a small set of experts does most of the work</option>
+        </select>
+      </label>
+    </section>
+  </div>
+
+  <section class="card get">
+    <div><h2>Then find out for real</h2><p>The free Windows app makes the same prediction, reads your computer's details by itself, tests the model in LM Studio, Ollama or llama.cpp, and learns from each test so the next guess is closer.</p></div>
+    <a href="https://github.com/IseetPanja212/dyno/releases/latest/download/Dyno.exe">Download Dyno for Windows</a>
+  </section>
+
+  <section id="results" hidden>
+    <div class="card model">
+      <div>
+        <h2 id="r-name"></h2>
+        <p id="r-sub" class="lead"></p>
+      </div>
+      <dl id="r-facts" class="facts"></dl>
+    </div>
+
+    <div id="r-best" class="card best"></div>
+
+    <div class="card">
+      <h2>Ways to run it</h2>
+      <p class="fine">Speed is tokens per second for writing a reply, after the prompt is read. Shown as a range because real engines reach about half to four fifths of the hardware's top speed.</p>
+      <div class="legend"><span class="sw v"></span>Video memory <span class="sw r"></span>RAM <span class="sw s"></span>SSD</div>
+      <div id="r-rows" class="rows"></div>
+    </div>
+
+    <div class="card">
+      <h2>The same model at other sizes</h2>
+      <p class="fine">Smaller quantizations shrink the file and speed it up, at some cost to quality. Below about 3 bits the quality loss is usually easy to notice.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Quantization</th><th>Bits per weight</th><th>Size</th><th>Best way to run it</th><th>Tokens/sec</th></tr></thead>
+        <tbody id="r-quants"></tbody>
+      </table></div>
+    </div>
+
+    <details class="card about-math">
+      <summary>How the estimates work</summary>
+      <p>Writing each token means reading every weight the model uses for that token. So the speed limit is roughly how fast your hardware can move those bytes. A dense model reads all of its weights every token. A mixture-of-experts (MoE) model reads its shared weights plus only the few experts the router picks.</p>
+      <p>The page adds up the time to read each part from where it sits: video memory, RAM (read by the CPU, or copied to the GPU over its link), or the SSD. It then divides by a realistic efficiency of 50% to 80%. For expert streaming, the high end assumes copying the next experts overlaps with the GPU's work, which is what prefetching is for.</p>
+      <p>The expert reuse setting is an assumption. How evenly a model spreads its work across experts varies by model and by what you ask it. To check the numbers against reality, test the same model with the Dyno app.</p>
+      <p>Not modeled: prompt processing speed, SSDs slowing down when hot or nearly full, and the extra memory some engines use for their own buffers.</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap foot">Built by <a href="https://www.linkedin.com/in/iseetpanja/">Iseet Panja</a>. Free and open source on <a href="https://github.com/IseetPanja212/dyno">GitHub</a>. The page has no server and can't send your file anywhere.</footer>
+</body>
+</html>

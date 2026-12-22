@@ -13,7 +13,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install openpyxl
+      - run: pip install openpyxl gguf numpy
+      - name: Build model files to read, with the official gguf package
+        run: python tools/make_samples.py /tmp/gguf-samples
       - run: python -m unittest discover -s tests -v
       - name: Desktop app tests
         working-directory: desktop
@@ -22,3 +24,27 @@ jobs:
         run: |
           python desktop/make_demo.py
           git diff --exit-code desktop/ui/demo.json
+      - name: The real Hugging Face still answers the way the app expects
+        if: matrix.python-version == '3.12'
+        continue-on-error: true
+        env:
+          DYNO_LIVE: "1"
+        run: python -m unittest -v tests.test_planner.Library.test_the_real_hugging_face
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install gguf numpy && python tools/make_samples.py /tmp/gguf-samples
+      - name: Website tests
+        working-directory: site
+        run: npm test
+      - name: The website and the app give the same predictions
+        run: |
+          node tools/make_answers.mjs /tmp/gguf-samples
+          git diff --exit-code tests/planner-answers.json

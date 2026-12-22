@@ -11,6 +11,8 @@
 <div class="app">
 <nav class="side">
   <div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="none" stroke="#f1ede3" stroke-width="2.5" stroke-dasharray="70 30" transform="rotate(130 20 22)"/><path d="M20 22l9-8" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/></svg>Dyno</div>
+  <div class="tabs screens" role="group" aria-label="Screen"><button data-s="predict" aria-pressed="false">Predict</button><button data-s="test" aria-pressed="true">Test</button></div>
+  <div class="pane" id="side-test">
   <div class="grp row">On the bench<span id="bench-n"></span></div>
   <div id="bench"></div>
   <button class="link addm" id="add">Add a model</button>
@@ -19,9 +21,21 @@
   <div id="engines"></div>
   <div class="grp">Past runs</div>
   <div id="runs"></div>
+  </div>
+  <div class="pane" id="side-predict" hidden>
+  <form id="hf"><label class="grp" for="hf-in">Before you download</label>
+    <div class="paste"><input id="hf-in" placeholder="Hugging Face link" autocomplete="off" spellcheck="false"><button class="btn" id="hf-go">Check</button></div></form>
+  <div id="hf-list"></div>
+  <div class="grp row">On this computer<button class="link" id="pick">Choose a file</button></div>
+  <div id="files"></div>
+  <details class="nums"><summary>Type the numbers instead</summary>
+    <form id="nums"><label>Size, in billions<input id="n-total" type="number" min="0.1" step="any" placeholder="14"></label>
+    <label>Active at once, if it's a mixture of experts<input id="n-active" type="number" min="0.1" step="any" placeholder="same as size"></label>
+    <label>Version<select id="n-bits"></select></label><button class="btn">Predict</button></form></details>
+  </div>
   <div class="foot" id="gpu"></div>
 </nav>
-<main class="main">
+<main class="main" id="test">
   <div class="top">
     <div class="tt"><h1 id="title">Ready to test</h1><p id="sub">Pick the engines on the left, load the same model in each, then press Start.</p></div>
     <div class="seg" id="mode" role="group" aria-label="Test length"><b data-m="quick" class="on" tabindex="0">Quick<small>about 3 min each</small></b><b data-m="full" tabindex="0">Full<small>about 10 min each</small></b></div>
@@ -45,8 +59,25 @@
     <div class="empty" id="ch-empty"><p>Results and what they mean show up here.</p><button class="link" id="sample">See a sample result</button></div>
   </section>
 </main>
+<main class="main" id="predict" hidden>
+  <div class="top">
+    <div class="tt"><h1 id="p-title">Will it run?</h1><p id="p-sub">Pick a model on the left to see if it fits this computer and how fast it would be.</p></div>
+    <button class="btn" id="p-hf" hidden>Open on Hugging Face</button>
+    <button class="start" id="p-test" aria-label="Test this model" disabled>TEST<br>IT</button>
+  </div>
+  <div class="dash guess">
+    <div class="gauges n1" id="p-gauge"></div>
+    <div class="answer" id="p-answer" aria-live="polite"></div>
+    <div class="cl" id="p-mem"></div>
+  </div>
+  <section class="chart">
+    <header><div class="tabs" id="p-tabs" role="group" aria-label="Show"><button data-t="ways" aria-pressed="true">Ways to run it</button><button data-t="sizes" aria-pressed="false">Other versions</button><button data-t="pc" aria-pressed="false">Your computer</button><button data-t="learn" aria-pressed="false">How good are the guesses?</button></div></header>
+    <div class="panel" id="p-panel"></div>
+  </section>
+</main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
+<script src="predict.js"></script>
 </body>
 </html>

@@ -77,6 +77,23 @@ def gpu_share(name: str, base: str, model: str) -> float | None:
     return None
 
 
+def loaded_context(name: str, base: str, model: str) -> int | None:
+    """How many tokens of context a loaded model was opened with, when the engine says."""
+    try:
+        if name == "Ollama":
+            for m in _json(_root(base) + "/api/ps").get("models", []):
+                if model in (m.get("name"), m.get("model")) or f"{model}:latest" == m.get("name"):
+                    return m.get("context_length") or None
+        if name == "LM Studio":
+            m = next((m for m in _json(_root(base) + "/api/v0/models").get("data", []) if m.get("id") == model), {})
+            return m.get("loaded_context_length") or None
+        if name == "llama.cpp":
+            return (_json(_root(base) + "/props").get("default_generation_settings") or {}).get("n_ctx") or None
+    except (OSError, ValueError, AttributeError):
+        pass
+    return None
+
+
 def unload(name: str, base: str, model: str) -> bool:
     """Asks an engine to let go of a model's memory, so it doesn't crowd the next one. Engines load it again when needed."""
     try:

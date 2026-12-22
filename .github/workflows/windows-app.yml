@@ -79,6 +79,7 @@ jobs:
           body: |
             **Dyno for Windows.** No install and no Python needed.
             Start LM Studio's server (and Ollama, llama.cpp or Magnitude if you want to compare) with the same model loaded in each, then open `Dyno.exe`. Pick the engines, choose Quick or Full and press Start. The dials follow each reply live, and the finished run is saved in Documents\Dyno with a full report. Click "See a sample result" to see it work first.
+            **Predict** tells you if a model fits your computer and how fast it should run before you download it: pick a model, or paste a Hugging Face link. It gets better with every test.
             Windows may warn about an unrecognized app the first time. Click "More info", then "Run anyway". The app is built from this repository's code by GitHub Actions.
           files: desktop/dist/Dyno.exe
           make_latest: true

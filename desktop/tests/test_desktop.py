@@ -5,6 +5,7 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
@@ -127,6 +128,84 @@ class Meaning(unittest.TestCase):
         demo = json.loads((HERE / "ui" / "demo.json").read_text(encoding="utf-8"))
         self.assertEqual(demo["2"]["explain"], core.sample_run(12)["explain"])
         self.assertEqual([len(demo[k]["engines"]) for k in "1234"], [1, 2, 3, 4])
+
+
+class Predict(unittest.TestCase):
+    """Predict a model, test it, and check the next guess has learned from the result."""
+
+    def setUp(self):
+        self.model = dict(core.plan.from_numbers(8, 8, 4.89), name="Test 8B", quant="Q4_K_M", contextLength=8192)
+        self.file = {"name": "Test-8B-Q4_K_M", "path": "/models/Test-8B-Q4_K_M.gguf", "bytes": 5, "source": "LM Studio", "quant": "Q4_K_M"}
+        for target, value in (("find_all", lambda: [self.file]), ("open_model", lambda p: self.model)):
+            m = mock.patch.object(core.library, target, value)
+            m.start()
+            self.addCleanup(m.stop)
+        m = mock.patch.object(core.computer, "ram_gb", lambda: 32)
+        m.start()
+        self.addCleanup(m.stop)
+        core.save_settings({"ram_speed": {"ram": 32, "speed": 89.6}})
+        self.runs = tempfile.mkdtemp()
+        m = mock.patch.dict(os.environ, {"DYNO_OUT": self.runs})
+        m.start()
+        self.addCleanup(m.stop)
+        self.api = app.Api()
+        self.api._gpu = {"name": "Test card", "total_gb": 16, "speed": 2000, "link": 16}
+
+    def run_once(self, tps):
+        srv, url = serve(make_handler(tps=tps, ttft=0.02, usage=True))
+        try:
+            return core.run([{"name": "LM Studio", "url": url, "model": "test-8b"}], "quick", hw=self.api._hw(), gpu=self.api._card())
+        finally:
+            srv.shutdown()
+
+    def test_predict_then_test_then_learn(self):
+        first = self.api.predict_file(self.file["path"])["guess"]
+        lo, hi = next(w for w in first["ways"] if w["key"] == "gpu")["tps"]
+        self.assertEqual(first["words"]["answer"], "yes")
+        measured = lo * 0.8
+        v = self.run_once(measured)
+        self.assertEqual(v["engines"][0]["guess"]["verdict"], "below")
+        self.assertTrue(any("The next guess takes this into account" in x for x in v["explain"]["lines"]), v["explain"])
+        setup = self.api.predict_setup()
+        self.assertEqual((setup["learned"]["tests"], setup["learned"]["need"]), (1, 2))
+        after = next(w for w in setup["guess"]["ways"] if w["key"] == "gpu")["tps"]
+        self.assertLess(after[0], lo)
+        self.assertLess(after[1], hi)
+        self.assertTrue(after[0] < v["engines"][0]["gen_tps"] < after[1])
+        self.assertEqual(core.load_run(v["folder"])["engines"][0]["guess"], v["engines"][0]["guess"])
+        # on another graphics card, none of it applies
+        self.api._gpu = {"name": "Another card", "total_gb": 16, "speed": 2000}
+        self.assertEqual(self.api.predict_setup()["learned"]["tests"], 0)
+
+    def test_far_too_slow_is_a_warning_and_not_a_lesson(self):
+        lo, _ = self.api.predict_file(self.file["path"])["guess"]["ways"][0]["tps"]
+        v = self.run_once(lo * 0.3)
+        self.assertTrue(any("GPU offload" in x for x in v["explain"]["fair"]), v["explain"]["fair"])
+        learned = self.api.predict_setup()["learned"]
+        self.assertEqual((learned["tests"], learned["odd"]), (0, 1))
+
+    def test_changing_the_computer_and_putting_it_back(self):
+        self.api.predict_file(self.file["path"])
+        r = self.api.set_hw({"vramGB": 4, "ctx": "16384", "nonsense": 1, "gpuBW": "fast"})
+        self.assertEqual((r["hw"]["vramGB"], r["hw"]["ctx"], r["changed"], r["guess"]["best"]), (4, 16384, ["ctx", "vramGB"], "layers"))
+        self.assertEqual(self.api.set_hw(None)["guess"]["best"], "gpu")
+        self.api.remember("full", [])
+        self.assertEqual(core.settings()["ram_speed"]["speed"], 89.6, "saving one thing keeps the rest")
+
+    def test_test_it_finds_the_engine(self):
+        self.api.predict_file(self.file["path"])
+        up = [{"name": "LM Studio", "url": "u", "up": True, "models": ["other-7b", "test-8b"]}]
+        with mock.patch.object(core, "detect", return_value=up):
+            self.assertEqual(self.api.to_bench()["target"], {"name": "LM Studio", "url": "u", "model": "test-8b"})
+            up[0]["models"].pop()
+            self.assertIn("doesn't list this model", self.api.to_bench()["error"])
+        self.api.predict_numbers(14, "", 4.89)
+        self.assertIn("Download this model", self.api.to_bench()["error"])
+
+    def test_bad_input_gets_an_explanation(self):
+        self.assertIn("billions", self.api.predict_numbers("", "", 4)["error"])
+        self.assertIn("Hugging Face link", self.api.hf_look("hello")["error"])
+        self.assertIsNone(self.api._model, "a mistake doesn't replace what's on screen")
 
 
 class Launch(unittest.TestCase):

@@ -1,0 +1,1 @@
+{"name":"dyno-site","private":true,"type":"module","scripts":{"samples":"python3 ../tools/make_samples.py /tmp/gguf-samples","test":"node --test tests/*.test.js"}}

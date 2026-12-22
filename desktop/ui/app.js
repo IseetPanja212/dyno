@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const COLORS = ['#ff7a3c', '#46c8ff', '#c7f464', '#d58bff'];
-const S = { engines: [], gpu: null, mode: 'quick', bench: [], limit: 4, running: false, view: null, tab: 'means', headroom: '' };
+const S = { engines: [], gpu: null, mode: 'quick', bench: [], limit: 4, running: false, view: null, tab: 'means', screen: 'test' };
 
 // ---------- browser stand-in
 const mock = (() => {
@@ -16,14 +16,22 @@ const mock = (() => {
   const engines = [{ name: 'LM Studio', url: 'u1', up: true, models: ['qwen3-14b-instruct', 'gemma-3-12b'] }, { name: 'Ollama', url: 'u2', up: true, models: ['qwen3:14b'] }, { name: 'llama.cpp', url: 'u4', up: true, models: ['qwen3-14b-q4_k_m'] }, { name: 'Magnitude', url: 'u3', up: false, models: [] }];
   const benches = [['LM Studio', 'u1', 'qwen3-14b-instruct'], ['Ollama', 'u2', 'qwen3:14b'], ['llama.cpp', 'u4', 'qwen3-14b-q4_k_m'], ['LM Studio', 'u1', 'gemma-3-12b']];
   return {
-    async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, headroom: 'https://iseetpanja212.github.io/headroom/' }; },
+    async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, screen: new URLSearchParams(location.search).has('predict') ? 'predict' : 'test' }; },
     async detect() { return engines; },
     async scan() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 } }; },
     async remember() { return true; },
     async start(t) { const d = await load(); let step = 0; const per = 20, total = per * t.length; timer = setInterval(() => { step++; const e = Math.min(t.length - 1, Math.floor(step / per)); dyno.progress(step, total, `${t[e].name}: run ${step % per} of ${per}`, e, 30 + Math.random() * 12); dyno.vram(4 + Math.random() * 1.6); if (step >= total) { clearInterval(timer); dyno.finished(d[t.length]); } }, 80); return { ok: true }; },
     async stop() { clearInterval(timer); dyno.failed('Test stopped. Nothing was saved.'); return true; },
     async open_sample() { return (await load())[n()]; }, async open_run() { return (await load())[2]; }, async past_runs() { return []; },
-    async open_report() { return true; }, async reveal() { return true; }, async open_headroom() { return true; },
+    async open_report() { return true; }, async reveal() { return true; },
+    async screen() { return true; }, async open_hf() { return true; }, async pick_file() { return {}; },
+    async predict_setup() { const p = (await load()).predict, i = new URLSearchParams(location.search).get('predict'); return { ...p.setup, ...(i ? { guess: p.guesses[+i - 1] } : {}) }; },
+    async predict_file(path) { return { guess: (await load()).predict.guesses.find((g) => g.source.path === path) }; },
+    async predict_numbers() { return { guess: (await load()).predict.guesses[0] }; },
+    async hf_look(t) { return /\//.test(t) ? { repo: 'Qwen/Qwen3-8B-GGUF', list: [{ file: 'Qwen3-8B-Q4_K_M.gguf', name: 'Qwen3-8B-Q4_K_M', bytes: 5027783488, quant: 'Q4_K_M' }, { file: 'Qwen3-8B-Q8_0.gguf', name: 'Qwen3-8B-Q8_0', bytes: 8709518112, quant: 'Q8_0' }] } : { error: 'Paste a Hugging Face link, or a name like Qwen/Qwen3-8B-GGUF.' }; },
+    async predict_hf(repo, file) { return { guess: { ...(await load()).predict.guesses[0], source: { kind: 'hf', repo, file } } }; },
+    async set_hw(p) { const d = (await load()).predict; if (p) { Object.assign(d.setup.hw, p); d.setup.changed = [...new Set([...d.setup.changed, ...Object.keys(p)])]; } else d.setup.changed = []; return { ...d.setup, guess: S.guess }; },
+    async to_bench() { return { engines, target: { name: 'LM Studio', url: 'u1', model: 'qwen3-14b-instruct' } }; },
   };
 })();
 // Inside the app (WebView2) this waits for Python. The stand-in is only for looking at the page in an ordinary browser.
@@ -168,8 +176,8 @@ function panel(v) {
   $('means').innerHTML = `<div class="verdict"><p class="hd">${esc(x.headline)}</p>${(x.fair || []).length ? `<div class="fair"><b>Before you trust this</b>${x.fair.map((l) => `<p>${esc(l)}</p>`).join('')}</div>` : ''}${x.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
     <div class="side2"><table class="tasks"><thead><tr><th></th><th>Chatting</th><th>Long documents</th><th>Code</th></tr></thead><tbody>
       ${x.tasks.map((t) => `<tr><th title="${esc(t.name)}"><i style="background:${COLORS[idx[t.name] ?? 0]}"></i>${esc(sh[idx[t.name]] ?? t.name)}</th>${cell(t.chat)}${cell(t.long)}${cell(t.code)}</tr>`).join('')}</tbody></table>
-      <div class="next"><h4>What to try next</h4><ul>${x.next.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><button class="btn" id="headroom">Open Headroom</button></div></div>`;
-  $('headroom').onclick = () => api().open_headroom();
+      <div class="next"><h4>What to try next</h4><ul>${x.next.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><button class="btn" id="to-predict">Check another model</button></div></div>`;
+  $('to-predict').onclick = () => setScreen('predict');
 }
 function show(v) {
   S.view = v;
@@ -225,7 +233,7 @@ async function loadRuns(list) {
 async function start() {
   if (start.done) return; start.done = true;
   const st = await api().get_state();
-  S.mode = st.mode || 'quick'; S.limit = st.limit || 4; S.headroom = st.headroom;
+  S.mode = st.mode || 'quick'; S.limit = st.limit || 4; setScreen(st.screen || 'test', false);
   document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x.dataset.m === S.mode));
   renderEngines(); fuel(null); idle(); loadRuns(st.runs); chart([]); panel(null);
   $('eng-hint').textContent = 'Looking for engines...'; $('gpu').innerHTML = '<b>Checking your graphics card</b>'; $('fuel-t').textContent = '';
@@ -241,6 +249,6 @@ async function start() {
 }
 // Start once Python's side is really there, however long that takes, and try again if the first call fails
 (function boot() {
-  if (inApp && !bridge()) { setTimeout(boot, 50); return; }
+  if ((inApp && !bridge()) || typeof setScreen !== 'function') { setTimeout(boot, 20); return; } // predict.js loads after this file
   start().then(() => { window.appReady = true; window.appReadyAt = Date.now(); }).catch((e) => { console.error(e); start.done = false; setTimeout(boot, 500); });
 })();

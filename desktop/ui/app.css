@@ -83,3 +83,46 @@ button,select{font:inherit;color:inherit}
 @media (max-width:1250px){.means{grid-template-columns:1fr}}
 .fair{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:rgba(255,198,92,.09);box-shadow:inset 0 0 0 1px rgba(255,198,92,.45)}
 .fair b{font:600 14px Barlow;letter-spacing:.3px;color:#ffc65c}.fair p{margin:4px 0 0!important;font-size:13.5px!important}
+/* Predict screen */
+.screens{margin:0 4px 6px;display:grid;grid-template-columns:1fr 1fr}
+.pane{display:flex;flex-direction:column;gap:2px;flex:none}
+.paste{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:0 4px}
+label.grp{display:block}
+.side input,.side form select,.pc input,.pc select{min-width:0;width:100%;font-size:13px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#15171b;color:var(--mark)}
+.side input::placeholder{color:#8b919b}
+.side input:focus-visible,.side select:focus-visible,.pc input:focus-visible,.pc select:focus-visible,.mod:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.mod{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 6px;border-radius:8px;cursor:pointer}
+.mod:hover{background:rgba(255,255,255,.03)}.mod.on{background:rgba(255,255,255,.05);box-shadow:inset 2px 0 0 var(--a)}
+.mod b{font-weight:500;line-height:1.35;overflow-wrap:anywhere;font-size:13px}.mod span{color:var(--mut);font-size:12.5px}
+.mod i{width:10px;height:10px;border-radius:50%}.mod i.ok{background:var(--ok)}.mod i.meh{background:#ffc65c}.mod i.bad{background:#ff5b4d}
+.nums{margin:12px 6px 0;font-size:13px}.nums summary{cursor:pointer;color:#c9ccd2;border-radius:4px}
+.nums form{display:grid;gap:8px;margin-top:8px}.nums label{display:grid;gap:4px;color:var(--mut);font-size:12.5px}
+#predict .top{min-height:74px}#predict .tt{min-width:0;margin-right:auto}
+#predict .tt h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:3px}
+#predict{grid-template-rows:auto auto minmax(0,1fr)}
+.dash.guess{grid-template-columns:minmax(260px,1fr) minmax(0,1.15fr) 210px}
+.guess .gauges.n1{height:clamp(260px,38vh,350px)}
+.gauge .who b{color:#c9ccd2}
+.answer{transition:opacity .2s}.answer.wait{opacity:.4}
+.answer p{margin:0 0 8px;color:#c9ccd2;font-size:15px;line-height:1.5;max-width:52ch}
+.answer .big{font:600 27px/1.2 Barlow;color:var(--mark);margin-bottom:10px}
+.answer .big.yes{color:#9be07a}.answer .big.barely,.answer .big.no{color:#ff8a7a}
+.answer ul{margin:12px 0 0;padding-left:18px;color:#c9ccd2;font-size:13.5px;line-height:1.5}.answer li{margin-bottom:5px}
+.fuel.over i.f{background:#ff5b4d;box-shadow:none}
+.panel{flex:1;min-height:0;overflow:auto;padding:12px 4px 8px}
+.panel>.hint{margin:0 4px 8px;font-size:13px}
+.tasks.wide td,.tasks.wide th{vertical-align:middle}.tasks.wide tbody th{max-width:none}
+.tasks tr.pick{background:rgba(255,122,60,.08);box-shadow:inset 2px 0 0 var(--a)}
+.where{display:flex;gap:2px;height:9px;width:min(260px,100%);border-radius:3px;overflow:hidden}
+.where .v{background:var(--a)}.where .r{background:var(--b)}.where .s{background:#7f858f}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px;padding:4px}
+.pc>div{display:grid;gap:8px;align-content:start}.pc h4{margin:0;font:600 15px Barlow;letter-spacing:.2px}
+.pc span{color:var(--mut);font-size:12.5px;line-height:1.45}.pc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc .num{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12.5px}.pc .btn{justify-self:start;align-self:start}
+.learn{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr);gap:28px;padding:2px 4px}.learn.none{display:block;max-width:64ch}
+.learn p{margin:0 0 8px;color:#c9ccd2;line-height:1.55}.learn .hd{font:600 21px/1.3 Barlow;color:var(--mark)}
+.learn figure{margin:0}.learn svg{width:100%;max-height:250px}.learn svg text{fill:#7f858f;font:11px Public}
+.learn figcaption{display:flex;gap:16px;justify-content:center;color:var(--mut);font-size:12.5px}
+.learn figcaption i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--a);margin-right:6px}
+.learn figcaption .o{background:none;border:2px solid #7f858f}.learn figcaption .d{height:0;width:16px;border-radius:0;background:none;border-top:2px dashed #7f858f;vertical-align:middle}
+.app{grid-template-rows:minmax(0,1fr)}.main{min-height:0}

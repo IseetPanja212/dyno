@@ -1,8 +1,12 @@
-# Dyno: a fair benchmark for local AI engines
+# Dyno: will this AI model run on your PC, and how fast?
 
 [![Tests](https://github.com/IseetPanja212/dyno/actions/workflows/tests.yml/badge.svg)](https://github.com/IseetPanja212/dyno/actions/workflows/tests.yml)
 
-A fair, repeatable benchmark for local AI engines. It sends the same prompts to LM Studio, Ollama, Magnitude or a llama.cpp server, and measures:
+Dyno predicts how a local AI model will run on your computer before you download it, tests how fast it really runs, and learns from each test so the next prediction is closer.
+
+**[Try a prediction in your browser](https://iseetpanja212.github.io/dyno/)** or **[download the Windows app](https://github.com/IseetPanja212/dyno/releases/latest/download/Dyno.exe)**.
+
+The test is a fair, repeatable benchmark. It sends the same prompts to LM Studio, Ollama, Magnitude or a llama.cpp server, and measures:
 
 - **Writing speed:** tokens per second once the reply starts
 - **Time to first token** for short, medium and long prompts, plus how fast each engine reads a long prompt
@@ -20,7 +24,27 @@ It writes a report you can open in any browser, plus CSV, JSON and Excel.
 
 New local engines make big speed claims. [Magnitude](https://github.com/magnitudedev/magnitude), for example, runs mixture-of-experts models bigger than your RAM by streaming experts from the SSD. Its published speeds come from its makers, and the benchmarks use 2-bit files without measuring whether answer quality holds up. Speed means little if the answers get worse, and a claim means little if nobody can repeat it. This tool tests both on your own hardware, with the same prompts for every engine.
 
-It pairs with [Headroom](https://github.com/IseetPanja212/headroom), which estimates how a model should run before you download it. This tool measures what actually happens.
+It started as two tools. Headroom estimated how a model should run, and Dyno measured what actually happened. Together they can do something neither could alone: compare the two and correct the estimate.
+
+## Predict, test, learn
+
+![The Predict screen: a speed dial with the likely range lit up, a plain answer, and how much memory the model needs](docs/predict.png)
+
+**Predict.** Pick a model already in LM Studio or Ollama, open a `.gguf` file, or paste a Hugging Face link. Dyno reads the first few megabytes of the file, enough to know every layer's size, and works out where the model would sit across your graphics card, memory and SSD. You get a straight answer ("Yes, with 1.3 GB of graphics memory to spare"), a likely speed range, and what to change if it doesn't fit.
+
+**Test.** One click puts the model on the bench. Afterwards Dyno says what it guessed next to what happened. If the result is far too slow, it says so and points to the usual cause, such as GPU offload being turned down.
+
+**Learn.** Published hardware speeds are only a starting point, so Dyno fits a small regression to your own tests:
+
+```
+log(measured / guessed) = a + b x (share of time spent off the graphics card) + c x log(GB read per token / 8)
+```
+
+It's Bayesian: it starts from "the guess is right" and moves only as far as your tests justify, so one odd run can't swing it. The range narrows as tests add up and is built to hold about 8 times in 10. In a check on 150 simulated computers, it held between 72% and 92% of the time. From three models on, Dyno hides each test, predicts it from the others and shows the average miss. If learning doesn't beat the plain guess, it isn't used. The code is in `showdown/learn.py`, with no libraries.
+
+What it doesn't model: how fast prompts are read, SSDs slowing down when hot, and some engines' extra buffers. Graphics cards other than NVIDIA's have to be picked by hand.
+
+Dyno only goes online when you check a Hugging Face link. Nothing about you or your files is sent.
 
 ## Windows app
 
@@ -34,7 +58,7 @@ Speed in tokens per second means little to most people, so the **What it means**
 - **A verdict:** which one to use and by how much. When two results are closer than the normal wobble between runs, it says "too close to call" instead of picking one on noise.
 - **By task:** chatting, long documents and code questions, each rated from instant to slow, or right and wrong.
 - **Before you trust this:** a warning when the comparison isn't fair, such as one engine running a Q4 file and the other a Q8, a model that didn't fully fit in graphics memory, or another app holding memory during the test.
-- **What to try next,** such as a smaller version of the model when it's slow or nearly fills your graphics memory, or opening [Headroom](https://iseetpanja212.github.io/headroom/) to see what else fits your card.
+- **What to try next,** such as a smaller version of the model when it's slow or nearly fills your graphics memory, or using Predict to see what else fits your card.
 
 How it keeps the numbers honest:
 
@@ -92,7 +116,9 @@ Every question has an answer a rule can check: a number, a single word, an exact
 python -m unittest discover -s tests -v
 ```
 
-The tests start fake servers that stream at known speeds, with and without token counts, some giving right answers and some wrong ones wrapped in reasoning tags. They check that the measured speed and time to first token match what the servers were set to, that every question's rule accepts a right answer and rejects a wrong one, and that every report format is written correctly. They run on every push.
+The prediction math exists twice, in JavaScript for the website and Python for the app. A shared set of 40 predictions keeps them identical, and file reading is checked against the official `gguf` package.
+
+The tests also start fake servers that stream at known speeds, with and without token counts, some giving right answers and some wrong ones wrapped in reasoning tags. They check that the measured speed and time to first token match what the servers were set to, that every question's rule accepts a right answer and rejects a wrong one, and that every report format is written correctly. They run on every push.
 
 ## License
 

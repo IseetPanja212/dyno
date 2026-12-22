@@ -10,9 +10,11 @@ import subprocess
 import sys
 import threading
 import traceback
+import urllib.parse
 
 import core
-from showdown import monitor
+from showdown import library, monitor, plan, predict
+from showdown.learn import Learner
 
 UI = core.HERE / "ui" / "index.html"
 
@@ -41,6 +43,11 @@ class Api:
         self._stop = threading.Event()
         self._busy = False
         self._gpu = None
+        self._found = None    # what this computer has, for predictions
+        self._files = None    # model files on this computer
+        self._source = None
+        self._model = None    # the one on the Predict screen
+        self._looking = threading.Lock()
 
     def _gpu_total(self):
         if self._gpu is None:
@@ -55,7 +62,7 @@ class Api:
         """Only what's quick to read, so the window is usable straight away. scan() does the slow looking."""
         s = core.settings()
         return {"runs": core.past_runs(), "mode": s.get("mode", "quick"), "bench": s.get("bench", []),
-                "limit": core.MAX_BENCH, "headroom": core.HEADROOM}
+                "limit": core.MAX_BENCH, "screen": s.get("screen", "test")}
 
     def scan(self) -> dict:
         self._gpu = core.gpu_info() or {}
@@ -65,9 +72,7 @@ class Api:
         return core.detect()
 
     def remember(self, mode: str, bench: list) -> bool:
-        s = core.settings()
-        s.update(mode=mode, bench=bench[:core.MAX_BENCH])
-        core.save_settings(s)
+        core.update_settings(mode=mode, bench=bench[:core.MAX_BENCH])
         return True
 
     def start(self, targets: list, mode: str) -> dict:
@@ -84,7 +89,8 @@ class Api:
 
     def _run(self, targets, mode):
         try:
-            v = core.run(targets, mode, progress=lambda *a: self._js("progress", *a), stop=self._stop, gpu_total_gb=self._gpu_total())
+            v = core.run(targets, mode, progress=lambda *a: self._js("progress", *a), stop=self._stop, gpu_total_gb=self._gpu_total(),
+                         hw=self._hw(), gpu=self._card())
             self._js("finished", v)
         except KeyboardInterrupt:
             self._js("failed", "Test stopped. Nothing was saved.")
@@ -123,10 +129,118 @@ class Api:
             os.startfile(p)  # type: ignore[attr-defined]
         return True
 
-    def open_headroom(self) -> bool:
-        import webbrowser
-        webbrowser.open(core.HEADROOM)
+    # ---------- predict: will a model run, and how fast
+    def _card(self) -> str:
+        self._gpu_total()
+        return (self._gpu or {}).get("name", "")
+
+    def _hw(self) -> dict:
+        with self._looking:
+            if self._found is None:
+                self._gpu_total()
+                self._found = core.look_at_computer(self._gpu)
+        return core.hardware(self._found)
+
+    def _learner(self, hw: dict) -> Learner:
+        return Learner(core.finished_tests(hw, self._card()))
+
+    def _setup(self, hw: dict, learner: Learner) -> dict:
+        mine = core.settings().get("hw") or {}
+        return {"hw": hw, "found": self._found, "changed": sorted(mine), "gpu": self._gpu or None, "learned": learner.card(),
+                "options": {"gpus": plan.GPUS, "rams": core.RAMS, "ssds": core.SSDS, "ctx": core.CTX, "quants": plan.QUANTS}}
+
+    def _guess(self, setup: bool = False) -> dict:
+        hw = self._hw()
+        learner = self._learner(hw)
+        out = self._setup(hw, learner) if setup else {}
+        if self._model:
+            out["guess"] = dict(predict.predict(self._model, hw, learner), source=self._source)
+        return out
+
+    def _open(self, model: dict, source: dict) -> dict:
+        self._model, self._source = model, source
+        return self._guess()
+
+    def screen(self, name: str) -> bool:
+        core.update_settings(screen=name)
         return True
+
+    def predict_setup(self) -> dict:
+        """Everything the Predict screen needs. Looks for model files each time, since they come and go."""
+        self._files = library.find_all()
+        return dict(self._guess(setup=True), files=self._files)
+
+    def predict_file(self, path: str) -> dict:
+        try:
+            return self._open(library.open_model(path), {"kind": "file", "path": path})
+        except (OSError, ValueError) as e:
+            return {"error": str(e) if isinstance(e, ValueError) else "Couldn't open that file. It may have been moved or deleted."}
+
+    def pick_file(self) -> dict:
+        import webview
+        kind = getattr(webview, "FileDialog", None)
+        got = self._window.create_file_dialog(kind.OPEN if kind else webview.OPEN_DIALOG, file_types=("AI model files (*.gguf)", "All files (*.*)"))
+        return self.predict_file(got[0]) if got else {}
+
+    def predict_numbers(self, total: float, active: float, bits: float) -> dict:
+        try:
+            total, active, bits = float(total), float(active or total), float(bits)
+        except (TypeError, ValueError):
+            return {"error": "Type the model's size in billions, such as 14."}
+        if not (0 < total <= 5000 and 0 < active and 0.5 <= bits <= 32):
+            return {"error": "Type the model's size in billions, such as 14."}
+        return self._open(plan.from_numbers(total, active, bits), {"kind": "numbers"})
+
+    def hf_look(self, text: str) -> dict:
+        """The files behind a Hugging Face link. One that names a file opens it straight away."""
+        try:
+            repo, file = library.hf_parse(text)
+            if file:
+                return self.predict_hf(repo, file)
+            files = library.hf_files(repo)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            return {"error": str(e) if isinstance(e, ValueError) else "Hugging Face sent something unexpected. Try again."}
+        if not files:
+            return {"error": f"{repo} has no GGUF files. Search Hugging Face for the same name with GGUF at the end."}
+        return {"repo": repo, "list": files}
+
+    def predict_hf(self, repo: str, file: str) -> dict:
+        try:
+            repo, _ = library.hf_parse(repo)
+            return self._open(library.hf_model(repo, file), {"kind": "hf", "repo": repo, "file": file})
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            return {"error": str(e) if isinstance(e, ValueError) else "Hugging Face sent something unexpected. Try again."}
+
+    def open_hf(self, repo: str, file: str) -> bool:
+        import webbrowser
+        try:
+            repo, _ = library.hf_parse(repo)
+        except ValueError:
+            return False
+        webbrowser.open(f"{library.HF}/{repo}/blob/main/{urllib.parse.quote(file)}")
+        return True
+
+    def set_hw(self, patch: dict) -> dict:
+        """Changes something about this computer. None puts everything back to what was found."""
+        mine = {} if patch is None else {**(core.settings().get("hw") or {}), **core.clean_hw(patch)}
+        core.update_settings(hw=mine)
+        return self._guess(setup=True)
+
+    def to_bench(self) -> dict:
+        """Which engine has the model on the Predict screen ready to test."""
+        path = (self._source or {}).get("path")
+        if not path:
+            return {"error": "Download this model in LM Studio or Ollama first, then you can test it."}
+        engines = core.detect()
+        files = self._files if self._files is not None else library.find_all()
+        for e in engines:
+            for m in e["models"]:
+                f = library.match(e["name"], m, files, base=e["url"])
+                if f and os.path.normcase(f["path"]) == os.path.normcase(path):
+                    return {"engines": engines, "target": {"name": e["name"], "url": e["url"], "model": m}}
+        up = [e["name"] for e in engines if e["up"]]
+        return {"error": f"{' and '.join(up)} {'is' if len(up) == 1 else 'are'} running but {'does' if len(up) == 1 else 'do'}n't list this model. Load it there first." if up
+                else "No engine is running. Start LM Studio's server or Ollama first."}
 
     def reveal(self, folder: str) -> bool:
         if sys.platform == "win32":
@@ -138,7 +252,10 @@ def self_test() -> int:
     api = Api()
     v = api.open_sample()
     st = dict(api.get_state(), **api.scan())
-    ok = len(v["engines"]) == 2 and v["engines"][0]["gen_tps"] > 0 and "engines" in st
+    guess = api.predict_numbers(8, 8, 4.89)["guess"]
+    setup = api.predict_setup()
+    log(f"Dyno self-test: 8B model: {guess['words']['headline']} {guess['words']['line']} memory={setup['hw']['ramGB']} GB at {setup['hw']['ramBW']} GB/s, model files={len(setup['files'])}")
+    ok = guess["best"] and len(v["engines"]) == 2 and v["engines"][0]["gen_tps"] > 0 and "engines" in st
     log(f"Dyno self-test: sample engines={len(v['engines'])} engines checked={len(st['engines'])} gpu={st['gpu']}")
     return 0 if ok else 1
 
@@ -166,7 +283,16 @@ def smoke_test() -> int:
             if not ready or took > LAUNCH_LIMIT:
                 log("smoke: too slow to launch")
                 return
-            window.evaluate_js("document.getElementById('sample').click()")
+            window.evaluate_js("setScreen('predict'); ask(() => api().predict_numbers(8, 8, 4.89))")
+            for _ in range(60):
+                time.sleep(0.5)
+                words = window.evaluate_js("S.guess && P.setup ? document.getElementById('p-answer').innerText + ' | ' + Object.values(P.setup.found).join(',') : ''")
+                if words:
+                    break
+            log(f"smoke: predict says {words!r}")
+            if not words:
+                return
+            window.evaluate_js("setScreen('test'); document.getElementById('sample').click()")
             for _ in range(40):
                 time.sleep(0.5)
                 n = window.evaluate_js("[document.querySelectorAll('.gauge svg').length, document.querySelectorAll('#ch path.draw').length]")

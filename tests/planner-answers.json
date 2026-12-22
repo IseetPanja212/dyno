@@ -1,0 +1,6170 @@
+{
+ "gpus": [
+  [
+   "RTX 5090 Laptop (24 GB)",
+   24,
+   896
+  ],
+  [
+   "RTX 5080 Laptop (16 GB)",
+   16,
+   896
+  ],
+  [
+   "RTX 5070 Ti Laptop (12 GB)",
+   12,
+   672
+  ],
+  [
+   "RTX 5070 Laptop (8 GB)",
+   8,
+   384
+  ],
+  [
+   "RTX 5060 Laptop (8 GB)",
+   8,
+   384
+  ],
+  [
+   "RTX 4090 Laptop (16 GB)",
+   16,
+   576
+  ],
+  [
+   "RTX 4080 Laptop (12 GB)",
+   12,
+   432
+  ],
+  [
+   "RTX 4070 Laptop (8 GB)",
+   8,
+   256
+  ],
+  [
+   "RTX 4060 Laptop (8 GB)",
+   8,
+   256
+  ],
+  [
+   "RTX 4050 Laptop (6 GB)",
+   6,
+   192
+  ],
+  [
+   "RTX 3060 Laptop (6 GB)",
+   6,
+   336
+  ],
+  [
+   "RTX 5090 (32 GB)",
+   32,
+   1792
+  ],
+  [
+   "RTX 5080 (16 GB)",
+   16,
+   960
+  ],
+  [
+   "RTX 5070 Ti (16 GB)",
+   16,
+   896
+  ],
+  [
+   "RTX 5070 (12 GB)",
+   12,
+   672
+  ],
+  [
+   "RTX 4090 (24 GB)",
+   24,
+   1008
+  ],
+  [
+   "RTX 4080 (16 GB)",
+   16,
+   717
+  ],
+  [
+   "RTX 4070 Ti (12 GB)",
+   12,
+   504
+  ],
+  [
+   "RTX 4070 (12 GB)",
+   12,
+   504
+  ],
+  [
+   "RTX 4060 (8 GB)",
+   8,
+   272
+  ],
+  [
+   "RTX 3090 (24 GB)",
+   24,
+   936
+  ],
+  [
+   "RTX 3080 (10 GB)",
+   10,
+   760
+  ],
+  [
+   "RTX 3070 (8 GB)",
+   8,
+   448
+  ],
+  [
+   "RTX 3060 (12 GB)",
+   12,
+   360
+  ],
+  [
+   "No graphics card (CPU only)",
+   0,
+   1
+  ],
+  [
+   "Other (type your own)",
+   null,
+   null
+  ]
+ ],
+ "models": {
+  "small": {
+   "name": "Tiny test model",
+   "arch": "llama",
+   "files": 1,
+   "sizeLabel": "",
+   "weightBytes": 197632,
+   "params": 63104,
+   "bitsPerWeight": 25.05476673427992,
+   "quant": "F32",
+   "byType": {
+    "F32": 142848,
+    "F16": 54784
+   },
+   "moe": false,
+   "expertCount": 0,
+   "expertUsed": 0,
+   "sharedExperts": 0,
+   "expertBytes": 0,
+   "sharedBytes": 197632,
+   "embedBytes": 76800,
+   "layers": 2,
+   "contextLength": 4096,
+   "kvPerToken": 256,
+   "tensorCount": 8
+  },
+  "moe-30b": {
+   "name": "Test MoE 30B",
+   "arch": "qwen3moe",
+   "files": 1,
+   "sizeLabel": "",
+   "weightBytes": 19802863616,
+   "params": 30532110336,
+   "bitsPerWeight": 5.18873105018246,
+   "quant": "Q4_K",
+   "byType": {
+    "Q4_K": 11527962624,
+    "F32": 51126272,
+    "Q6_K": 8223774720
+   },
+   "moe": true,
+   "expertCount": 128,
+   "expertUsed": 8,
+   "sharedExperts": 0,
+   "expertBytes": 18798870528,
+   "sharedBytes": 1003993088,
+   "embedBytes": 175030272,
+   "layers": 48,
+   "contextLength": 40960,
+   "kvPerToken": 98304,
+   "tensorCount": 483
+  },
+  "dense-8b": {
+   "name": "Test Dense 8B",
+   "arch": "llama",
+   "files": 2,
+   "sizeLabel": "",
+   "weightBytes": 5172420608,
+   "params": 8030261248,
+   "bitsPerWeight": 5.152928850765081,
+   "quant": "Q4_K",
+   "byType": {
+    "Q4_K": 3088908288,
+    "F32": 1064960,
+    "Q6_K": 2082447360
+   },
+   "moe": false,
+   "expertCount": 0,
+   "expertUsed": 0,
+   "sharedExperts": 0,
+   "expertBytes": 0,
+   "sharedBytes": 5172420608,
+   "embedBytes": 295501824,
+   "layers": 32,
+   "contextLength": 131072,
+   "kvPerToken": 131072,
+   "tensorCount": 291
+  },
+  "numbers 30 3 4.89": {
+   "name": "30B (3B active) at 4.89 bits per weight",
+   "arch": "From the numbers you entered",
+   "files": 0,
+   "weightBytes": 18337500000,
+   "params": 30000000000,
+   "bitsPerWeight": 4.89,
+   "quant": "",
+   "moe": true,
+   "expertCount": 128,
+   "expertUsed": 8,
+   "expertBytes": 17604000000,
+   "sharedBytes": 733499999.9999995,
+   "embedBytes": 0,
+   "layers": 48,
+   "kvPerToken": 196608,
+   "contextLength": 0,
+   "manual": true
+  },
+  "numbers 235 22 2.96": {
+   "name": "235B (22B active) at 2.96 bits per weight",
+   "arch": "From the numbers you entered",
+   "files": 0,
+   "weightBytes": 86950000000,
+   "params": 235000000000,
+   "bitsPerWeight": 2.96,
+   "quant": "",
+   "moe": true,
+   "expertCount": 128,
+   "expertUsed": 8,
+   "expertBytes": 84064000000,
+   "sharedBytes": 2886000000.0000043,
+   "embedBytes": 0,
+   "layers": 48,
+   "kvPerToken": 196608,
+   "contextLength": 0,
+   "manual": true
+  },
+  "numbers 32 32 4.89": {
+   "name": "32B at 4.89 bits per weight",
+   "arch": "From the numbers you entered",
+   "files": 0,
+   "weightBytes": 19560000000,
+   "params": 32000000000,
+   "bitsPerWeight": 4.89,
+   "quant": "",
+   "moe": false,
+   "expertCount": 0,
+   "expertUsed": 0,
+   "expertBytes": 0,
+   "sharedBytes": 19560000000,
+   "embedBytes": 0,
+   "layers": 48,
+   "kvPerToken": 196608,
+   "contextLength": 0,
+   "manual": true
+  },
+  "numbers 671 37 2.06": {
+   "name": "671B (37B active) at 2.06 bits per weight",
+   "arch": "From the numbers you entered",
+   "files": 0,
+   "weightBytes": 172782500000,
+   "params": 671000000000,
+   "bitsPerWeight": 2.06,
+   "quant": "",
+   "moe": true,
+   "expertCount": 128,
+   "expertUsed": 4.589920618023662,
+   "expertBytes": 169326850000,
+   "sharedBytes": 3455650000,
+   "embedBytes": 0,
+   "layers": 48,
+   "kvPerToken": 196608,
+   "contextLength": 0,
+   "manual": true
+  },
+  "numbers 8 8 8.5": {
+   "name": "8B at 8.5 bits per weight",
+   "arch": "From the numbers you entered",
+   "files": 0,
+   "weightBytes": 8500000000,
+   "params": 8000000000,
+   "bitsPerWeight": 8.5,
+   "quant": "",
+   "moe": false,
+   "expertCount": 0,
+   "expertUsed": 0,
+   "expertBytes": 0,
+   "sharedBytes": 8500000000,
+   "embedBytes": 0,
+   "layers": 48,
+   "kvPerToken": 196608,
+   "contextLength": 0,
+   "manual": true
+  }
+ },
+ "computers": {
+  "laptop": {},
+  "big": {
+   "vramGB": 32,
+   "gpuBW": 1792,
+   "pcieBW": 64,
+   "ramGB": 64
+  },
+  "tiny": {
+   "vramGB": 8,
+   "ramGB": 16,
+   "ctx": 32768,
+   "reuse": "none",
+   "ssdBW": 0.55
+  },
+  "no card": {
+   "vramGB": 0,
+   "gpuBW": 1,
+   "ramGB": 32
+  },
+  "long context": {
+   "reuse": "high",
+   "ctx": 131072
+  }
+ },
+ "plans": {
+  "small|laptop": {
+   "kv": 2097152,
+   "active": 120832,
+   "maxContext": 46137344,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 2294784,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12449.12565101921,
+      12464.979343748515
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 2294784,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12449.12565101921,
+      12464.979343748515
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "small|big": {
+   "kv": 2097152,
+   "active": 120832,
+   "maxContext": 130023424,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 2294784,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12480.873466635545,
+      12486.844217699208
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 2294784,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12480.873466635545,
+      12486.844217699208
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "small|tiny": {
+   "kv": 8388608,
+   "active": 120832,
+   "maxContext": 29360128,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 8586240,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12449.12565101921,
+      12464.979343748515
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 8586240,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12449.12565101921,
+      12464.979343748515
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "small|no card": {
+   "kv": 2097152,
+   "active": 120832,
+   "maxContext": 109051132,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 2294784,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 0.0 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 2097152,
+      "ram": 197632,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "yes",
+     "place": {
+      "vram": 0,
+      "ram": 2294784,
+      "ssd": 0
+     },
+     "tps": [
+      11925.6230529595,
+      12158.406669754517
+     ],
+     "note": "The model and its context sit in RAM. No graphics card needed, but slower."
+    }
+   ]
+  },
+  "small|long context": {
+   "kv": 33554432,
+   "active": 120832,
+   "maxContext": 46137344,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 33752064,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12449.12565101921,
+      12464.979343748515
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 33752064,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      12449.12565101921,
+      12464.979343748515
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "moe-30b|laptop": {
+   "kv": 805306368,
+   "active": 2003892224,
+   "maxContext": 109936,
+   "best": "cpumoe",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 20608169984,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 19.2 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 8797009920,
+      "ssd": 0
+     },
+     "tps": [
+      30.01259156193642,
+      48.66140024004726
+     ],
+     "note": "56% of the model on the GPU, the rest computed by the CPU."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 8797009920,
+      "ssd": 0
+     },
+     "tps": [
+      42.75970662079249,
+      67.33127659795836
+     ],
+     "note": "Shared weights on the GPU, 47% of experts computed by the CPU from RAM."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 8797009920,
+      "ssd": 0
+     },
+     "tps": [
+      18.64534440350585,
+      32.413003279685
+     ],
+     "note": "About 68% of expert reads hit video memory, 32% come from RAM and 0% from the SSD."
+    }
+   ]
+  },
+  "moe-30b|big": {
+   "kv": 805306368,
+   "active": 2003892224,
+   "maxContext": 328389,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 20608169984,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      252.96155562552337,
+      301.40415584661633
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 20608169984,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      252.96155562552337,
+      301.40415584661633
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "yes",
+     "place": {
+      "vram": 20608169984,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      252.96155562552337,
+      301.40415584661633
+     ],
+     "note": "All experts fit on the GPU too, so nothing runs on the CPU."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 20608169984,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      252.96155562552337,
+      301.40415584661633
+     ],
+     "note": "About 100% of expert reads hit video memory, 0% come from RAM and 0% from the SSD."
+    }
+   ]
+  },
+  "moe-30b|tiny": {
+   "kv": 3221225472,
+   "active": 2003892224,
+   "maxContext": 66245,
+   "best": "stream",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 23024089088,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 21.4 GB of video memory, you have 7.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 4770478080
+     },
+     "tps": [
+      0.11344643405441555,
+      0.2829866822683122
+     ],
+     "note": "4.4 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "ssd",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 4770478080
+     },
+     "tps": [
+      0.18358336246503232,
+      0.4577231465889885
+     ],
+     "note": "4.4 GB of experts don't fit in RAM and would be paged from the SSD."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 4770478080
+     },
+     "tps": [
+      0.6739694941837892,
+      1.1736119322637129
+     ],
+     "note": "About 18% of expert reads hit video memory, 57% come from RAM and 25% from the SSD."
+    }
+   ]
+  },
+  "moe-30b|no card": {
+   "kv": 805306368,
+   "active": 2003892224,
+   "maxContext": 82544,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 20608169984,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 19.2 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 805306368,
+      "ram": 19802863616,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "yes",
+     "place": {
+      "vram": 0,
+      "ram": 20608169984,
+      "ssd": 0
+     },
+     "tps": [
+      15.19303714889821,
+      25.513600936179063
+     ],
+     "note": "The model and its context sit in RAM. No graphics card needed, but slower."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 1809299456,
+      "ram": 18798870528,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 1.7 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 1809299456,
+      "ram": 18798870528,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 1.7 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "moe-30b|long context": {
+   "kv": 12884901888,
+   "active": 2003892224,
+   "maxContext": 109936,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 32687765504,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 30.4 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 12884901888,
+      "ram": 19802863616,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The context alone doesn't fit in video memory. Lower the context length."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 4770478080
+     },
+     "tps": [
+      1.3512656904939941,
+      3.2672949061770264
+     ],
+     "note": "4.4 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 13888894976,
+      "ram": 18798870528,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 12.9 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 13888894976,
+      "ram": 18798870528,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 12.9 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "dense-8b|laptop": {
+   "kv": 1073741824,
+   "active": 4876918784,
+   "maxContext": 90112,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 6246162432,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      69.084024548407,
+      96.60296146038652
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 6246162432,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      69.084024548407,
+      96.60296146038652
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "dense-8b|big": {
+   "kv": 1073741824,
+   "active": 4876918784,
+   "maxContext": 253952,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 6246162432,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      160.56074317354108,
+      213.58993417768485
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 6246162432,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      160.56074317354108,
+      213.58993417768485
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "dense-8b|tiny": {
+   "kv": 4294967296,
+   "active": 4876918784,
+   "maxContext": 57344,
+   "best": "layers",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 9467387904,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 8.8 GB of video memory, you have 7.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 7516192768,
+      "ram": 1951195136,
+      "ssd": 0
+     },
+     "tps": [
+      14.670898260436163,
+      24.300993698220925
+     ],
+     "note": "62% of the model on the GPU, the rest computed by the CPU."
+    }
+   ]
+  },
+  "dense-8b|no card": {
+   "kv": 1073741824,
+   "active": 4876918784,
+   "maxContext": 173529,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 6246162432,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 5.8 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 1073741824,
+      "ram": 5172420608,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "yes",
+     "place": {
+      "vram": 0,
+      "ram": 6246162432,
+      "ssd": 0
+     },
+     "tps": [
+      6.377795400740053,
+      10.869979311841279
+     ],
+     "note": "The model and its context sit in RAM. No graphics card needed, but slower."
+    }
+   ]
+  },
+  "dense-8b|long context": {
+   "kv": 17179869184,
+   "active": 4876918784,
+   "maxContext": 90112,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 22352289792,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 20.8 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 17179869184,
+      "ram": 5172420608,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The context alone doesn't fit in video memory. Lower the context length."
+    },
+    {
+     "key": "cpu",
+     "ok": "yes",
+     "place": {
+      "vram": 0,
+      "ram": 22352289792,
+      "ssd": 0
+     },
+     "tps": [
+      6.377795400740053,
+      10.869979311841279
+     ],
+     "note": "The model and its context sit in RAM. No graphics card needed, but slower."
+    }
+   ]
+  },
+  "numbers 30 3 4.89|laptop": {
+   "kv": 1610612736,
+   "active": 1833750000,
+   "maxContext": 56343,
+   "best": "cpumoe",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 19948112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 18.6 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 8136952672,
+      "ssd": 0
+     },
+     "tps": [
+      32.65113813430841,
+      52.76175081496035
+     ],
+     "note": "56% of the model on the GPU, the rest computed by the CPU."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 8136952672,
+      "ssd": 0
+     },
+     "tps": [
+      46.03565319407292,
+      72.22915462224353
+     ],
+     "note": "Shared weights on the GPU, 46% of experts computed by the CPU from RAM."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 8136952672,
+      "ssd": 0
+     },
+     "tps": [
+      20.152138748468385,
+      34.92452392488805
+     ],
+     "note": "About 69% of expert reads hit video memory, 31% come from RAM and 0% from the SSD."
+    }
+   ]
+  },
+  "numbers 30 3 4.89|big": {
+   "kv": 1610612736,
+   "active": 1833750000,
+   "maxContext": 165570,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 19948112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      264.51235097697275,
+      312.585717955058
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 19948112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      264.51235097697275,
+      312.585717955058
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "yes",
+     "place": {
+      "vram": 19948112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      264.51235097697275,
+      312.585717955058
+     ],
+     "note": "All experts fit on the GPU too, so nothing runs on the CPU."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 19948112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      264.51235097697275,
+      312.585717955058
+     ],
+     "note": "About 100% of expert reads hit video memory, 0% come from RAM and 0% from the SSD."
+    }
+   ]
+  },
+  "numbers 30 3 4.89|tiny": {
+   "kv": 6442450944,
+   "active": 1833750000,
+   "maxContext": 34498,
+   "best": "stream",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 24779950944,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 23.1 GB of video memory, you have 7.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 6526339936
+     },
+     "tps": [
+      0.08401580532962112,
+      0.20970860017872353
+     ],
+     "note": "6.1 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "ssd",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 6526339936
+     },
+     "tps": [
+      0.13437867389895408,
+      0.3353088441378282
+     ],
+     "note": "6.1 GB of experts don't fit in RAM and would be paged from the SSD."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 6526339936
+     },
+     "tps": [
+      0.5010450795740129,
+      0.872839151243798
+     ],
+     "note": "About 2% of expert reads hit video memory, 61% come from RAM and 37% from the SSD."
+    }
+   ]
+  },
+  "numbers 30 3 4.89|no card": {
+   "kv": 1610612736,
+   "active": 1833750000,
+   "maxContext": 48725,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 19948112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 18.6 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 1610612736,
+      "ram": 18337500000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "yes",
+     "place": {
+      "vram": 0,
+      "ram": 19948112736,
+      "ssd": 0
+     },
+     "tps": [
+      16.557889359085074,
+      27.75470048775169
+     ],
+     "note": "The model and its context sit in RAM. No graphics card needed, but slower."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 2344112736,
+      "ram": 17604000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 2.2 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 2344112736,
+      "ram": 17604000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 2.2 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 30 3 4.89|long context": {
+   "kv": 25769803776,
+   "active": 1833750000,
+   "maxContext": 56343,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 44107303776,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 41.1 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 25769803776,
+      "ram": 18337500000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The context alone doesn't fit in video memory. Lower the context length."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 16190016352
+     },
+     "tps": [
+      0.43073235332438825,
+      1.0740465213340027
+     ],
+     "note": "15.1 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 26503303776,
+      "ram": 17604000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 24.7 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 26503303776,
+      "ram": 17604000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The shared weights and context need 24.7 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 235 22 2.96|laptop": {
+   "kv": 1610612736,
+   "active": 8140000000,
+   "maxContext": 45395,
+   "best": "stream",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 88560612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 82.5 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 11811160064,
+      "ram": 27917287424,
+      "ssd": 48832165248
+     },
+     "tps": [
+      0.1510896067431514,
+      0.3752895344604586
+     ],
+     "note": "45.5 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "ssd",
+     "place": {
+      "vram": 11811160064,
+      "ram": 27917287424,
+      "ssd": 48832165248
+     },
+     "tps": [
+      0.22590605596166213,
+      0.5603495013020882
+     ],
+     "note": "45.5 GB of experts don't fit in RAM and would be paged from the SSD."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 27917287424,
+      "ssd": 48832165248
+     },
+     "tps": [
+      0.7741307584077265,
+      1.327234837662287
+     ],
+     "note": "About 23% of expert reads hit video memory, 36% come from RAM and 41% from the SSD."
+    }
+   ]
+  },
+  "numbers 235 22 2.96|big": {
+   "kv": 1610612736,
+   "active": 8140000000,
+   "maxContext": 154622,
+   "best": "stream",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 88560612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 82.5 GB of video memory, you have 31.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 33285996544,
+      "ram": 55274616192,
+      "ssd": 0
+     },
+     "tps": [
+      5.884551339455111,
+      9.975756581606587
+     ],
+     "note": "36% of the model on the GPU, the rest computed by the CPU."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "yes",
+     "place": {
+      "vram": 33285996544,
+      "ram": 55274616192,
+      "ssd": 0
+     },
+     "tps": [
+      8.559060354318168,
+      14.399037718865953
+     ],
+     "note": "Shared weights on the GPU, 66% of experts computed by the CPU from RAM."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 33285996544,
+      "ram": 55274616192,
+      "ssd": 0
+     },
+     "tps": [
+      11.357696648924273,
+      19.767950787737743
+     ],
+     "note": "About 53% of expert reads hit video memory, 47% come from RAM and 0% from the SSD."
+    }
+   ]
+  },
+  "numbers 235 22 2.96|tiny": {
+   "kv": 6442450944,
+   "active": 8140000000,
+   "maxContext": 23550,
+   "best": "layers",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 93392450944,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 87.0 GB of video memory, you have 7.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 75138839936
+     },
+     "tps": [
+      0.00781676603249463,
+      0.019539201502005075
+     ],
+     "note": "70.0 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 9328450944,
+      "ram": 10737418240,
+      "ssd": 73326581760
+     },
+     "tps": null,
+     "note": "The shared weights and context need 8.7 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 9328450944,
+      "ram": 10737418240,
+      "ssd": 73326581760
+     },
+     "tps": null,
+     "note": "The shared weights and context need 8.7 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 235 22 2.96|no card": {
+   "kv": 1610612736,
+   "active": 8140000000,
+   "maxContext": 0,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 88560612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 82.5 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 1610612736,
+      "ram": 27917287424,
+      "ssd": 59032712576
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 60643325312
+     },
+     "tps": [
+      0.1220881192052601,
+      0.3037785608389224
+     ],
+     "note": "56.5 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 4496612736,
+      "ram": 27917287424,
+      "ssd": 56146712576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 4.2 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 4496612736,
+      "ram": 27917287424,
+      "ssd": 56146712576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 4.2 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 235 22 2.96|long context": {
+   "kv": 25769803776,
+   "active": 8140000000,
+   "maxContext": 45395,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 112719803776,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 105 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 25769803776,
+      "ram": 27917287424,
+      "ssd": 59032712576
+     },
+     "tps": null,
+     "note": "The context alone doesn't fit in video memory. Lower the context length."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 84802516352
+     },
+     "tps": [
+      0.08810805016947097,
+      0.22015726500396812
+     ],
+     "note": "79.0 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 28655803776,
+      "ram": 27917287424,
+      "ssd": 56146712576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 26.7 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 28655803776,
+      "ram": 27917287424,
+      "ssd": 56146712576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 26.7 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 32 32 4.89|laptop": {
+   "kv": 1610612736,
+   "active": 19560000000,
+   "maxContext": 60074,
+   "best": "layers",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 21170612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 19.7 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 9359452672,
+      "ssd": 0
+     },
+     "tps": [
+      3.049051758992325,
+      5.128436715633078
+     ],
+     "note": "52% of the model on the GPU, the rest computed by the CPU."
+    }
+   ]
+  },
+  "numbers 32 32 4.89|big": {
+   "kv": 1610612736,
+   "active": 19560000000,
+   "maxContext": 169301,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 21170612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      45.943680208118906,
+      64.25094583702632
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 21170612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      45.943680208118906,
+      64.25094583702632
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "numbers 32 32 4.89|tiny": {
+   "kv": 6442450944,
+   "active": 19560000000,
+   "maxContext": 38229,
+   "best": "layers",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 26002450944,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 24.2 GB of video memory, you have 7.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 7748839936
+     },
+     "tps": [
+      0.0070803870825780916,
+      0.017680700333842503
+     ],
+     "note": "7.2 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    }
+   ]
+  },
+  "numbers 32 32 4.89|no card": {
+   "kv": 1610612736,
+   "active": 19560000000,
+   "maxContext": 42507,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 21170612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 19.7 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 1610612736,
+      "ram": 19560000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "yes",
+     "place": {
+      "vram": 0,
+      "ram": 21170612736,
+      "ssd": 0
+     },
+     "tps": [
+      1.5983518057134878,
+      2.7340385850959747
+     ],
+     "note": "The model and its context sit in RAM. No graphics card needed, but slower."
+    }
+   ]
+  },
+  "numbers 32 32 4.89|long context": {
+   "kv": 25769803776,
+   "active": 19560000000,
+   "maxContext": 60074,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 45329803776,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 42.2 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 25769803776,
+      "ram": 19560000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The context alone doesn't fit in video memory. Lower the context length."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 17412516352
+     },
+     "tps": [
+      0.04008751619082747,
+      0.1000813151039287
+     ],
+     "note": "16.2 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    }
+   ]
+  },
+  "numbers 671 37 2.06|laptop": {
+   "kv": 1610612736,
+   "active": 9527500000,
+   "maxContext": 42498,
+   "best": "stream",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 174393112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 162 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 11811160064,
+      "ram": 27917287424,
+      "ssd": 134664665248
+     },
+     "tps": [
+      0.09380368565595083,
+      0.23392831808553244
+     ],
+     "note": "125 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "ssd",
+     "place": {
+      "vram": 11811160064,
+      "ram": 27917287424,
+      "ssd": 134664665248
+     },
+     "tps": [
+      0.14404478923560166,
+      0.35883519681700615
+     ],
+     "note": "125 GB of experts don't fit in RAM and would be paged from the SSD."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 11811160064,
+      "ram": 27917287424,
+      "ssd": 134664665248
+     },
+     "tps": [
+      0.4979508952091641,
+      0.855846885734637
+     ],
+     "note": "About 14% of expert reads hit video memory, 24% come from RAM and 61% from the SSD."
+    }
+   ]
+  },
+  "numbers 671 37 2.06|big": {
+   "kv": 1610612736,
+   "active": 9527500000,
+   "maxContext": 151724,
+   "best": "stream",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 174393112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 162 GB of video memory, you have 31.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 33285996544,
+      "ram": 62277025792,
+      "ssd": 78830090400
+     },
+     "tps": [
+      0.158154447793413,
+      0.39201688473638807
+     ],
+     "note": "73.4 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "ssd",
+     "place": {
+      "vram": 33285996544,
+      "ram": 62277025792,
+      "ssd": 78830090400
+     },
+     "tps": [
+      0.2429616129327638,
+      0.6017349874382122
+     ],
+     "note": "73.4 GB of experts don't fit in RAM and would be paged from the SSD."
+    },
+    {
+     "key": "stream",
+     "ok": "yes",
+     "place": {
+      "vram": 33285996544,
+      "ram": 62277025792,
+      "ssd": 78830090400
+     },
+     "tps": [
+      1.2254113857043967,
+      2.1353345641621164
+     ],
+     "note": "About 34% of expert reads hit video memory, 35% come from RAM and 31% from the SSD."
+    }
+   ]
+  },
+  "numbers 671 37 2.06|tiny": {
+   "kv": 6442450944,
+   "active": 9527500000,
+   "maxContext": 20652,
+   "best": "layers",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 179224950944,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 167 GB of video memory, you have 7.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "ssd",
+     "place": {
+      "vram": 7516192768,
+      "ram": 10737418240,
+      "ssd": 160971339936
+     },
+     "tps": [
+      0.006195530871796305,
+      0.015487709453163537
+     ],
+     "note": "150 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 9898100944,
+      "ram": 10737418240,
+      "ssd": 158589431760
+     },
+     "tps": null,
+     "note": "The shared weights and context need 9.2 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 9898100944,
+      "ram": 10737418240,
+      "ssd": 158589431760
+     },
+     "tps": null,
+     "note": "The shared weights and context need 9.2 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 671 37 2.06|no card": {
+   "kv": 1610612736,
+   "active": 9527500000,
+   "maxContext": 0,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 174393112736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 162 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 1610612736,
+      "ram": 27917287424,
+      "ssd": 144865212576
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 146475825312
+     },
+     "tps": [
+      0.08630647129315892,
+      0.215318676753446
+     ],
+     "note": "136 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 5066262736,
+      "ram": 27917287424,
+      "ssd": 141409562576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 4.7 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 5066262736,
+      "ram": 27917287424,
+      "ssd": 141409562576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 4.7 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 671 37 2.06|long context": {
+   "kv": 25769803776,
+   "active": 9527500000,
+   "maxContext": 42498,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 198552303776,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 185 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 25769803776,
+      "ram": 27917287424,
+      "ssd": 144865212576
+     },
+     "tps": null,
+     "note": "The context alone doesn't fit in video memory. Lower the context length."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 170635016352
+     },
+     "tps": [
+      0.07436467418009281,
+      0.1858479635676131
+     ],
+     "note": "159 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    },
+    {
+     "key": "cpumoe",
+     "ok": "no",
+     "place": {
+      "vram": 29225453776,
+      "ram": 27917287424,
+      "ssd": 141409562576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 27.2 GB of video memory."
+    },
+    {
+     "key": "stream",
+     "ok": "no",
+     "place": {
+      "vram": 29225453776,
+      "ram": 27917287424,
+      "ssd": 141409562576
+     },
+     "tps": null,
+     "note": "The shared weights and context need 27.2 GB of video memory, which this approach also requires."
+    }
+   ]
+  },
+  "numbers 8 8 8.5|laptop": {
+   "kv": 1610612736,
+   "active": 8500000000,
+   "maxContext": 60074,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 10110612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      40.13189669250629,
+      56.398360419093535
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 10110612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      40.13189669250629,
+      56.398360419093535
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "numbers 8 8 8.5|big": {
+   "kv": 1610612736,
+   "active": 8500000000,
+   "maxContext": 169301,
+   "best": "gpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "yes",
+     "place": {
+      "vram": 10110612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      94.83897389156951,
+      127.40266351193405
+     ],
+     "note": "Fastest option. The whole model and its context fit in video memory."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 10110612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": [
+      94.83897389156951,
+      127.40266351193405
+     ],
+     "note": "Everything fits on the GPU, so this is the same as the row above."
+    }
+   ]
+  },
+  "numbers 8 8 8.5|tiny": {
+   "kv": 6442450944,
+   "active": 8500000000,
+   "maxContext": 38229,
+   "best": "layers",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 14942450944,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 13.9 GB of video memory, you have 7.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "yes",
+     "place": {
+      "vram": 7516192768,
+      "ram": 7426258176,
+      "ssd": 0
+     },
+     "tps": [
+      4.138527307757174,
+      7.0395502110903
+     ],
+     "note": "13% of the model on the GPU, the rest computed by the CPU."
+    }
+   ]
+  },
+  "numbers 8 8 8.5|no card": {
+   "kv": 1610612736,
+   "active": 8500000000,
+   "maxContext": 98761,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 10110612736,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 9.4 GB of video memory, you have 0.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 1610612736,
+      "ram": 8500000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs a graphics card."
+    },
+    {
+     "key": "cpu",
+     "ok": "yes",
+     "place": {
+      "vram": 0,
+      "ram": 10110612736,
+      "ssd": 0
+     },
+     "tps": [
+      3.663461013672186,
+      6.248823696134582
+     ],
+     "note": "The model and its context sit in RAM. No graphics card needed, but slower."
+    }
+   ]
+  },
+  "numbers 8 8 8.5|long context": {
+   "kv": 25769803776,
+   "active": 8500000000,
+   "maxContext": 60074,
+   "best": "cpu",
+   "ways": [
+    {
+     "key": "gpu",
+     "ok": "no",
+     "place": {
+      "vram": 34269803776,
+      "ram": 0,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "Needs 31.9 GB of video memory, you have 11.0 GB free."
+    },
+    {
+     "key": "layers",
+     "ok": "no",
+     "place": {
+      "vram": 25769803776,
+      "ram": 8500000000,
+      "ssd": 0
+     },
+     "tps": null,
+     "note": "The context alone doesn't fit in video memory. Lower the context length."
+    },
+    {
+     "key": "cpu",
+     "ok": "ssd",
+     "place": {
+      "vram": 0,
+      "ram": 27917287424,
+      "ssd": 6352516352
+     },
+     "tps": [
+      0.10934432797876485,
+      0.2723404183834065
+     ],
+     "note": "5.9 GB doesn't fit in RAM and would be paged in from the SSD on every token. Expect it to crawl."
+    }
+   ]
+  }
+ },
+ "sizes": {
+  "small|laptop": [
+   {
+    "name": "This file",
+    "bytes": 197632,
+    "best": "gpu",
+    "tps": [
+     12449.12565101921,
+     12464.979343748515
+    ]
+   },
+   {
+    "name": "Q8_0",
+    "bytes": 67048,
+    "best": "gpu",
+    "tps": [
+     12482.693991985558,
+     12488.0969696416
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 51745.28,
+    "best": "gpu",
+    "tps": [
+     12486.639612101217,
+     12490.811664326367
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 44882.72,
+    "best": "gpu",
+    "tps": [
+     12488.40984990433,
+     12492.029462316024
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 38572.32,
+    "best": "gpu",
+    "tps": [
+     12490.038097820021,
+     12493.149486147542
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 33524,
+    "best": "gpu",
+    "tps": [
+     12491.341001885146,
+     12494.045649828366
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 30842.08,
+    "best": "gpu",
+    "tps": [
+     12492.033280237942,
+     12494.521789079305
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 24137.28,
+    "best": "gpu",
+    "tps": [
+     12493.764311873523,
+     12495.712295993422
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 23348.48,
+    "best": "gpu",
+    "tps": [
+     12493.967994194762,
+     12495.852370545774
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 16249.28,
+    "best": "gpu",
+    "tps": [
+     12495.801433981565,
+     12497.113182850018
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 13804,
+    "best": "gpu",
+    "tps": [
+     12496.43307673003,
+     12497.547521556835
+    ]
+   }
+  ],
+  "small|big": [
+   {
+    "name": "This file",
+    "bytes": 197632,
+    "best": "gpu",
+    "tps": [
+     12480.873466635545,
+     12486.844217699208
+    ]
+   },
+   {
+    "name": "Q8_0",
+    "bytes": 67048,
+    "best": "gpu",
+    "tps": [
+     12493.504626545331,
+     12495.533705493644
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 51745.28,
+    "best": "gpu",
+    "tps": [
+     12494.986505426345,
+     12496.552790416448
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 44882.72,
+    "best": "gpu",
+    "tps": [
+     12495.651173536551,
+     12497.009856716022
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 38572.32,
+    "best": "gpu",
+    "tps": [
+     12496.262425014687,
+     12497.43017707495
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 33524,
+    "best": "gpu",
+    "tps": [
+     12496.75146925585,
+     12497.766453719802
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 30842.08,
+    "best": "gpu",
+    "tps": [
+     12497.011289578308,
+     12497.945108048163
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 24137.28,
+    "best": "gpu",
+    "tps": [
+     12497.660887653816,
+     12498.391766216011
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 23348.48,
+    "best": "gpu",
+    "tps": [
+     12497.737315396702,
+     12498.444316334695
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 16249.28,
+    "best": "gpu",
+    "tps": [
+     12498.4252071495,
+     12498.917287289074
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 13804,
+    "best": "gpu",
+    "tps": [
+     12498.662165176052,
+     12499.080207795285
+    ]
+   }
+  ],
+  "small|tiny": [
+   {
+    "name": "This file",
+    "bytes": 197632,
+    "best": "gpu",
+    "tps": [
+     12449.12565101921,
+     12464.979343748515
+    ]
+   },
+   {
+    "name": "Q8_0",
+    "bytes": 67048,
+    "best": "gpu",
+    "tps": [
+     12482.693991985558,
+     12488.0969696416
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 51745.28,
+    "best": "gpu",
+    "tps": [
+     12486.639612101217,
+     12490.811664326367
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 44882.72,
+    "best": "gpu",
+    "tps": [
+     12488.40984990433,
+     12492.029462316024
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 38572.32,
+    "best": "gpu",
+    "tps": [
+     12490.038097820021,
+     12493.149486147542
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 33524,
+    "best": "gpu",
+    "tps": [
+     12491.341001885146,
+     12494.045649828366
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 30842.08,
+    "best": "gpu",
+    "tps": [
+     12492.033280237942,
+     12494.521789079305
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 24137.28,
+    "best": "gpu",
+    "tps": [
+     12493.764311873523,
+     12495.712295993422
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 23348.48,
+    "best": "gpu",
+    "tps": [
+     12493.967994194762,
+     12495.852370545774
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 16249.28,
+    "best": "gpu",
+    "tps": [
+     12495.801433981565,
+     12497.113182850018
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 13804,
+    "best": "gpu",
+    "tps": [
+     12496.43307673003,
+     12497.547521556835
+    ]
+   }
+  ],
+  "small|no card": [
+   {
+    "name": "This file",
+    "bytes": 197632,
+    "best": "cpu",
+    "tps": [
+     11925.6230529595,
+     12158.406669754517
+    ]
+   },
+   {
+    "name": "Q8_0",
+    "bytes": 67048,
+    "best": "cpu",
+    "tps": [
+     12299.03723326414,
+     12381.981139513067
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 51745.28,
+    "best": "cpu",
+    "tps": [
+     12344.332833099596,
+     12408.72051199832
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 44882.72,
+    "best": "cpu",
+    "tps": [
+     12364.754346054091,
+     12420.749425338363
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 38572.32,
+    "best": "cpu",
+    "tps": [
+     12383.592471179876,
+     12431.831095731986
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 33524,
+    "best": "cpu",
+    "tps": [
+     12398.704350472577,
+     12440.710679434444
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 30842.08,
+    "best": "cpu",
+    "tps": [
+     12406.747547601262,
+     12445.433119586793
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 24137.28,
+    "best": "cpu",
+    "tps": [
+     12426.90126967281,
+     12457.254920273948
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 23348.48,
+    "best": "cpu",
+    "tps": [
+     12429.276601276571,
+     12458.647197052293
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 16249.28,
+    "best": "cpu",
+    "tps": [
+     12450.695518930961,
+     12471.191706778134
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 13804,
+    "best": "cpu",
+    "tps": [
+     12458.090248996972,
+     12475.5184447187
+    ]
+   }
+  ],
+  "small|long context": [
+   {
+    "name": "This file",
+    "bytes": 197632,
+    "best": "gpu",
+    "tps": [
+     12449.12565101921,
+     12464.979343748515
+    ]
+   },
+   {
+    "name": "Q8_0",
+    "bytes": 67048,
+    "best": "gpu",
+    "tps": [
+     12482.693991985558,
+     12488.0969696416
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 51745.28,
+    "best": "gpu",
+    "tps": [
+     12486.639612101217,
+     12490.811664326367
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 44882.72,
+    "best": "gpu",
+    "tps": [
+     12488.40984990433,
+     12492.029462316024
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 38572.32,
+    "best": "gpu",
+    "tps": [
+     12490.038097820021,
+     12493.149486147542
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 33524,
+    "best": "gpu",
+    "tps": [
+     12491.341001885146,
+     12494.045649828366
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 30842.08,
+    "best": "gpu",
+    "tps": [
+     12492.033280237942,
+     12494.521789079305
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 24137.28,
+    "best": "gpu",
+    "tps": [
+     12493.764311873523,
+     12495.712295993422
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 23348.48,
+    "best": "gpu",
+    "tps": [
+     12493.967994194762,
+     12495.852370545774
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 16249.28,
+    "best": "gpu",
+    "tps": [
+     12495.801433981565,
+     12497.113182850018
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 13804,
+    "best": "gpu",
+    "tps": [
+     12496.43307673003,
+     12497.547521556835
+    ]
+   }
+  ],
+  "moe-30b|laptop": [
+   {
+    "name": "Q8_0",
+    "bytes": 32440367231.999996,
+    "best": "cpumoe",
+    "tps": [
+     20.04175614218147,
+     32.83692547826603
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 25036330475.519997,
+    "best": "cpumoe",
+    "tps": [
+     29.099717930361024,
+     46.91995043473325
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21715963476.48,
+    "best": "cpumoe",
+    "tps": [
+     36.496940646123086,
+     58.09309758197649
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 19802863616,
+    "best": "cpumoe",
+    "tps": [
+     42.75970662079249,
+     67.33127659795836
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18662752442.879997,
+    "best": "cpumoe",
+    "tps": [
+     47.630558934571916,
+     74.38030671709627
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 16220183615.999998,
+    "best": "cpumoe",
+    "tps": [
+     63.00713240596609,
+     95.88688607859316
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14922568926.72,
+    "best": "cpumoe",
+    "tps": [
+     76.0499625086846,
+     113.28890792314377
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11678532203.519999,
+    "best": "cpumoe",
+    "tps": [
+     157.62108714931463,
+     207.37954943009737
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11296880824.32,
+    "best": "cpumoe",
+    "tps": [
+     180.38332205732576,
+     229.83697738281117
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7862018411.52,
+    "best": "gpu",
+    "tps": [
+     245.5478337482959,
+     294.1296024861918
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6678899136,
+    "best": "gpu",
+    "tps": [
+     266.766088482066,
+     314.7460919237247
+    ]
+   }
+  ],
+  "moe-30b|big": [
+   {
+    "name": "Q8_0",
+    "bytes": 32440367231.999996,
+    "best": "gpu",
+    "tps": [
+     190.4519337777453,
+     237.5390176349149
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 25036330475.519997,
+    "best": "gpu",
+    "tps": [
+     222.6927215109064,
+     271.2075042617687
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21715963476.48,
+    "best": "gpu",
+    "tps": [
+     240.98773436720924,
+     289.6164712952547
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 19802863616,
+    "best": "gpu",
+    "tps": [
+     252.96155562552337,
+     301.40415584661633
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18662752442.879997,
+    "best": "gpu",
+    "tps": [
+     260.68046388038726,
+     308.8966781991886
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 16220183615.999998,
+    "best": "gpu",
+    "tps": [
+     278.91401690948186,
+     326.27307204320283
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14922568926.72,
+    "best": "gpu",
+    "tps": [
+     289.6781098877072,
+     336.3239297692621
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11678532203.519999,
+    "best": "gpu",
+    "tps": [
+     320.61139641771837,
+     364.38627145093784
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11296880824.32,
+    "best": "gpu",
+    "tps": [
+     324.6904648900838,
+     367.998651548915
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7862018411.52,
+    "best": "gpu",
+    "tps": [
+     366.6768015491315,
+     404.0488645250471
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6678899136,
+    "best": "gpu",
+    "tps": [
+     383.770219170939,
+     418.1586992945863
+    ]
+   }
+  ],
+  "moe-30b|tiny": [
+   {
+    "name": "Q8_0",
+    "bytes": 32440367231.999996,
+    "best": "stream",
+    "tps": [
+     0.19319426578862148,
+     0.33723175886311785
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 25036330475.519997,
+    "best": "stream",
+    "tps": [
+     0.33191204624123816,
+     0.5789673137414066
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21715963476.48,
+    "best": "stream",
+    "tps": [
+     0.4895455501835173,
+     0.8532569711964678
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 19802863616,
+    "best": "stream",
+    "tps": [
+     0.6739694941837892,
+     1.1736119322637129
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18662752442.879997,
+    "best": "stream",
+    "tps": [
+     0.86908745059353,
+     1.51189754967769
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 16220183615.999998,
+    "best": "stream",
+    "tps": [
+     2.288490392413387,
+     3.952991672134182
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14922568926.72,
+    "best": "cpumoe",
+    "tps": [
+     39.38694725856932,
+     63.09664272314229
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11678532203.519999,
+    "best": "cpumoe",
+    "tps": [
+     53.80914927445675,
+     84.43242870615532
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11296880824.32,
+    "best": "cpumoe",
+    "tps": [
+     56.23151732505153,
+     87.93045264892201
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7862018411.52,
+    "best": "cpumoe",
+    "tps": [
+     94.53216494364827,
+     140.21060960336044
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6678899136,
+    "best": "cpumoe",
+    "tps": [
+     123.50840340096578,
+     176.3198095805275
+    ]
+   }
+  ],
+  "moe-30b|no card": [
+   {
+    "name": "Q8_0",
+    "bytes": 32440367231.999996,
+    "best": "cpu",
+    "tps": [
+     1.163228366192004,
+     2.7696119584819305
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 25036330475.519997,
+    "best": "cpu",
+    "tps": [
+     12.090888503658176,
+     20.389148851373186
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21715963476.48,
+    "best": "cpu",
+    "tps": [
+     13.89027976795371,
+     23.36678203905312
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 19802863616,
+    "best": "cpu",
+    "tps": [
+     15.19303714889821,
+     25.513600936179063
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18662752442.879997,
+    "best": "cpu",
+    "tps": [
+     16.0925052598993,
+     26.991457915067727
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 16220183615.999998,
+    "best": "cpu",
+    "tps": [
+     18.43009537512356,
+     30.815568483717783
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14922568926.72,
+    "best": "cpu",
+    "tps": [
+     19.971260304631933,
+     33.32373716775703
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11678532203.519999,
+    "best": "cpu",
+    "tps": [
+     25.249887504268553,
+     41.83677996703174
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11296880824.32,
+    "best": "cpu",
+    "tps": [
+     26.06024198405506,
+     43.13313271407056
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7862018411.52,
+    "best": "cpu",
+    "tps": [
+     36.64472211167353,
+     59.813556328358786
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6678899136,
+    "best": "cpu",
+    "tps": [
+     42.60506914448647,
+     69.0052951662375
+    ]
+   }
+  ],
+  "moe-30b|long context": [
+   {
+    "name": "Q8_0",
+    "bytes": 32440367231.999996,
+    "best": "cpu",
+    "tps": [
+     0.389571148023041,
+     0.96449230634813
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 25036330475.519997,
+    "best": "cpu",
+    "tps": [
+     0.6681824605876777,
+     1.6428893933405344
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21715963476.48,
+    "best": "cpu",
+    "tps": [
+     0.9836664702215411,
+     2.399884495046764
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 19802863616,
+    "best": "cpu",
+    "tps": [
+     1.3512656904939941,
+     3.2672949061770264
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18662752442.879997,
+    "best": "cpu",
+    "tps": [
+     1.7384278987378647,
+     4.1642761817720535
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 16220183615.999998,
+    "best": "cpu",
+    "tps": [
+     4.501777671507761,
+     10.111365437512536
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14922568926.72,
+    "best": "cpu",
+    "tps": [
+     19.971260304631933,
+     33.32373716775703
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11678532203.519999,
+    "best": "cpu",
+    "tps": [
+     25.249887504268553,
+     41.83677996703174
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11296880824.32,
+    "best": "cpu",
+    "tps": [
+     26.06024198405506,
+     43.13313271407056
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7862018411.52,
+    "best": "cpu",
+    "tps": [
+     36.64472211167353,
+     59.813556328358786
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6678899136,
+    "best": "cpu",
+    "tps": [
+     42.60506914448647,
+     69.0052951662375
+    ]
+   }
+  ],
+  "dense-8b|laptop": [
+   {
+    "name": "Q8_0",
+    "bytes": 8532152575.999999,
+    "best": "gpu",
+    "tps": [
+     43.3915047460566,
+     61.5607552361548
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6584814223.359999,
+    "best": "gpu",
+    "tps": [
+     55.315181621563255,
+     77.94975939244108
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5711523312.64,
+    "best": "gpu",
+    "tps": [
+     63.08986288938128,
+     88.51786319770135
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 5172420608,
+    "best": "gpu",
+    "tps": [
+     69.084024548407,
+     96.60296146038652
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4908497187.839999,
+    "best": "gpu",
+    "tps": [
+     72.45408884757929,
+     101.12483733525114
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4266076287.9999995,
+    "best": "gpu",
+    "tps": [
+     82.21660658056716,
+     114.12844397024797
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3924790184.9599996,
+    "best": "gpu",
+    "tps": [
+     88.55549951710694,
+     122.49658336784793
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3071574927.36,
+    "best": "gpu",
+    "tps": [
+     109.70018548165538,
+     149.9906674416151
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2971196661.7599993,
+    "best": "gpu",
+    "tps": [
+     112.87083707710254,
+     154.05868233244937
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2067792271.36,
+    "best": "gpu",
+    "tps": [
+     152.55412220007344,
+     203.8072277913826
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1756619647.9999998,
+    "best": "gpu",
+    "tps": [
+     173.5739747162425,
+     229.313237367653
+    ]
+   }
+  ],
+  "dense-8b|big": [
+   {
+    "name": "Q8_0",
+    "bytes": 8532152575.999999,
+    "best": "gpu",
+    "tps": [
+     105.90702067676618,
+     145.1053807327105
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6584814223.359999,
+    "best": "gpu",
+    "tps": [
+     131.93774257814397,
+     178.22798998271986
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5711523312.64,
+    "best": "gpu",
+    "tps": [
+     148.28209413127308,
+     198.5532206400936
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 5172420608,
+    "best": "gpu",
+    "tps": [
+     160.56074317354108,
+     213.58993417768485
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4908497187.839999,
+    "best": "gpu",
+    "tps": [
+     167.3446541254438,
+     221.81370081216735
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4266076287.9999995,
+    "best": "gpu",
+    "tps": [
+     186.52810714523935,
+     244.75181135724387
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3924790184.9599996,
+    "best": "gpu",
+    "tps": [
+     198.62422763151974,
+     258.97947407595393
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3071574927.36,
+    "best": "gpu",
+    "tps": [
+     237.05625012098457,
+     303.01601974418537
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2971196661.7599993,
+    "best": "gpu",
+    "tps": [
+     242.57821823476863,
+     309.2014584548901
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2067792271.36,
+    "best": "gpu",
+    "tps": [
+     306.9232054582838,
+     378.7916094156536
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1756619647.9999998,
+    "best": "gpu",
+    "tps": [
+     337.7851005657265,
+     410.62404000885533
+    ]
+   }
+  ],
+  "dense-8b|tiny": [
+   {
+    "name": "Q8_0",
+    "bytes": 8532152575.999999,
+    "best": "layers",
+    "tps": [
+     5.911009182082636,
+     9.992481917201587
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6584814223.359999,
+    "best": "layers",
+    "tps": [
+     9.039370140298228,
+     15.169478331100143
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5711523312.64,
+    "best": "layers",
+    "tps": [
+     11.852439948377247,
+     19.7606460067273
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 5172420608,
+    "best": "layers",
+    "tps": [
+     14.670898260436163,
+     24.300993698220925
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4908497187.839999,
+    "best": "layers",
+    "tps": [
+     16.603840238368512,
+     27.380936820461766
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4266076287.9999995,
+    "best": "layers",
+    "tps": [
+     24.44270334181829,
+     39.596650493190474
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3924790184.9599996,
+    "best": "layers",
+    "tps": [
+     32.62547218975193,
+     51.89678789827867
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3071574927.36,
+    "best": "gpu",
+    "tps": [
+     109.70018548165538,
+     149.9906674416151
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2971196661.7599993,
+    "best": "gpu",
+    "tps": [
+     112.87083707710254,
+     154.05868233244937
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2067792271.36,
+    "best": "gpu",
+    "tps": [
+     152.55412220007344,
+     203.8072277913826
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1756619647.9999998,
+    "best": "gpu",
+    "tps": [
+     173.5739747162425,
+     229.313237367653
+    ]
+   }
+  ],
+  "dense-8b|no card": [
+   {
+    "name": "Q8_0",
+    "bytes": 8532152575.999999,
+    "best": "cpu",
+    "tps": [
+     3.8788602588550622,
+     6.625976455865122
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6584814223.359999,
+    "best": "cpu",
+    "tps": [
+     5.018593472443846,
+     8.564007759899814
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5711523312.64,
+    "best": "cpu",
+    "tps": [
+     5.780258175302699,
+     9.85692207932364
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 5172420608,
+    "best": "cpu",
+    "tps": [
+     6.377795400740053,
+     10.869979311841279
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4908497187.839999,
+    "best": "cpu",
+    "tps": [
+     6.717772316588777,
+     11.445880933967342
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4266076287.9999995,
+    "best": "cpu",
+    "tps": [
+     7.7193941800366765,
+     13.140505005446384
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3924790184.9599996,
+    "best": "cpu",
+    "tps": [
+     8.383442775935714,
+     14.262297644546788
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3071574927.36,
+    "best": "cpu",
+    "tps": [
+     10.680341136807494,
+     18.132098409123156
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2971196661.7599993,
+    "best": "cpu",
+    "tps": [
+     11.036066436646587,
+     18.72998329482368
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2067792271.36,
+    "best": "cpu",
+    "tps": [
+     15.76038168687737,
+     26.634014562321404
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1756619647.9999998,
+    "best": "cpu",
+    "tps": [
+     18.48615944003398,
+     31.16383931225038
+    ]
+   }
+  ],
+  "dense-8b|long context": [
+   {
+    "name": "Q8_0",
+    "bytes": 8532152575.999999,
+    "best": "cpu",
+    "tps": [
+     3.8788602588550622,
+     6.625976455865122
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6584814223.359999,
+    "best": "cpu",
+    "tps": [
+     5.018593472443846,
+     8.564007759899814
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5711523312.64,
+    "best": "cpu",
+    "tps": [
+     5.780258175302699,
+     9.85692207932364
+    ]
+   },
+   {
+    "name": "This file",
+    "bytes": 5172420608,
+    "best": "cpu",
+    "tps": [
+     6.377795400740053,
+     10.869979311841279
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4908497187.839999,
+    "best": "cpu",
+    "tps": [
+     6.717772316588777,
+     11.445880933967342
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4266076287.9999995,
+    "best": "cpu",
+    "tps": [
+     7.7193941800366765,
+     13.140505005446384
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3924790184.9599996,
+    "best": "cpu",
+    "tps": [
+     8.383442775935714,
+     14.262297644546788
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3071574927.36,
+    "best": "cpu",
+    "tps": [
+     10.680341136807494,
+     18.132098409123156
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2971196661.7599993,
+    "best": "cpu",
+    "tps": [
+     11.036066436646587,
+     18.72998329482368
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2067792271.36,
+    "best": "cpu",
+    "tps": [
+     15.76038168687737,
+     26.634014562321404
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1756619647.9999998,
+    "best": "cpu",
+    "tps": [
+     18.48615944003398,
+     31.16383931225038
+    ]
+   }
+  ],
+  "numbers 30 3 4.89|laptop": [
+   {
+    "name": "Q8_0",
+    "bytes": 31875000000,
+    "best": "cpumoe",
+    "tps": [
+     19.969704657287124,
+     32.75737462479179
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 24600000000,
+    "best": "cpumoe",
+    "tps": [
+     28.703661789381936,
+     46.37727517491624
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21337500000,
+    "best": "cpumoe",
+    "tps": [
+     35.70710431802307,
+     57.00665511915854
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18337500000,
+    "best": "cpumoe",
+    "tps": [
+     46.03565319407292,
+     72.22915462224353
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 15937500000,
+    "best": "cpumoe",
+    "tps": [
+     59.895933009709125,
+     91.85068032133096
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14662500000.000002,
+    "best": "cpumoe",
+    "tps": [
+     71.30020010210725,
+     107.34201881774352
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11475000000,
+    "best": "cpumoe",
+    "tps": [
+     136.06996694054035,
+     185.59872464510656
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11100000000,
+    "best": "cpumoe",
+    "tps": [
+     152.3520917970705,
+     203.01086501461378
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7725000000.000001,
+    "best": "gpu",
+    "tps": [
+     249.37050141282964,
+     297.8901662998451
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6562500000,
+    "best": "gpu",
+    "tps": [
+     270.5943851665078,
+     318.400039800005
+    ]
+   }
+  ],
+  "numbers 30 3 4.89|big": [
+   {
+    "name": "Q8_0",
+    "bytes": 31875000000,
+    "best": "stream",
+    "tps": [
+     185.58722304660515,
+     241.3463137784907
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 24600000000,
+    "best": "gpu",
+    "tps": [
+     226.45227224268626,
+     275.0305418961146
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21337500000,
+    "best": "gpu",
+    "tps": [
+     244.80254101858327,
+     293.3940095721433
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18337500000,
+    "best": "gpu",
+    "tps": [
+     264.51235097697275,
+     312.585717955058
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 15937500000,
+    "best": "gpu",
+    "tps": [
+     282.7226512592001,
+     329.84665903712204
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14662500000.000002,
+    "best": "gpu",
+    "tps": [
+     293.4554317540453,
+     339.8153297104696
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11475000000,
+    "best": "gpu",
+    "tps": [
+     324.22631101777324,
+     367.5886125478589
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11100000000,
+    "best": "gpu",
+    "tps": [
+     328.27596497679156,
+     371.15742294133975
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7725000000.000001,
+    "best": "gpu",
+    "tps": [
+     369.85168407101037,
+     406.69365097196834
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6562500000,
+    "best": "gpu",
+    "tps": [
+     386.7218184714601,
+     420.56324260831354
+    ]
+   }
+  ],
+  "numbers 30 3 4.89|tiny": [
+   {
+    "name": "Q8_0",
+    "bytes": 31875000000,
+    "best": "layers",
+    "tps": [
+     0.02738513675731091,
+     0.06842764670424455
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 24600000000,
+    "best": "stream",
+    "tps": [
+     0.2613990984330239,
+     0.45601617163552033
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21337500000,
+    "best": "stream",
+    "tps": [
+     0.34814694928497936,
+     0.6070363203484631
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18337500000,
+    "best": "stream",
+    "tps": [
+     0.5010450795740129,
+     0.872839151243798
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 15937500000,
+    "best": "stream",
+    "tps": [
+     0.7724328787120772,
+     1.3434408025693845
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14662500000.000002,
+    "best": "stream",
+    "tps": [
+     1.0844939490473329,
+     1.8827030157718714
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11475000000,
+    "best": "cpumoe",
+    "tps": [
+     41.67467972536424,
+     66.94560899544084
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11100000000,
+    "best": "cpumoe",
+    "tps": [
+     43.08493620934338,
+     69.08283341982977
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7725000000.000001,
+    "best": "cpumoe",
+    "tps": [
+     61.95320923250904,
+     96.93429559979724
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6562500000,
+    "best": "cpumoe",
+    "tps": [
+     72.95850767046203,
+     112.56591401683565
+    ]
+   }
+  ],
+  "numbers 30 3 4.89|no card": [
+   {
+    "name": "Q8_0",
+    "bytes": 31875000000,
+    "best": "cpu",
+    "tps": [
+     1.1347116965500705,
+     2.709707189631546
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 24600000000,
+    "best": "cpu",
+    "tps": [
+     12.443401568884383,
+     20.973625665725354
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21337500000,
+    "best": "cpu",
+    "tps": [
+     14.293780582810669,
+     24.032516853607103
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18337500000,
+    "best": "cpu",
+    "tps": [
+     16.557889359085074,
+     27.75470048775169
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 15937500000,
+    "best": "cpu",
+    "tps": [
+     18.96054151693522,
+     31.680009277717
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14662500000.000002,
+    "best": "cpu",
+    "tps": [
+     20.544249667138605,
+     34.2536189942434
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11475000000,
+    "best": "cpu",
+    "tps": [
+     25.966472779253845,
+     42.983269146264
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11100000000,
+    "best": "cpu",
+    "tps": [
+     26.798581315919726,
+     44.3118605442446
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7725000000.000001,
+    "best": "cpu",
+    "tps": [
+     37.660115535854445,
+     61.38954130502106
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6562500000,
+    "best": "cpu",
+    "tps": [
+     43.77068848948136,
+     70.78628073396526
+    ]
+   }
+  ],
+  "numbers 30 3 4.89|long context": [
+   {
+    "name": "Q8_0",
+    "bytes": 31875000000,
+    "best": "cpu",
+    "tps": [
+     0.23498692650598854,
+     0.5866376398714069
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 24600000000,
+    "best": "cpu",
+    "tps": [
+     0.31091915301357875,
+     0.7758460446183804
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 21337500000,
+    "best": "cpu",
+    "tps": [
+     0.3636100844521506,
+     0.9070402245527135
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 18337500000,
+    "best": "cpu",
+    "tps": [
+     0.43073235332438825,
+     1.0740465213340027
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 15937500000,
+    "best": "cpu",
+    "tps": [
+     0.5053643977853397,
+     1.259579877027277
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 14662500000.000002,
+    "best": "cpu",
+    "tps": [
+     0.5565984596174616,
+     1.386850282958836
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 11475000000,
+    "best": "cpu",
+    "tps": [
+     0.7455619422984262,
+     1.85557843876407
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11100000000,
+    "best": "cpu",
+    "tps": [
+     0.7765791490138118,
+     1.9324159242742331
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 7725000000.000001,
+    "best": "cpu",
+    "tps": [
+     1.2413787894863988,
+     3.0804319699444545
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 6562500000,
+    "best": "cpu",
+    "tps": [
+     1.5637596450946054,
+     3.8729483338742114
+    ]
+   }
+  ],
+  "numbers 235 22 2.96|laptop": [
+   {
+    "name": "Q8_0",
+    "bytes": 249687500000,
+    "best": "stream",
+    "tps": [
+     0.17546264027483693,
+     0.30148924459312865
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 192700000000,
+    "best": "stream",
+    "tps": [
+     0.24472059074635327,
+     0.4204545091865175
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 167143750000,
+    "best": "stream",
+    "tps": [
+     0.2955227719615164,
+     0.507657070521815
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 143643750000,
+    "best": "stream",
+    "tps": [
+     0.3635227775280097,
+     0.6243127242819174
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 124843750000,
+    "best": "stream",
+    "tps": [
+     0.4434784829042079,
+     0.7613859950030893
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 114856250000.00002,
+    "best": "stream",
+    "tps": [
+     0.5010515623990417,
+     0.8600271571192045
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 89887500000,
+    "best": "stream",
+    "tps": [
+     0.7329901458752279,
+     1.2569171016794611
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 86950000000,
+    "best": "stream",
+    "tps": [
+     0.7741307584077265,
+     1.327234837662287
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 60512500000,
+    "best": "stream",
+    "tps": [
+     1.510391349035785,
+     2.5816170601039725
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 51406250000,
+    "best": "stream",
+    "tps": [
+     2.18530005439059,
+     3.7248965692110225
+    ]
+   }
+  ],
+  "numbers 235 22 2.96|big": [
+   {
+    "name": "Q8_0",
+    "bytes": 249687500000,
+    "best": "stream",
+    "tps": [
+     0.34778868002885993,
+     0.6063041184309763
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 192700000000,
+    "best": "stream",
+    "tps": [
+     0.5588543495040548,
+     0.9742064184095437
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 167143750000,
+    "best": "stream",
+    "tps": [
+     0.7558978479990581,
+     1.3176052515683432
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 143643750000,
+    "best": "stream",
+    "tps": [
+     1.1002985145597892,
+     1.9176605643321736
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 124843750000,
+    "best": "stream",
+    "tps": [
+     1.694049845188367,
+     2.9516988986017108
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 114856250000.00002,
+    "best": "stream",
+    "tps": [
+     2.343846027384807,
+     4.082656482986653
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 89887500000,
+    "best": "stream",
+    "tps": [
+     10.764852866164167,
+     18.71148941014733
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 86950000000,
+    "best": "stream",
+    "tps": [
+     11.357696648924273,
+     19.767950787737743
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 60512500000,
+    "best": "stream",
+    "tps": [
+     21.783422524637132,
+     38.73088509784843
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 51406250000,
+    "best": "stream",
+    "tps": [
+     31.043295648554878,
+     56.17531331503094
+    ]
+   }
+  ],
+  "numbers 235 22 2.96|tiny": [
+   {
+    "name": "Q8_0",
+    "bytes": 249687500000,
+    "best": "layers",
+    "tps": [
+     0.0024695617654771104,
+     0.006173633538445259
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 192700000000,
+    "best": "layers",
+    "tps": [
+     0.003247489799909568,
+     0.0081182560973595
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 167143750000,
+    "best": "layers",
+    "tps": [
+     0.003781717117729222,
+     0.009453657613334908
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 143643750000,
+    "best": "layers",
+    "tps": [
+     0.004455729451237883,
+     0.011138441865163579
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 124843750000,
+    "best": "layers",
+    "tps": [
+     0.005196691027575548,
+     0.012990528173791349
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 114856250000.00002,
+    "best": "layers",
+    "tps": [
+     0.005700274651928207,
+     0.014249243530665562
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 89887500000,
+    "best": "layers",
+    "tps": [
+     0.007522748218757656,
+     0.018804357251114637
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 86950000000,
+    "best": "layers",
+    "tps": [
+     0.00781676603249463,
+     0.019539201502005075
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 60512500000,
+    "best": "layers",
+    "tps": [
+     0.012058341613442424,
+     0.030139397034520992
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 51406250000,
+    "best": "layers",
+    "tps": [
+     0.014830162721824202,
+     0.037065640595684624
+    ]
+   }
+  ],
+  "numbers 235 22 2.96|no card": [
+   {
+    "name": "Q8_0",
+    "bytes": 249687500000,
+    "best": "cpu",
+    "tps": [
+     0.03338330714171882,
+     0.08335010178060578
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 192700000000,
+    "best": "cpu",
+    "tps": [
+     0.04477545980822981,
+     0.11174414915570499
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 167143750000,
+    "best": "cpu",
+    "tps": [
+     0.052865843676174154,
+     0.13189355612811024
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 143643750000,
+    "best": "cpu",
+    "tps": [
+     0.06339968896310479,
+     0.1581095489726823
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 124843750000,
+    "best": "cpu",
+    "tps": [
+     0.07542238991814704,
+     0.18800475513825157
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 114856250000.00002,
+    "best": "cpu",
+    "tps": [
+     0.08387187433319092,
+     0.20899826625857468
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 89887500000,
+    "best": "cpu",
+    "tps": [
+     0.11650038895128918,
+     0.28993790219225374
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 86950000000,
+    "best": "cpu",
+    "tps": [
+     0.1220881192052601,
+     0.3037785608389224
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 60512500000,
+    "best": "cpu",
+    "tps": [
+     0.2148185763300586,
+     0.5325988215050698
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 51406250000,
+    "best": "cpu",
+    "tps": [
+     0.2909316242123268,
+     0.7191952636463093
+    ]
+   }
+  ],
+  "numbers 235 22 2.96|long context": [
+   {
+    "name": "Q8_0",
+    "bytes": 249687500000,
+    "best": "cpu",
+    "tps": [
+     0.03019871987135812,
+     0.0754835369210343
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 192700000000,
+    "best": "cpu",
+    "tps": [
+     0.03922713466331606,
+     0.09804545938729742
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 167143750000,
+    "best": "cpu",
+    "tps": [
+     0.04530072742156908,
+     0.11322197648308269
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 143643750000,
+    "best": "cpu",
+    "tps": [
+     0.05282105761083201,
+     0.13201207320634822
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 124843750000,
+    "best": "cpu",
+    "tps": [
+     0.06091039901682815,
+     0.15222205119234794
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 114856250000.00002,
+    "best": "cpu",
+    "tps": [
+     0.06630489138949529,
+     0.16569830554208897
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 89887500000,
+    "best": "cpu",
+    "tps": [
+     0.08516032129544866,
+     0.2127953663680236
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 86950000000,
+    "best": "cpu",
+    "tps": [
+     0.08810805016947097,
+     0.22015726500396812
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 60512500000,
+    "best": "cpu",
+    "tps": [
+     0.12797565097635968,
+     0.31970107946161863
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 51406250000,
+    "best": "cpu",
+    "tps": [
+     0.15160406301727472,
+     0.378676138037401
+    ]
+   }
+  ],
+  "numbers 32 32 4.89|laptop": [
+   {
+    "name": "Q8_0",
+    "bytes": 34000000000,
+    "best": "layers",
+    "tps": [
+     1.2683434137186982,
+     2.1570673567331946
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 26240000000,
+    "best": "layers",
+    "tps": [
+     1.8484936788757427,
+     3.1323694211247664
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 22760000000,
+    "best": "layers",
+    "tps": [
+     2.325518473938201,
+     3.9290414515145398
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 19560000000,
+    "best": "layers",
+    "tps": [
+     3.049051758992325,
+     5.128436715633078
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 17000000000,
+    "best": "layers",
+    "tps": [
+     4.059460293580063,
+     6.785542740731378
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 15640000000.000002,
+    "best": "layers",
+    "tps": [
+     4.926816618663331,
+     8.191717137916386
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 12240000000.000002,
+    "best": "layers",
+    "tps": [
+     10.5761404535982,
+     16.997991517322305
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11840000000,
+    "best": "layers",
+    "tps": [
+     12.225335112267121,
+     19.459037280995023
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 8240000000.000001,
+    "best": "gpu",
+    "tps": [
+     41.29778743975171,
+     57.97981750162206
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 7000000000,
+    "best": "gpu",
+    "tps": [
+     47.940031378929625,
+     66.93067097997657
+    ]
+   }
+  ],
+  "numbers 32 32 4.89|big": [
+   {
+    "name": "Q8_0",
+    "bytes": 34000000000,
+    "best": "layers",
+    "tps": [
+     9.243428574639687,
+     14.868645289689637
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 26240000000,
+    "best": "gpu",
+    "tps": [
+     35.03439740836458,
+     49.447250379684235
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 22760000000,
+    "best": "gpu",
+    "tps": [
+     39.97995809892704,
+     56.19203628400057
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 19560000000,
+    "best": "gpu",
+    "tps": [
+     45.943680208118906,
+     64.25094583702632
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 17000000000,
+    "best": "gpu",
+    "tps": [
+     52.16925875613582,
+     72.57811057145543
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 15640000000.000002,
+    "best": "gpu",
+    "tps": [
+     56.21607414681156,
+     77.94476360814662
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 12240000000.000002,
+    "best": "gpu",
+    "tps": [
+     69.74069142914074,
+     95.62106737016451
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11840000000,
+    "best": "gpu",
+    "tps": [
+     71.77211886208569,
+     98.24216694151083
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 8240000000.000001,
+    "best": "gpu",
+    "tps": [
+     97.27257797597242,
+     130.4160504896424
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 7000000000,
+    "best": "gpu",
+    "tps": [
+     110.83681797571667,
+     146.9980247140429
+    ]
+   }
+  ],
+  "numbers 32 32 4.89|tiny": [
+   {
+    "name": "Q8_0",
+    "bytes": 34000000000,
+    "best": "layers",
+    "tps": [
+     0.0024765920525353286,
+     0.006188998622375126
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 26240000000,
+    "best": "layers",
+    "tps": [
+     0.003806771889052388,
+     0.009511067974867083
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 22760000000,
+    "best": "layers",
+    "tps": [
+     0.005014616747132269,
+     0.01252637226368845
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 19560000000,
+    "best": "layers",
+    "tps": [
+     0.0070803870825780916,
+     0.017680700333842503
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 17000000000,
+    "best": "layers",
+    "tps": [
+     0.010560803862052284,
+     0.026356945312567326
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 15640000000.000002,
+    "best": "layers",
+    "tps": [
+     0.014293373722338335,
+     0.03565093568864774
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 12240000000.000002,
+    "best": "layers",
+    "tps": [
+     0.12278515450448055,
+     0.3009798144096932
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11840000000,
+    "best": "layers",
+    "tps": [
+     1.1473418969643603,
+     2.419017120813793
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 8240000000.000001,
+    "best": "layers",
+    "tps": [
+     4.2855728983831005,
+     7.287661894020848
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 7000000000,
+    "best": "layers",
+    "tps": [
+     5.159952995512534,
+     8.760192337781804
+    ]
+   }
+  ],
+  "numbers 32 32 4.89|no card": [
+   {
+    "name": "Q8_0",
+    "bytes": 34000000000,
+    "best": "cpu",
+    "tps": [
+     0.0845219547970326,
+     0.20460603544834963
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 26240000000,
+    "best": "cpu",
+    "tps": [
+     1.1923858619051695,
+     2.0407528628847307
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 22760000000,
+    "best": "cpu",
+    "tps": [
+     1.3742204103702595,
+     2.3513749104937944
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 19560000000,
+    "best": "cpu",
+    "tps": [
+     1.5983518057134878,
+     2.7340385850959747
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 17000000000,
+    "best": "cpu",
+    "tps": [
+     1.8381952973712303,
+     3.1432679059624054
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 15640000000.000002,
+    "best": "cpu",
+    "tps": [
+     1.9974253594754185,
+     3.414803498384879
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 12240000000.000002,
+    "best": "cpu",
+    "tps": [
+     2.549549718300771,
+     4.355427796340195
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11840000000,
+    "best": "cpu",
+    "tps": [
+     2.6352473475428737,
+     4.501298946267352
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 8240000000.000001,
+    "best": "cpu",
+    "tps": [
+     3.778217113318755,
+     6.443555983762239
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 7000000000,
+    "best": "cpu",
+    "tps": [
+     4.441793469294516,
+     7.5683994096648455
+    ]
+   }
+  ],
+  "numbers 32 32 4.89|long context": [
+   {
+    "name": "Q8_0",
+    "bytes": 34000000000,
+    "best": "cpu",
+    "tps": [
+     0.02194233880594613,
+     0.05481463325990179
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 26240000000,
+    "best": "cpu",
+    "tps": [
+     0.028995358158344312,
+     0.07241644578677793
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 22760000000,
+    "best": "cpu",
+    "tps": [
+     0.03387895346777502,
+     0.08459917295755699
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 19560000000,
+    "best": "cpu",
+    "tps": [
+     0.04008751619082747,
+     0.1000813151039287
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 17000000000,
+    "best": "cpu",
+    "tps": [
+     0.04697420599520313,
+     0.11724679270804497
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 15640000000.000002,
+    "best": "cpu",
+    "tps": [
+     0.051691816840084434,
+     0.12900104652961458
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 12240000000.000002,
+    "best": "cpu",
+    "tps": [
+     0.06902131056774721,
+     0.172146136920336
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 11840000000,
+    "best": "cpu",
+    "tps": [
+     0.07185533894802279,
+     0.17919712975092672
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 8240000000.000001,
+    "best": "cpu",
+    "tps": [
+     0.11397319040331341,
+     0.28382452785334583
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 7000000000,
+    "best": "cpu",
+    "tps": [
+     0.14280482223454286,
+     0.35527358022185607
+    ]
+   }
+  ],
+  "numbers 671 37 2.06|laptop": [
+   {
+    "name": "Q8_0",
+    "bytes": 712937499999.9999,
+    "best": "layers",
+    "tps": [
+     0.01879326140842302,
+     0.04695979076719252
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 550220000000,
+    "best": "layers",
+    "tps": [
+     0.024756945723784087,
+     0.06185182789525671
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 477248750000.00006,
+    "best": "stream",
+    "tps": [
+     0.1428744433719593,
+     0.24571355218719693
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 410148749999.99994,
+    "best": "stream",
+    "tps": [
+     0.1708051987984436,
+     0.29378329926848223
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 356468749999.99994,
+    "best": "stream",
+    "tps": [
+     0.2017114413904951,
+     0.34694271910098157
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 327951250000,
+    "best": "stream",
+    "tps": [
+     0.2228759681364062,
+     0.3833361918604899
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 256657500000,
+    "best": "stream",
+    "tps": [
+     0.30043666363582466,
+     0.5166539676160847
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 248270000000,
+    "best": "stream",
+    "tps": [
+     0.3130721411777921,
+     0.5383659517692916
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 172782500000,
+    "best": "stream",
+    "tps": [
+     0.4979508952091641,
+     0.855846885734637
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 146781250000,
+    "best": "stream",
+    "tps": [
+     0.6203917151047007,
+     1.065906551231633
+    ]
+   }
+  ],
+  "numbers 671 37 2.06|big": [
+   {
+    "name": "Q8_0",
+    "bytes": 712937499999.9999,
+    "best": "stream",
+    "tps": [
+     0.13783916287664014,
+     0.24032606393977354
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 550220000000,
+    "best": "stream",
+    "tps": [
+     0.1918999993193244,
+     0.33458584093611016
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 477248750000.00006,
+    "best": "stream",
+    "tps": [
+     0.23178776549347888,
+     0.4041301893669865
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 410148749999.99994,
+    "best": "stream",
+    "tps": [
+     0.2854121067550916,
+     0.49761934425759863
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 356468749999.99994,
+    "best": "stream",
+    "tps": [
+     0.3487808944623496,
+     0.6080893574269778
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 327951250000,
+    "best": "stream",
+    "tps": [
+     0.39461520728940125,
+     0.6879863157392682
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 256657500000,
+    "best": "stream",
+    "tps": [
+     0.5809657568601879,
+     1.0127775533644225
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 248270000000,
+    "best": "stream",
+    "tps": [
+     0.6143030929950243,
+     1.0708727539972198
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 172782500000,
+    "best": "stream",
+    "tps": [
+     1.2254113857043967,
+     2.1353345641621164
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 146781250000,
+    "best": "stream",
+    "tps": [
+     1.8103835470250185,
+     3.153386861516262
+    ]
+   }
+  ],
+  "numbers 671 37 2.06|tiny": [
+   {
+    "name": "Q8_0",
+    "bytes": 712937499999.9999,
+    "best": "layers",
+    "tps": [
+     0.0014225719884276389,
+     0.003556371039082661
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 550220000000,
+    "best": "layers",
+    "tps": [
+     0.0018524838926131002,
+     0.004631109798450956
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 477248750000.00006,
+    "best": "layers",
+    "tps": [
+     0.0021429030520150123,
+     0.005357123907694564
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 410148749999.99994,
+    "best": "layers",
+    "tps": [
+     0.0025038563041853705,
+     0.00625945819614213
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 356468749999.99994,
+    "best": "layers",
+    "tps": [
+     0.002893805221303101,
+     0.007234269197101649
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 327951250000,
+    "best": "layers",
+    "tps": [
+     0.003154824421486157,
+     0.007886771223139615
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 256657500000,
+    "best": "layers",
+    "tps": [
+     0.004073359942036155,
+     0.01018291669089763
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 248270000000,
+    "best": "layers",
+    "tps": [
+     0.004217834498694673,
+     0.010544068201716276
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 172782500000,
+    "best": "layers",
+    "tps": [
+     0.006195530871796305,
+     0.015487709453163537
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 146781250000,
+    "best": "layers",
+    "tps": [
+     0.0073888811797884375,
+     0.018470613196084715
+    ]
+   }
+  ],
+  "numbers 671 37 2.06|no card": [
+   {
+    "name": "Q8_0",
+    "bytes": 712937499999.9999,
+    "best": "cpu",
+    "tps": [
+     0.018471786035036165,
+     0.04615893295487007
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 550220000000,
+    "best": "cpu",
+    "tps": [
+     0.024202081842913167,
+     0.060469962502567004
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 477248750000.00006,
+    "best": "cpu",
+    "tps": [
+     0.028113147911890842,
+     0.07023532153763222
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 410148749999.99994,
+    "best": "cpu",
+    "tps": [
+     0.03301983098684448,
+     0.08248399104720891
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 356468749999.99994,
+    "best": "cpu",
+    "tps": [
+     0.03837849398605858,
+     0.09585764508851874
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 327951250000,
+    "best": "cpu",
+    "tps": [
+     0.04199945818096107,
+     0.10489255952350747
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 256657500000,
+    "best": "cpu",
+    "tps": [
+     0.05496390110467905,
+     0.13722812171681925
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 248270000000,
+    "best": "cpu",
+    "tps": [
+     0.05703515764538432,
+     0.14239232573153374
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 172782500000,
+    "best": "cpu",
+    "tps": [
+     0.08630647129315892,
+     0.215318676753446
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 146781250000,
+    "best": "cpu",
+    "tps": [
+     0.10483935972862513,
+     0.26143837019627075
+    ]
+   }
+  ],
+  "numbers 671 37 2.06|long context": [
+   {
+    "name": "Q8_0",
+    "bytes": 712937499999.9999,
+    "best": "cpu",
+    "tps": [
+     0.017858021378190838,
+     0.04464137778794461
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 550220000000,
+    "best": "cpu",
+    "tps": [
+     0.023159198114212336,
+     0.05789181363021727
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 477248750000.00006,
+    "best": "cpu",
+    "tps": [
+     0.02671569983220248,
+     0.06678102367456364
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 410148749999.99994,
+    "best": "cpu",
+    "tps": [
+     0.03110859260719631,
+     0.07776032823913125
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 356468749999.99994,
+    "best": "cpu",
+    "tps": [
+     0.03582061158704473,
+     0.08953674134382873
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 327951250000,
+    "best": "cpu",
+    "tps": [
+     0.03895528261596498,
+     0.09737071778695403
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 256657500000,
+    "best": "cpu",
+    "tps": [
+     0.04986439887668521,
+     0.1246323431782783
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 248270000000,
+    "best": "cpu",
+    "tps": [
+     0.05156320650104545,
+     0.1288773768201594
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 172782500000,
+    "best": "cpu",
+    "tps": [
+     0.07436467418009281,
+     0.1858479635676131
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 146781250000,
+    "best": "cpu",
+    "tps": [
+     0.08772675649885961,
+     0.21922821799467326
+    ]
+   }
+  ],
+  "numbers 8 8 8.5|laptop": [
+   {
+    "name": "Q8_0",
+    "bytes": 8500000000,
+    "best": "gpu",
+    "tps": [
+     40.13189669250629,
+     56.398360419093535
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6560000000,
+    "best": "gpu",
+    "tps": [
+     50.84163820121844,
+     70.8095896415686
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5690000000,
+    "best": "gpu",
+    "tps": [
+     57.75332081594691,
+     79.97391327114727
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4889999999.999999,
+    "best": "gpu",
+    "tps": [
+     66.00433742788813,
+     90.77719871290901
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4250000000,
+    "best": "gpu",
+    "tps": [
+     74.52165805850112,
+     101.77592938689091
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3910000000,
+    "best": "gpu",
+    "tps": [
+     80.00637280198943,
+     108.77764360429542
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3060000000,
+    "best": "gpu",
+    "tps": [
+     98.04670588534903,
+     131.37213503178737
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2960000000,
+    "best": "gpu",
+    "tps": [
+     100.71854616484706,
+     134.66286190644138
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2060000000.0000002,
+    "best": "gpu",
+    "tps": [
+     133.44733163106145,
+     173.8572507787356
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1750000000,
+    "best": "gpu",
+    "tps": [
+     150.2663813123264,
+     193.22893603317095
+    ]
+   }
+  ],
+  "numbers 8 8 8.5|big": [
+   {
+    "name": "Q8_0",
+    "bytes": 8500000000,
+    "best": "gpu",
+    "tps": [
+     94.83897389156951,
+     127.40266351193405
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6560000000,
+    "best": "gpu",
+    "tps": [
+     116.60659660175064,
+     153.9434257910218
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5690000000,
+    "best": "gpu",
+    "tps": [
+     129.98605182138738,
+     169.80728010810054
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4889999999.999999,
+    "best": "gpu",
+    "tps": [
+     145.3183202523255,
+     187.58230278212193
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4250000000,
+    "best": "gpu",
+    "tps": [
+     160.45970664006234,
+     204.72653242150818
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3910000000,
+    "best": "gpu",
+    "tps": [
+     169.86215245128184,
+     215.1740964969369
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3060000000,
+    "best": "gpu",
+    "tps": [
+     199.01654809674272,
+     246.64035102207106
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2960000000,
+    "best": "gpu",
+    "tps": [
+     203.11799308871247,
+     250.95789733133168
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2060000000.0000002,
+    "best": "gpu",
+    "tps": [
+     249.37050141282964,
+     297.8901662998451
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1750000000,
+    "best": "gpu",
+    "tps": [
+     270.59438516650783,
+     318.400039800005
+    ]
+   }
+  ],
+  "numbers 8 8 8.5|tiny": [
+   {
+    "name": "Q8_0",
+    "bytes": 8500000000,
+    "best": "layers",
+    "tps": [
+     4.138527307757174,
+     7.0395502110903
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6560000000,
+    "best": "layers",
+    "tps": [
+     5.562675694824139,
+     9.436791436268152
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5690000000,
+    "best": "layers",
+    "tps": [
+     6.577767878060394,
+     11.13769490309752
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4889999999.999999,
+    "best": "layers",
+    "tps": [
+     7.904072899001759,
+     13.35038037045513
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4250000000,
+    "best": "layers",
+    "tps": [
+     9.42428117266342,
+     15.873149169075788
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3910000000,
+    "best": "layers",
+    "tps": [
+     10.496808514895362,
+     17.6444434425388
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3060000000,
+    "best": "layers",
+    "tps": [
+     14.670832027925663,
+     24.471384875523505
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2960000000,
+    "best": "layers",
+    "tps": [
+     15.390846450913372,
+     25.638438631784457
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2060000000.0000002,
+    "best": "layers",
+    "tps": [
+     27.567419368394347,
+     44.91785102562639
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1750000000,
+    "best": "layers",
+    "tps": [
+     37.893858252224994,
+     60.618938412861674
+    ]
+   }
+  ],
+  "numbers 8 8 8.5|no card": [
+   {
+    "name": "Q8_0",
+    "bytes": 8500000000,
+    "best": "cpu",
+    "tps": [
+     3.663461013672186,
+     6.248823696134582
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6560000000,
+    "best": "cpu",
+    "tps": [
+     4.737008994516669,
+     8.068172213214897
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5690000000,
+    "best": "cpu",
+    "tps": [
+     5.4537127262386464,
+     9.279814580466763
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4889999999.999999,
+    "best": "cpu",
+    "tps": [
+     6.335083238468695,
+     10.766601233929407
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4250000000,
+    "best": "cpu",
+    "tps": [
+     7.275745559753544,
+     12.349481505548813
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3910000000,
+    "best": "cpu",
+    "tps": [
+     7.89882412300887,
+     13.395729792182792
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3060000000,
+    "best": "cpu",
+    "tps": [
+     10.050601702859087,
+     16.99534448956304
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2960000000,
+    "best": "cpu",
+    "tps": [
+     10.383379811319154,
+     17.550164219393768
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2060000000.0000002,
+    "best": "cpu",
+    "tps": [
+     14.790979313758928,
+     24.851850427363072
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1750000000,
+    "best": "cpu",
+    "tps": [
+     17.32394540482348,
+     29.00898069694076
+    ]
+   }
+  ],
+  "numbers 8 8 8.5|long context": [
+   {
+    "name": "Q8_0",
+    "bytes": 8500000000,
+    "best": "cpu",
+    "tps": [
+     0.10934432797876485,
+     0.2723404183834065
+    ]
+   },
+   {
+    "name": "Q6_K",
+    "bytes": 6560000000,
+    "best": "cpu",
+    "tps": [
+     0.15688752172972859,
+     0.3901215499974499
+    ]
+   },
+   {
+    "name": "Q5_K_M",
+    "bytes": 5690000000,
+    "best": "cpu",
+    "tps": [
+     0.19488861428094992,
+     0.48398943336716377
+    ]
+   },
+   {
+    "name": "Q4_K_M",
+    "bytes": 4889999999.999999,
+    "best": "cpu",
+    "tps": [
+     0.2507347194541383,
+     0.6214971049949835
+    ]
+   },
+   {
+    "name": "IQ4_XS",
+    "bytes": 4250000000,
+    "best": "cpu",
+    "tps": [
+     0.3253097609635136,
+     0.804308734777417
+    ]
+   },
+   {
+    "name": "Q3_K_M",
+    "bytes": 3910000000,
+    "best": "cpu",
+    "tps": [
+     0.38635712182345555,
+     0.953272531362165
+    ]
+   },
+   {
+    "name": "IQ3_XXS",
+    "bytes": 3060000000,
+    "best": "cpu",
+    "tps": [
+     0.7278056285523808,
+     1.7752414144374815
+    ]
+   },
+   {
+    "name": "Q2_K",
+    "bytes": 2960000000,
+    "best": "cpu",
+    "tps": [
+     0.8122578954278845,
+     1.9756567061817678
+    ]
+   },
+   {
+    "name": "IQ2_XXS",
+    "bytes": 2060000000.0000002,
+    "best": "cpu",
+    "tps": [
+     14.790979313758928,
+     24.851850427363072
+    ]
+   },
+   {
+    "name": "IQ1_M",
+    "bytes": 1750000000,
+    "best": "cpu",
+    "tps": [
+     17.32394540482348,
+     29.00898069694076
+    ]
+   }
+  ]
+ }
+}
