@@ -64,6 +64,21 @@ jobs:
           Get-Process Dyno | Stop-Process -Force
           Remove-AppxPackage $p.PackageFullName
           exit 0
+      - name: Microsoft's own certification check, the same tests a submission gets
+        shell: powershell
+        run: |
+          $ack = "C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe"
+          if (-not (Test-Path $ack)) { Write-Host "::warning::App Certification Kit isn't on this machine, so this check didn't run"; exit 0 }
+          & $ack reset | Out-Null
+          & $ack test -appxpackagepath "$PWD\test.msix" -reportoutputpath "$PWD\certification.xml" | Select-Object -Last 5
+          if (-not (Test-Path certification.xml)) { Write-Host "::warning::The check didn't produce a report"; exit 0 }
+          [xml]$x = Get-Content certification.xml
+          Write-Host "Overall: $($x.REPORT.OVERALL_RESULT)"
+          $x.SelectNodes("//TEST") | ForEach-Object {
+            $r = $_.RESULT.InnerText; Write-Host "$r  $($_.NAME) $(if ($_.OPTIONAL -eq 'TRUE') { '(optional)' })"
+            if ($r -ne "PASS") { $_.SelectNodes("MESSAGES/MESSAGE") | Select-Object -First 6 | ForEach-Object { Write-Host "      $($_.TEXT)" } }
+          }
+          exit 0
       - uses: actions/upload-artifact@v4
         with:
           name: Dyno-for-the-Store
