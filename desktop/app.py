@@ -274,7 +274,10 @@ def smoke_test() -> int:
             log("smoke: window thread running")
             ready = False
             while not ready and time.time() - began < 60:
-                ready = window.evaluate_js("window.appReady === true")
+                try:
+                    ready = window.evaluate_js("window.appReady === true")
+                except Exception as e:  # noqa: BLE001  the library stops waiting after 20 seconds; LAUNCH_LIMIT is what decides
+                    log(f"smoke: still waiting at {time.time() - began:.1f}: {e}")
                 time.sleep(0.05)
             took = time.time() - began
             t = window.evaluate_js("({page: performance.timeOrigin, parsed: performance.timing.domContentLoadedEventEnd, ready: window.appReadyAt || 0})") or {}
