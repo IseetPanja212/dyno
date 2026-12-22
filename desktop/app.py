@@ -295,7 +295,7 @@ def smoke_test() -> int:
             window.evaluate_js("setScreen('test'); document.getElementById('sample').click()")
             for _ in range(40):
                 time.sleep(0.5)
-                n = window.evaluate_js("[document.querySelectorAll('.gauge svg').length, document.querySelectorAll('#ch path.draw').length]")
+                n = window.evaluate_js("[document.querySelectorAll('#gauges .gauge svg').length, document.querySelectorAll('#ch path.draw').length]")
                 if n and n[0] == 2 and n[1] == 2:
                     result["code"] = 0
                     break

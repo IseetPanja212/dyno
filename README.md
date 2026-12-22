@@ -40,7 +40,7 @@ It started as two tools. Headroom estimated how a model should run, and Dyno mea
 log(measured / guessed) = a + b x (share of time spent off the graphics card) + c x log(GB read per token / 8)
 ```
 
-It's Bayesian: it starts from "the guess is right" and moves only as far as your tests justify, so one odd run can't swing it. The range narrows as tests add up and is built to hold about 8 times in 10. In a check on 150 simulated computers, it held between 72% and 92% of the time. From three models on, Dyno hides each test, predicts it from the others and shows the average miss. If learning doesn't beat the plain guess, it isn't used. The code is in `showdown/learn.py`, with no libraries.
+It's Bayesian: it starts from "the guess is right" and moves only as far as your tests justify, so one odd run can't swing it. The range narrows as tests add up and is built to hold about 8 times in 10. On 750 unseen tests across 150 simulated computers, it held 80% of the time, and the learned guess beat the plain one 65% of the time. Real computers will vary. From three models on, Dyno hides each test, predicts it from the others and shows the average miss. If learning doesn't beat the plain guess, it isn't used. The code is in `showdown/learn.py`, with no libraries.
 
 What it doesn't model: how fast prompts are read, SSDs slowing down when hot, and some engines' extra buffers. Graphics cards other than NVIDIA's have to be picked by hand.
 
