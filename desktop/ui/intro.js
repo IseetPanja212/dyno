@@ -12,9 +12,11 @@ const Intro = (() => {
   }
   const leave = () => close(false), skip = () => close(true);
   function keys(e) { e.preventDefault(); e.stopPropagation(); if (['Escape', 'Enter', ' '].includes(e.key)) skip(); }
-  function play(then) {
+  // With Windows animations turned off, the first launch goes straight to the welcome.
+  function play(then, anyway = false) {
     if (box) return;
-    if (calm() && then) { then(); return; }
+    const still = calm() && !anyway;
+    if (still && then) { then(); return; }
     after = then || null;
     box = document.createElement('div'); box.className = 'intro'; box.style.background = Opening.about.bg;
     const host = document.createElement('div'); host.className = 'intro-film';
@@ -23,7 +25,7 @@ const Intro = (() => {
     addEventListener('keydown', keys, true); addEventListener('drop', leave, true);
     const mine = box; film = Opening(host, { card: true });
     const end = () => setTimeout(() => { if (box === mine) skip(); }, 900);
-    if (calm()) { film.seek(Opening.about.still); setTimeout(end, 1500); return; }
+    if (still) { film.seek(Opening.about.still); setTimeout(end, 1500); return; }
     // Start within half a second even if the fonts are slow, and never leave anyone stuck here.
     setTimeout(() => { if (box === mine) skip(); }, 20000);
     Promise.race([Opening.ready, new Promise((r) => setTimeout(r, 500))]).then(() => { if (box === mine) film.play({ to: Opening.about.to, speed: Opening.about.speed, done: end }); });
