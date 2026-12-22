@@ -61,7 +61,7 @@
    },
    "quality": [
     {
-     "id": "q0",
+     "id": "mult",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -69,7 +69,7 @@
      "error": ""
     },
     {
-     "id": "q1",
+     "id": "add",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -77,7 +77,7 @@
      "error": ""
     },
     {
-     "id": "q2",
+     "id": "pct",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -85,7 +85,7 @@
      "error": ""
     },
     {
-     "id": "q3",
+     "id": "pow",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -93,7 +93,7 @@
      "error": ""
     },
     {
-     "id": "q4",
+     "id": "sqrt",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -101,7 +101,7 @@
      "error": ""
     },
     {
-     "id": "q5",
+     "id": "km",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -109,152 +109,152 @@
      "error": ""
     },
     {
-     "id": "q6",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q7",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q8",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q9",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q10",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q11",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q12",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q13",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q14",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q15",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q16",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q17",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q18",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q19",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q20",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q21",
-     "category": "math",
+     "id": "compare",
+     "category": "reasoning",
      "passed": false,
      "answer": "",
      "seconds": 1.0,
      "error": ""
     },
     {
-     "id": "q22",
-     "category": "math",
+     "id": "time",
+     "category": "reasoning",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "youngest",
+     "category": "reasoning",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "prime",
+     "category": "reasoning",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "letters",
+     "category": "reasoning",
      "passed": false,
      "answer": "",
      "seconds": 1.0,
      "error": ""
     },
     {
-     "id": "q23",
-     "category": "math",
+     "id": "leap",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "capital",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "gold",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "hexagon",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "spanish",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "py_len",
+     "category": "code",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "py_sum",
+     "category": "code",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "py_list",
+     "category": "code",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "json",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "email",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "upper",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "sort",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "three",
+     "category": "instructions",
      "passed": false,
      "answer": "",
      "seconds": 1.0,
      "error": ""
     },
     {
-     "id": "q24",
-     "category": "math",
+     "id": "short",
+     "category": "instructions",
      "passed": false,
      "answer": "",
      "seconds": 1.0,
@@ -327,7 +327,7 @@
    },
    "quality": [
     {
-     "id": "q0",
+     "id": "mult",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -335,7 +335,7 @@
      "error": ""
     },
     {
-     "id": "q1",
+     "id": "add",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -343,7 +343,7 @@
      "error": ""
     },
     {
-     "id": "q2",
+     "id": "pct",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -351,7 +351,7 @@
      "error": ""
     },
     {
-     "id": "q3",
+     "id": "pow",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -359,7 +359,7 @@
      "error": ""
     },
     {
-     "id": "q4",
+     "id": "sqrt",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -367,7 +367,7 @@
      "error": ""
     },
     {
-     "id": "q5",
+     "id": "km",
      "category": "math",
      "passed": true,
      "answer": "",
@@ -375,153 +375,153 @@
      "error": ""
     },
     {
-     "id": "q6",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q7",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q8",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q9",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q10",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q11",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q12",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q13",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q14",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q15",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q16",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q17",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q18",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q19",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q20",
-     "category": "math",
-     "passed": true,
-     "answer": "",
-     "seconds": 1.0,
-     "error": ""
-    },
-    {
-     "id": "q21",
-     "category": "math",
+     "id": "compare",
+     "category": "reasoning",
      "passed": false,
      "answer": "",
      "seconds": 1.0,
      "error": ""
     },
     {
-     "id": "q22",
-     "category": "math",
+     "id": "time",
+     "category": "reasoning",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "youngest",
+     "category": "reasoning",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "prime",
+     "category": "reasoning",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "letters",
+     "category": "reasoning",
      "passed": false,
      "answer": "",
      "seconds": 1.0,
      "error": ""
     },
     {
-     "id": "q23",
-     "category": "math",
+     "id": "leap",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "capital",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "gold",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "hexagon",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "spanish",
+     "category": "facts",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "py_len",
+     "category": "code",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "py_sum",
+     "category": "code",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "py_list",
+     "category": "code",
      "passed": false,
      "answer": "",
      "seconds": 1.0,
      "error": ""
     },
     {
-     "id": "q24",
-     "category": "math",
+     "id": "json",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "email",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "upper",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "sort",
+     "category": "instructions",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "three",
+     "category": "instructions",
      "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "short",
+     "category": "instructions",
+     "passed": true,
      "answer": "",
      "seconds": 1.0,
      "error": ""

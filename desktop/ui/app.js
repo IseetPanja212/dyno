@@ -5,44 +5,74 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const COLORS = ['#ff7a3c', '#46c8ff', '#c7f464'];
-const S = { engines: [], gpu: null, mode: 'quick', picks: {}, running: false, view: null, live: [] };
+const COLORS = ['#ff7a3c', '#46c8ff', '#c7f464', '#d58bff'];
+const S = { engines: [], gpu: null, mode: 'quick', bench: [], limit: 4, running: false, view: null, tab: 'means', headroom: '' };
 
 // ---------- browser stand-in
 const mock = (() => {
-  const sample = { started: '2026-12-21 19:42', mode: 'Full', folder: '', engines: [
-    { name: 'LM Studio', model: 'qwen3-14b-instruct', gen_tps: 41.2, ttft: 0.38, right: 21, asked: 25, gpu_peak_gb: 5.6, errors: [], by_size: [{ size: 'Short question', gen_tps: 41.8, ttft: 0.38 }, { size: 'Medium summary', gen_tps: 41.2, ttft: 0.51 }, { size: 'Long document', gen_tps: 39.9, ttft: 0.72 }] },
-    { name: 'Ollama', model: 'qwen3:14b', gen_tps: 35.7, ttft: 0.52, right: 21, asked: 25, gpu_peak_gb: 5.6, errors: [], by_size: [{ size: 'Short question', gen_tps: 36.2, ttft: 0.52 }, { size: 'Medium summary', gen_tps: 35.7, ttft: 0.7 }, { size: 'Long document', gen_tps: 34.6, ttft: 0.99 }] }] };
-  let timer = null;
+  let timer = null, demo = null;
+  const load = async () => demo || (demo = await fetch('demo.json').then((r) => r.json()));
+  const n = () => Math.min(4, Math.max(1, +(new URLSearchParams(location.search).get('n') || 2)));
+  const engines = [{ name: 'LM Studio', url: 'u1', up: true, models: ['qwen3-14b-instruct', 'gemma-3-12b'] }, { name: 'Ollama', url: 'u2', up: true, models: ['qwen3:14b'] }, { name: 'llama.cpp', url: 'u4', up: true, models: ['qwen3-14b-q4_k_m'] }, { name: 'Magnitude', url: 'u3', up: false, models: [] }];
+  const benches = [['LM Studio', 'u1', 'qwen3-14b-instruct'], ['Ollama', 'u2', 'qwen3:14b'], ['llama.cpp', 'u4', 'qwen3-14b-q4_k_m'], ['LM Studio', 'u1', 'gemma-3-12b']];
   return {
-    async get_state() { return { engines: [{ name: 'LM Studio', url: 'u1', up: true, models: ['qwen3-14b-instruct', 'gemma-3-12b'] }, { name: 'Ollama', url: 'u2', up: true, models: ['qwen3:14b'] }, { name: 'Magnitude', url: 'u3', up: false, models: [] }, { name: 'llama.cpp', url: 'u4', up: false, models: [] }], gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', picks: {} }; },
-    async detect() { return (await this.get_state()).engines; },
+    async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, headroom: 'https://iseetpanja212.github.io/model-fit-planner/' }; },
+    async detect() { return engines; },
     async remember() { return true; },
-    async start(t) { let step = 0; const total = 40; timer = setInterval(() => { step++; const e = step < 20 ? 0 : 1; dyno.progress(step, total, `${t[e].name}: run ${step % 20} of 20`, e, 30 + Math.random() * 12); dyno.vram(4 + Math.random() * 1.6); if (step >= total) { clearInterval(timer); dyno.finished(sample); } }, 120); return { ok: true }; },
+    async start(t) { const d = await load(); let step = 0; const per = 20, total = per * t.length; timer = setInterval(() => { step++; const e = Math.min(t.length - 1, Math.floor(step / per)); dyno.progress(step, total, `${t[e].name}: run ${step % per} of ${per}`, e, 30 + Math.random() * 12); dyno.vram(4 + Math.random() * 1.6); if (step >= total) { clearInterval(timer); dyno.finished(d[t.length]); } }, 80); return { ok: true }; },
     async stop() { clearInterval(timer); dyno.failed('Test stopped. Nothing was saved.'); return true; },
-    async open_sample() { return sample; }, async open_run() { return sample; }, async past_runs() { return []; }, async open_report() { return true; }, async reveal() { return true; },
+    async open_sample() { return (await load())[n()]; }, async open_run() { return (await load())[2]; }, async past_runs() { return []; },
+    async open_report() { return true; }, async reveal() { return true; }, async open_headroom() { return true; },
   };
 })();
 const api = () => (window.pywebview && window.pywebview.api) || mock;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 4000); }
 
-// ---------- engines
+// ---------- engines and the bench (up to four models)
+const live = () => S.engines.filter((e) => e.up && e.models.length);
 function renderEngines() {
-  $('engines').innerHTML = S.engines.map((e, i) => e.up && e.models.length ? `<div class="eng up"><label><input type="checkbox" data-i="${i}" ${S.picks[e.name] !== undefined || !Object.keys(S.picks).length ? 'checked' : ''} ${S.running ? 'disabled' : ''}><i class="tl"></i>${esc(e.name)}</label><span>${e.models.length} model${e.models.length === 1 ? '' : 's'}</span>
-    <select data-i="${i}" aria-label="Model for ${esc(e.name)}" ${S.running ? 'disabled' : ''}>${e.models.map((m) => `<option${S.picks[e.name] === m ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select></div>`
-    : `<div class="eng off"><i class="tl"></i>${esc(e.name)}<span>${e.up ? 'no model' : 'off'}</span></div>`).join('');
-  const up = S.engines.filter((e) => e.up && e.models.length).length;
-  $('eng-hint').textContent = up ? (up > 1 ? 'Load the same model in each engine for a fair comparison.' : 'Start a second engine to compare, or test this one on its own.') : 'No engines found. Start LM Studio\'s server or Ollama with a model loaded, then press Look again.';
-  $('engines').querySelectorAll('input,select').forEach((el) => (el.onchange = () => { remember(); idle(); }));
+  $('engines').innerHTML = S.engines.map((e) => `<div class="eng ${e.up && e.models.length ? 'up' : 'off'}"><i class="tl"></i>${esc(e.name)}<span>${e.up ? (e.models.length ? `${e.models.length} model${e.models.length === 1 ? '' : 's'}` : 'no model') : 'off'}</span></div>`).join('');
+  renderBench();
+}
+function renderBench() {
+  const up = live(), lock = S.running ? 'disabled' : '';
+  S.bench = S.bench.filter((b) => up.some((e) => e.name === b.name)).slice(0, S.limit);
+  $('bench').innerHTML = S.bench.map((b, i) => { const eng = up.find((e) => e.name === b.name);
+    return `<div class="slot" style="--c:${COLORS[i]}"><i class="sw"></i>
+      <select data-i="${i}" data-f="name" aria-label="Engine ${i + 1}" ${lock}>${up.map((e) => `<option${e.name === b.name ? ' selected' : ''}>${esc(e.name)}</option>`).join('')}</select>
+      <button class="x" data-i="${i}" aria-label="Take ${esc(b.name)} off the bench" ${lock}>&times;</button>
+      <select data-i="${i}" data-f="model" aria-label="Model ${i + 1}" ${lock}>${eng.models.map((m) => `<option${m === b.model ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select></div>`; }).join('');
+  $('bench-n').textContent = S.bench.length ? `${S.bench.length} of ${S.limit}` : '';
+  $('add').hidden = !up.length || S.bench.length >= S.limit || S.running;
+  $('bench').querySelectorAll('select').forEach((el) => (el.onchange = () => {
+    const b = S.bench[+el.dataset.i];
+    if (el.dataset.f === 'name') { const e = up.find((x) => x.name === el.value); Object.assign(b, { name: e.name, url: e.url, model: e.models[0] }); }
+    else b.model = el.value;
+    changed();
+  }));
+  $('bench').querySelectorAll('.x').forEach((el) => (el.onclick = () => { S.bench.splice(+el.dataset.i, 1); changed(); }));
+  $('eng-hint').textContent = !up.length ? 'No engines found. Start LM Studio\'s server or Ollama with a model loaded, then press Look again.'
+    : S.bench.length > 1 ? (new Set(S.bench.map((b) => b.model)).size === 1 || S.bench.every((b) => b.model.split(/[:\-]/)[0] === S.bench[0].model.split(/[:\-]/)[0]) ? 'Same model in each engine compares the engines. Different models compares the models.' : 'Different models: you\'re comparing the models, so check answers right as well as speed.')
+    : S.bench.length ? 'Add a second engine or model to compare, or test this one on its own.' : 'Add a model to put it on the bench.';
   updateStart();
 }
-function chosen() {
-  return [...$('engines').querySelectorAll('input:checked')].slice(0, 3).map((cb) => { const e = S.engines[+cb.dataset.i]; return { name: e.name, url: e.url, model: $('engines').querySelector(`select[data-i="${cb.dataset.i}"]`).value }; });
-}
-function remember() { const p = {}; chosen().forEach((t) => (p[t.name] = t.model)); S.picks = p; api().remember(S.mode, p); }
+$('add').onclick = () => {
+  const up = live(); if (!up.length || S.bench.length >= S.limit) return;
+  // the next engine not on the bench yet, otherwise another model in one that is
+  const e = up.find((x) => !S.bench.some((b) => b.name === x.name)) || up.find((x) => x.models.some((m) => !S.bench.some((b) => b.name === x.name && b.model === m))) || up[0];
+  const m = e.models.find((x) => !S.bench.some((b) => b.name === e.name && b.model === x)) || e.models[0];
+  S.bench.push({ name: e.name, url: e.url, model: m }); changed();
+};
+function changed() { renderBench(); remember(); idle(); }
+function chosen() { return S.bench.slice(0, S.limit).map((b) => ({ ...b })); }
+function remember() { api().remember(S.mode, S.bench); }
 function updateStart() { $('start').disabled = S.running ? false : !chosen().length; $('start').innerHTML = S.running ? 'STOP' : 'START<br>TEST'; }
 $('rescan').onclick = async () => { $('eng-hint').textContent = 'Looking for engines...'; S.engines = await api().detect(); renderEngines(); idle(); };
-document.querySelectorAll('#mode b').forEach((b) => { const pick = () => { if (S.running) return; S.mode = b.dataset.m; document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x === b)); remember(); }; b.onclick = pick; b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }; });
+document.querySelectorAll('#mode b').forEach((b) => { const pick = () => { if (S.running) return; S.mode = b.dataset.m; document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x === b)); remember(); idle(); }; b.onclick = pick; b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }; });
+function labels(list) { return list.map((g) => (list.filter((x) => x.name === g.name).length > 1 ? `${g.name} (${g.model})` : g.name)); }
+function short(list) { return list.map((g) => (list.filter((x) => x.name === g.name).length > 1 ? g.model : g.name)); }
+const WAYS = ['', '', '', 'Three-way test', 'Four-way test'];
+function heading(list) { return list.length > 2 ? WAYS[list.length] : labels(list).join(' vs '); }
 
 // ---------- gauges
 let MAX = 60;
@@ -52,7 +82,8 @@ const pt = (a, r) => { const t = (a - 90) * Math.PI / 180; return [200 + r * Mat
 function arc(r, a, b) { const [x1, y1] = pt(a, r), [x2, y2] = pt(b, r); return `M${x1} ${y1}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${x2} ${y2}`; }
 const L = Math.PI * 178 * (A1 - A0) / 180;
 function gauges(list) {
-  if (!list.length) { $('gauges').innerHTML = '<div class="none">Pick an engine on the left to put it on the bench.</div>'; return; }
+  $('gauges').className = `gauges n${Math.max(1, list.length)}`;
+  if (!list.length) { $('gauges').innerHTML = '<div class="none">Add a model on the left to put it on the bench.</div>'; return; }
   const step = MAX <= 60 ? 10 : MAX <= 120 ? 20 : 50;
   $('gauges').innerHTML = list.map((g, k) => {
     let t = '';
@@ -69,7 +100,7 @@ function gauges(list) {
       <path d="${arc(161, ang(MAX * 0.85), A1)}" fill="none" stroke="#ff3b30" stroke-width="10" opacity=".25"/>${t}
       <g class="needle" style="transform:rotate(${A0}deg)"><path d="M196.5 112 L200 48 L203.5 112 Z" fill="#ff3b30" style="filter:drop-shadow(0 0 4px rgba(255,59,48,.8))"/></g></svg>
       <div class="read"><b>0.0</b><span>TOK/S</span></div><div class="who"><b style="color:${col}">${esc(g.name)}</b><span>${esc(g.model)}</span></div></div>`;
-  }).join('');
+  }).map((h) => `<div class="gcell">${h}</div>`).join('');
 }
 function setGauge(k, v, count) {
   const g = document.querySelector(`.gauge[data-k="${k}"]`); if (!g || v == null) return;
@@ -92,8 +123,7 @@ function fuel(gb) {
 // ---------- chart
 function chart(engines) {
   const ch = $('ch'), sizes = engines[0] ? engines[0].by_size.map((s) => s.size) : [];
-  if (!sizes.length) { ch.innerHTML = ''; $('ch-empty').hidden = false; $('key').innerHTML = ''; return; }
-  $('ch-empty').hidden = true;
+  if (!sizes.length) { ch.innerHTML = ''; $('key').innerHTML = ''; return; }
   const vals = engines.flatMap((e) => e.by_size.map((s) => s.gen_tps)).filter((x) => x != null);
   const lo = Math.max(0, Math.floor(Math.min(...vals) * 0.8 / 5) * 5), hi = Math.ceil(Math.max(...vals) * 1.1 / 5) * 5 || 10;
   const xs = sizes.map((_, i) => sizes.length === 1 ? 450 : 60 + i * (780 / (sizes.length - 1)));
@@ -107,42 +137,58 @@ function chart(engines) {
       d.map((v, i) => `<circle cx="${xs[i]}" cy="${y(v)}" r="4.5" fill="${c}"/><text x="${xs[i] + (i === d.length - 1 && d.length > 1 ? -8 : 8)}" y="${y(v) - 9}" fill="${c}" font-size="13" font-family="Barlow" font-weight="600" text-anchor="${i === d.length - 1 && d.length > 1 ? 'end' : 'start'}">${v.toFixed(1)}</text>`).join(''); }).join('');
   ch.innerHTML = g + lines;
   if (still) ch.querySelectorAll('path').forEach((p) => p.classList.add('draw'));
-  $('key').innerHTML = engines.map((e, k) => `<span><i style="background:${COLORS[k]}"></i>${esc(e.name)}</span>`).join('');
+  const nm = labels(engines);
+  $('key').innerHTML = engines.map((e, k) => `<span><i style="background:${COLORS[k]}"></i>${esc(nm[k])}</span>`).join('');
 }
 
 // ---------- states
 function idle() {
   if (S.running || S.view) return;
   const list = chosen(); setMax([]); gauges(list);
-  $('title').textContent = list.length > 1 ? list.map((t) => t.name).join(' vs ') : list.length ? list[0].name : 'Ready to test';
-  $('sub').textContent = list.length ? `${S.mode === 'full' ? 'Full' : 'Quick'} test, the same prompts and 25 checked questions for each engine. Close other heavy apps for fair numbers.` : 'Pick the engines on the left, load the same model in each, then press Start.';
+  $('title').textContent = list.length ? heading(list) : 'Ready to test';
+  $('sub').textContent = list.length ? `${S.mode === 'full' ? 'Full' : 'Quick'} test, the same prompts and 25 checked questions for each. Close other heavy apps for fair numbers.` : 'Add up to four models on the left, then press Start.';
+  panel(null);
+}
+
+// ---------- results panel: what it means, and the speed chart
+function setTab(t) { S.tab = t; document.querySelectorAll('.chart .tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t))); panel(S.view); }
+document.querySelectorAll('.chart .tabs button').forEach((b) => (b.onclick = () => setTab(b.dataset.t)));
+const LBL = { Instant: 'ok', Comfortable: 'ok', Good: 'ok', Readable: 'meh', Mixed: 'meh', Slow: 'bad', Poor: 'bad' };
+function panel(v) {
+  const has = !!(v && v.engines.length);
+  $('ch-empty').hidden = has; $('means').hidden = !has || S.tab !== 'means'; $('ch').hidden = !has || S.tab !== 'speed';
+  $('key').hidden = S.tab !== 'speed';
+  if (!has) { $('means').innerHTML = ''; return; }
+  const x = v.explain, es = v.engines.slice(0, 4), idx = Object.fromEntries(labels(es).map((n, k) => [n, k])), sh = short(es);
+  const cell = (c) => `<td><b class="lb ${LBL[c.label] || 'na'}">${esc(c.label)}</b>${c.note ? `<span>${esc(c.note)}</span>` : ''}</td>`;
+  $('means').innerHTML = `<div class="verdict"><p class="hd">${esc(x.headline)}</p>${x.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+    <div class="side2"><table class="tasks"><thead><tr><th></th><th>Chatting</th><th>Long documents</th><th>Code</th></tr></thead><tbody>
+      ${x.tasks.map((t) => `<tr><th title="${esc(t.name)}"><i style="background:${COLORS[idx[t.name] ?? 0]}"></i>${esc(sh[idx[t.name]] ?? t.name)}</th>${cell(t.chat)}${cell(t.long)}${cell(t.code)}</tr>`).join('')}</tbody></table>
+      <div class="next"><h4>What to try next</h4><ul>${x.next.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><button class="btn" id="headroom">Open Headroom</button></div></div>`;
+  $('headroom').onclick = () => api().open_headroom();
 }
 function show(v) {
   S.view = v;
-  const es = v.engines.slice(0, 3);
+  const es = v.engines.slice(0, 4);
   setMax(es.map((e) => e.gen_tps)); gauges(es);
   requestAnimationFrame(() => requestAnimationFrame(() => es.forEach((e, k) => setGauge(k, e.gen_tps, true))));
-  const best = [...es].sort((a, b) => (b.gen_tps || 0) - (a.gen_tps || 0));
-  $('title').textContent = es.map((e) => e.name).join(' vs ');
-  let sub = `${v.mode} test, ${v.started}.`;
-  if (es.length > 1 && best[0].gen_tps && best[1].gen_tps) sub += ` ${best[0].name} wrote ${Math.round((best[0].gen_tps / best[1].gen_tps - 1) * 100)}% faster than ${best[1].name}.`;
-  const rights = es.map((e) => e.right); if (es.length > 1 && rights.every((r) => r === rights[0])) sub += ` Both got ${rights[0]} of ${es[0].asked} answers right.`;
-  if (!v.folder) sub += ' Sample run.';
-  $('sub').textContent = sub;
-  $('answers').innerHTML = es.map((e, k) => `<b style="color:${COLORS[k]}">${e.right}</b> of ${e.asked} ${esc(e.name)}`).join('<br>');
-  $('first').innerHTML = es.map((e, k) => `<b style="color:${COLORS[k]}">${e.ttft != null ? e.ttft.toFixed(2) : '-'}</b> s ${esc(e.name)}`).join('<br>');
+  $('title').textContent = heading(es);
+  $('sub').textContent = `${v.mode} test, ${v.started}.${v.folder ? '' : ' Sample run.'}`;
+  const nm = short(es);
+  $('answers').innerHTML = es.map((e, k) => `<b style="color:${COLORS[k]}">${e.right}</b> of ${e.asked} ${esc(nm[k])}`).join('<br>');
+  $('first').innerHTML = es.map((e, k) => `<b style="color:${COLORS[k]}">${e.ttft != null ? e.ttft.toFixed(2) : '-'}</b> s ${esc(nm[k])}`).join('<br>');
   const errs = es.filter((e) => e.errors.length); if (errs.length) toast(`${errs.map((e) => e.name).join(' and ')} had errors during the test. See the full report.`);
-  fuel(es[0] && es[0].gpu_peak_gb);
-  chart(es);
+  fuel(Math.max(0, ...es.map((e) => e.gpu_peak_gb || 0)) || null);
+  chart(es); panel(v);
   $('acts').hidden = !v.folder;
 }
 $('start').onclick = async () => {
   if (S.running) { api().stop(); $('st-text').textContent = 'Stopping after the current reply...'; return; }
   const t = chosen(); if (!t.length) return;
   S.view = null; S.running = true; renderEngines(); updateStart();
-  setMax([]); gauges(t); chart([]); $('ch-empty').hidden = true; $('acts').hidden = true;
+  setMax([]); gauges(t); chart([]); panel(null); $('ch-empty').hidden = true; $('acts').hidden = true;
   $('answers').textContent = 'Counting after the test'; $('first').textContent = 'Measuring';
-  $('title').textContent = t.map((x) => x.name).join(' vs '); $('sub').textContent = 'Testing. Leave the computer alone for fair numbers.';
+  $('title').textContent = heading(t); $('sub').textContent = 'Testing. Leave the computer alone for fair numbers.';
   $('status').hidden = false; $('st-text').textContent = 'Starting'; $('st-bar').style.width = '0%';
   const r = await api().start(t, S.mode); if (r.error) { dyno.failed(r.error); }
 };
@@ -172,10 +218,12 @@ async function loadRuns(list) {
 async function start() {
   if (start.done) return; start.done = true;
   const st = await api().get_state();
-  S.engines = st.engines; S.gpu = st.gpu; S.mode = st.mode || 'quick'; S.picks = st.picks || {};
+  S.engines = st.engines; S.gpu = st.gpu; S.mode = st.mode || 'quick'; S.limit = st.limit || 4; S.headroom = st.headroom;
+  S.bench = Array.isArray(st.bench) ? st.bench : [];
+  if (!S.bench.length) S.bench = S.engines.filter((e) => e.up && e.models.length).slice(0, S.limit).map((e) => ({ name: e.name, url: e.url, model: e.models[0] }));
   document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x.dataset.m === S.mode));
   $('gpu').innerHTML = st.gpu ? `<b>${esc(st.gpu.name)}</b>${st.gpu.total_gb} GB graphics memory` : '<b>No NVIDIA graphics card found</b>Speed tests still work. Memory use is shown for NVIDIA cards.';
-  renderEngines(); fuel(null); idle(); loadRuns(st.runs); chart([]);
+  renderEngines(); fuel(null); idle(); loadRuns(st.runs); chart([]); panel(null);
   if (new URLSearchParams(location.search).has('sample')) $('sample').click();
 }
 if (window.pywebview) start(); else { addEventListener('pywebviewready', start); setTimeout(() => { if (!window.pywebview) start(); }, 400); }

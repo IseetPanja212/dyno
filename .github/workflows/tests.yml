@@ -18,3 +18,7 @@ jobs:
       - name: Desktop app tests
         working-directory: desktop
         run: python -m unittest discover -s tests -v
+      - name: Desktop preview data matches the engine
+        run: |
+          python desktop/make_demo.py
+          git diff --exit-code desktop/ui/demo.json

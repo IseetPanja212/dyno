@@ -1,0 +1,766 @@
+{
+ "1": {
+  "started": "2026-12-21 19:42",
+  "mode": "Full",
+  "engines": [
+   {
+    "name": "LM Studio",
+    "model": "qwen3-14b-instruct",
+    "gen_tps": 41.2,
+    "ttft": 0.38,
+    "right": 21,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 41.8,
+      "ttft": 0.38
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 41.2,
+      "ttft": 0.51
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 39.9,
+      "ttft": 0.72
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      3,
+      3
+     ],
+     "instructions": [
+      4,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   }
+  ],
+  "folder": "",
+  "explain": {
+   "headline": "LM Studio feels instant: a one-page answer takes about 16 seconds, 8 times faster than you read.",
+   "lines": [],
+   "tasks": [
+    {
+     "name": "LM Studio",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.4 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 0.7 s before it starts"
+     },
+     "code": {
+      "label": "Good",
+      "note": "3 of 3 code questions right"
+     }
+    }
+   ],
+   "next": [
+    "Start a second engine with the same model, or add another model, to compare.",
+    "Open Headroom to see which other models fit your graphics card before you download them."
+   ]
+  }
+ },
+ "2": {
+  "started": "2026-12-21 19:42",
+  "mode": "Full",
+  "engines": [
+   {
+    "name": "LM Studio",
+    "model": "qwen3-14b-instruct",
+    "gen_tps": 41.2,
+    "ttft": 0.38,
+    "right": 21,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 41.8,
+      "ttft": 0.38
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 41.2,
+      "ttft": 0.51
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 39.9,
+      "ttft": 0.72
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      3,
+      3
+     ],
+     "instructions": [
+      4,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   },
+   {
+    "name": "Ollama",
+    "model": "qwen3:14b",
+    "gen_tps": 35.7,
+    "ttft": 0.52,
+    "right": 21,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 36.2,
+      "ttft": 0.52
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 35.7,
+      "ttft": 0.7
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 34.6,
+      "ttft": 0.99
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      2,
+      3
+     ],
+     "instructions": [
+      5,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   }
+  ],
+  "folder": "",
+  "explain": {
+   "headline": "Use LM Studio. It's 15% faster than Ollama. In chat you won't notice. On a ten-page report it's 2 min 43 s against 3 min 8 s.",
+   "lines": [
+    "LM Studio: a one-page answer takes about 16 seconds. That's 8 times faster than you read.",
+    "Ollama: a one-page answer takes about 19 seconds. That's 7 times faster than you read.",
+    "Both got 21 of 25 right, so speed is the real difference."
+   ],
+   "tasks": [
+    {
+     "name": "LM Studio",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.4 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 0.7 s before it starts"
+     },
+     "code": {
+      "label": "Good",
+      "note": "3 of 3 code questions right"
+     }
+    },
+    {
+     "name": "Ollama",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.5 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 1.0 s before it starts"
+     },
+     "code": {
+      "label": "Mixed",
+      "note": "2 of 3 code questions right"
+     }
+    }
+   ],
+   "next": [
+    "Open Headroom to see which other models fit your graphics card before you download them."
+   ]
+  }
+ },
+ "3": {
+  "started": "2026-12-21 19:42",
+  "mode": "Full",
+  "engines": [
+   {
+    "name": "LM Studio",
+    "model": "qwen3-14b-instruct",
+    "gen_tps": 41.2,
+    "ttft": 0.38,
+    "right": 21,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 41.8,
+      "ttft": 0.38
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 41.2,
+      "ttft": 0.51
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 39.9,
+      "ttft": 0.72
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      3,
+      3
+     ],
+     "instructions": [
+      4,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   },
+   {
+    "name": "Ollama",
+    "model": "qwen3:14b",
+    "gen_tps": 35.7,
+    "ttft": 0.52,
+    "right": 21,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 36.2,
+      "ttft": 0.52
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 35.7,
+      "ttft": 0.7
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 34.6,
+      "ttft": 0.99
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      2,
+      3
+     ],
+     "instructions": [
+      5,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   },
+   {
+    "name": "llama.cpp",
+    "model": "qwen3-14b-q4_k_m",
+    "gen_tps": 48.2,
+    "ttft": 0.32,
+    "right": 19,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 48.9,
+      "ttft": 0.32
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 48.2,
+      "ttft": 0.44
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 46.7,
+      "ttft": 0.62
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      2,
+      3
+     ],
+     "instructions": [
+      3,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   }
+  ],
+  "folder": "",
+  "explain": {
+   "headline": "Use llama.cpp. It's 17% faster than LM Studio. In chat you won't notice. On a ten-page report it's 2 min 19 s against 2 min 43 s.",
+   "lines": [
+    "Ollama came in at 26% slower than llama.cpp.",
+    "llama.cpp: a one-page answer takes about 14 seconds. That's 9 times faster than you read.",
+    "LM Studio: a one-page answer takes about 16 seconds. That's 8 times faster than you read.",
+    "Ollama: a one-page answer takes about 19 seconds. That's 7 times faster than you read.",
+    "Answers right were close, 19 to 21 of 25, so speed is the real difference."
+   ],
+   "tasks": [
+    {
+     "name": "llama.cpp",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.3 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 0.6 s before it starts"
+     },
+     "code": {
+      "label": "Mixed",
+      "note": "2 of 3 code questions right"
+     }
+    },
+    {
+     "name": "LM Studio",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.4 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 0.7 s before it starts"
+     },
+     "code": {
+      "label": "Good",
+      "note": "3 of 3 code questions right"
+     }
+    },
+    {
+     "name": "Ollama",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.5 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 1.0 s before it starts"
+     },
+     "code": {
+      "label": "Mixed",
+      "note": "2 of 3 code questions right"
+     }
+    }
+   ],
+   "next": [
+    "Open Headroom to see which other models fit your graphics card before you download them."
+   ]
+  }
+ },
+ "4": {
+  "started": "2026-12-21 19:42",
+  "mode": "Full",
+  "engines": [
+   {
+    "name": "LM Studio",
+    "model": "qwen3-14b-instruct",
+    "gen_tps": 41.2,
+    "ttft": 0.38,
+    "right": 21,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 41.8,
+      "ttft": 0.38
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 41.2,
+      "ttft": 0.51
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 39.9,
+      "ttft": 0.72
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      3,
+      3
+     ],
+     "instructions": [
+      4,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   },
+   {
+    "name": "Ollama",
+    "model": "qwen3:14b",
+    "gen_tps": 35.7,
+    "ttft": 0.52,
+    "right": 21,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 36.2,
+      "ttft": 0.52
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 35.7,
+      "ttft": 0.7
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 34.6,
+      "ttft": 0.99
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      2,
+      3
+     ],
+     "instructions": [
+      5,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   },
+   {
+    "name": "llama.cpp",
+    "model": "qwen3-14b-q4_k_m",
+    "gen_tps": 48.2,
+    "ttft": 0.32,
+    "right": 19,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 48.9,
+      "ttft": 0.32
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 48.2,
+      "ttft": 0.44
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 46.7,
+      "ttft": 0.62
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      2,
+      3
+     ],
+     "instructions": [
+      3,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   },
+   {
+    "name": "LM Studio",
+    "model": "gemma-3-12b",
+    "gen_tps": 22.1,
+    "ttft": 0.84,
+    "right": 23,
+    "asked": 25,
+    "by_size": [
+     {
+      "size": "Short question",
+      "key": "short",
+      "gen_tps": 22.4,
+      "ttft": 0.84
+     },
+     {
+      "size": "Medium summary",
+      "key": "medium",
+      "gen_tps": 22.1,
+      "ttft": 1.13
+     },
+     {
+      "size": "Long document",
+      "key": "long",
+      "gen_tps": 21.5,
+      "ttft": 1.6
+     }
+    ],
+    "by_topic": {
+     "math": [
+      6,
+      6
+     ],
+     "reasoning": [
+      3,
+      5
+     ],
+     "facts": [
+      5,
+      5
+     ],
+     "code": [
+      3,
+      3
+     ],
+     "instructions": [
+      6,
+      6
+     ]
+    },
+    "gpu_peak_gb": 5.6,
+    "noise_pct": null,
+    "errors": []
+   }
+  ],
+  "folder": "",
+  "explain": {
+   "headline": "Use llama.cpp. It's 17% faster than LM Studio (qwen3-14b-instruct). In chat you won't notice. On a ten-page report it's 2 min 19 s against 2 min 43 s. If accuracy matters more, LM Studio (gemma-3-12b) got more answers right.",
+   "lines": [
+    "Ollama came in at 26% slower than llama.cpp.",
+    "LM Studio (gemma-3-12b) came in at 54% slower than llama.cpp.",
+    "llama.cpp: a one-page answer takes about 14 seconds. That's 9 times faster than you read.",
+    "LM Studio (qwen3-14b-instruct): a one-page answer takes about 16 seconds. That's 8 times faster than you read.",
+    "Ollama: a one-page answer takes about 19 seconds. That's 7 times faster than you read.",
+    "LM Studio (gemma-3-12b): a one-page answer takes about 31 seconds. That's 4 times faster than you read.",
+    "LM Studio (gemma-3-12b) got the most answers right, 23 of 25. Accuracy differs here, so check it matters more than speed."
+   ],
+   "tasks": [
+    {
+     "name": "llama.cpp",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.3 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 0.6 s before it starts"
+     },
+     "code": {
+      "label": "Mixed",
+      "note": "2 of 3 code questions right"
+     }
+    },
+    {
+     "name": "LM Studio (qwen3-14b-instruct)",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.4 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 0.7 s before it starts"
+     },
+     "code": {
+      "label": "Good",
+      "note": "3 of 3 code questions right"
+     }
+    },
+    {
+     "name": "Ollama",
+     "chat": {
+      "label": "Instant",
+      "note": "first word in 0.5 s"
+     },
+     "long": {
+      "label": "Instant",
+      "note": "waits 1.0 s before it starts"
+     },
+     "code": {
+      "label": "Mixed",
+      "note": "2 of 3 code questions right"
+     }
+    },
+    {
+     "name": "LM Studio (gemma-3-12b)",
+     "chat": {
+      "label": "Comfortable",
+      "note": "first word in 0.8 s"
+     },
+     "long": {
+      "label": "Comfortable",
+      "note": "waits 1.6 s before it starts"
+     },
+     "code": {
+      "label": "Good",
+      "note": "3 of 3 code questions right"
+     }
+    }
+   ],
+   "next": [
+    "These are different models, so answers right matters as much as speed.",
+    "Open Headroom to see which other models fit your graphics card before you download them."
+   ]
+  }
+ }
+}

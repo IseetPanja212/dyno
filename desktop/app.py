@@ -30,6 +30,12 @@ class Api:
         self.window = None
         self._stop = threading.Event()
         self._busy = False
+        self._gpu = None
+
+    def _gpu_total(self):
+        if self._gpu is None:
+            self._gpu = core.gpu_info() or {}
+        return self._gpu.get("total_gb")
 
     def _js(self, fn: str, *args) -> None:
         if self.window:
@@ -37,15 +43,16 @@ class Api:
 
     def get_state(self) -> dict:
         s = core.settings()
-        return {"engines": core.detect(), "gpu": core.gpu_info(), "runs": core.past_runs(), "mode": s.get("mode", "quick"),
-                "picks": s.get("picks", {})}
+        self._gpu = core.gpu_info() or {}
+        return {"engines": core.detect(), "gpu": self._gpu or None, "runs": core.past_runs(), "mode": s.get("mode", "quick"),
+                "bench": s.get("bench", []), "limit": core.MAX_BENCH, "headroom": core.HEADROOM}
 
     def detect(self) -> list:
         return core.detect()
 
-    def remember(self, mode: str, picks: dict) -> bool:
+    def remember(self, mode: str, bench: list) -> bool:
         s = core.settings()
-        s.update(mode=mode, picks=picks)
+        s.update(mode=mode, bench=bench[:core.MAX_BENCH])
         core.save_settings(s)
         return True
 
@@ -53,7 +60,8 @@ class Api:
         if self._busy:
             return {"error": "A test is already running."}
         if not targets:
-            return {"error": "Pick at least one engine to test."}
+            return {"error": "Put at least one model on the bench to test."}
+        targets = targets[:core.MAX_BENCH]
         self._busy = True
         self._stop.clear()
         threading.Thread(target=self._run, args=(targets, mode), daemon=True).start()
@@ -62,7 +70,7 @@ class Api:
 
     def _run(self, targets, mode):
         try:
-            v = core.run(targets, mode, progress=lambda *a: self._js("progress", *a), stop=self._stop)
+            v = core.run(targets, mode, progress=lambda *a: self._js("progress", *a), stop=self._stop, gpu_total_gb=self._gpu_total())
             self._js("finished", v)
         except KeyboardInterrupt:
             self._js("failed", "Test stopped. Nothing was saved.")
@@ -84,11 +92,11 @@ class Api:
         return True
 
     def open_sample(self) -> dict:
-        return core.sample_run()
+        return core.sample_run(self._gpu_total() or 12)
 
     def open_run(self, folder: str) -> dict:
         try:
-            return core.load_run(folder)
+            return core.load_run(folder, self._gpu_total())
         except (OSError, ValueError, KeyError) as e:
             return {"error": f"Couldn't open that run: {e}"}
 
@@ -99,6 +107,11 @@ class Api:
         p = os.path.join(folder, "report.html")
         if sys.platform == "win32" and os.path.exists(p):
             os.startfile(p)  # type: ignore[attr-defined]
+        return True
+
+    def open_headroom(self) -> bool:
+        import webbrowser
+        webbrowser.open(core.HEADROOM)
         return True
 
     def reveal(self, folder: str) -> bool:

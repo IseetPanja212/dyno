@@ -26,7 +26,14 @@ It pairs with [Headroom](https://github.com/IseetPanja212/model-fit-planner), wh
 
 ![Dyno for Windows: two speed dials for LM Studio and Ollama, memory and answer counters, and a chart of speed by prompt length](docs/desktop-app.png)
 
-[Download Dyno.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Dyno.exe). Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, tick the engines, pick Quick or Full and press Start. Each engine gets a dial that follows its replies live, graphics memory shows as a fuel gauge, and the chart draws speed by prompt length when it finishes. Every run is saved in Documents\Dyno with a full report you can open again later.
+[Download Dyno.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Dyno.exe). Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, put up to four models on the bench (different engines, or different models in one engine), pick Quick or Full and press Start. Each one gets a dial that follows its replies live, and the dials rearrange to fit: one large, two side by side, three as two over one, four as a grid. Graphics memory shows as a fuel gauge. Every run is saved in Documents\Dyno with a full report you can open again later.
+
+Speed in tokens per second means little to most people, so the **What it means** tab turns it into plain language:
+
+- **Time you can feel:** how long a one-page answer and a ten-page report take, and how that compares with reading speed.
+- **A verdict:** which one to use and by how much. When two results are closer than the normal wobble between runs, it says "too close to call" instead of picking one on noise.
+- **By task:** chatting, long documents and code questions, each rated from instant to slow, or right and wrong.
+- **What to try next,** such as a smaller version of the model when it's slow or nearly fills your graphics memory, or opening [Headroom](https://iseetpanja212.github.io/model-fit-planner/) to see what else fits your card.
 
 You don't need to install anything, Python included.
 
