@@ -3,7 +3,7 @@
 Copy each answer into the matching box in Partner Center.
 
 ## Name
-First choice: **Dyno**. If it's taken: Dyno Bench, Dyno Local. The Store rejects names with extra keywords in them, so keep it short.
+Reserved: **Dyno Bench**
 
 ## Pricing and availability
 All markets, public, **Free**.
