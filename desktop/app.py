@@ -300,11 +300,18 @@ def smoke_test() -> int:
             if not ready or took > LAUNCH_LIMIT:
                 log("smoke: too slow to launch")
                 return
-            welcome = bool(window.evaluate_js("Tour.open"))
+            welcome = bool(window.evaluate_js("Intro.open || Tour.open"))
             log(f"smoke: first-run welcome showing: {welcome}")
             if os.environ.get("FIRST_RUN") and welcome != (os.environ["FIRST_RUN"] == "yes"):
                 log("smoke: the welcome should show on the first launch and never again")
                 return
+            if welcome:  # the opening plays, and skipping it leads to the welcome
+                time.sleep(1.5)
+                at = window.evaluate_js("Intro.at")
+                window.evaluate_js("Intro.skip(); 1")
+                log(f"smoke: opening played to {at:.1f}, then the welcome showed: {window.evaluate_js('Tour.open')}")
+                if not at or not window.evaluate_js("Tour.open"):
+                    return
             window.evaluate_js("Tour.end(); 1")
             window.evaluate_js("setScreen('predict'); ask(() => api().predict_numbers(8, 8, 4.89))")
             for _ in range(60):

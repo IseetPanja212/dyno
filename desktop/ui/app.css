@@ -154,3 +154,11 @@ label.grp{display:block}
 .ticks{gap:7px;align-items:flex-end;height:16px}.ticks i{width:3px;height:10px;border-radius:1px;background:#343941}.ticks i:nth-child(3n+1){height:16px}.ticks i.on{background:var(--mark)}.ticks i.on:last-child{background:var(--needle)}
 .start,.seg{flex:none}.seg b small{white-space:nowrap}
 .side{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#343941 transparent}.side>*{flex-shrink:0}
+
+/* first-launch opening */
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;transition:opacity .4s}
+.intro.gone{opacity:0;pointer-events:none}
+.intro-film{width:min(100vw,calc(100vh*1200/630))}
+.intro-skip{position:absolute;right:28px;bottom:24px;min-height:40px;padding:0 20px;border-radius:9px;border:1px solid rgba(20,24,30,.35);background:none;color:#1b1d22;font:600 15px Public,sans-serif;cursor:pointer}
+.intro-skip.dark{border-color:rgba(255,255,255,.35);color:#f1f3f6}.intro-skip:hover{border-color:currentColor}.intro-skip:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#replay{align-self:flex-start;text-align:left;margin-top:0}

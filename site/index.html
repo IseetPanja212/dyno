@@ -6,21 +6,38 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Dyno: will this local AI model run on my PC?</title>
 <meta name="description" content="Pick a GGUF model file and see where it would sit across your GPU, RAM and SSD, and roughly how fast it would run with LM Studio, Ollama, llama.cpp or Magnitude. Reads only the file header, in your browser.">
+<meta property="og:title" content="Dyno">
+<meta property="og:description" content="See whether a local AI model will run on your PC, and about how fast, before you download it.">
+<meta property="og:url" content="https://iseetpanja212.github.io/dyno/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://iseetpanja212.github.io/dyno/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A speed gauge reading 41 tokens a second">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hero.css">
 <script type="module" src="js/app.js"></script>
+<script defer src="js/opening.js"></script>
+<script defer src="js/hero.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><img src="favicon.svg" alt="" width="34" height="34"><span>Dyno</span></div>
-    <h1>Will this model run on my computer, and how fast?</h1>
-    <p>Pick a GGUF model file. The page reads its header (a few megabytes, even for a 200 GB file), works out what's inside, and plans where it would sit across your graphics card, RAM and SSD for each way of running it. Nothing is uploaded.</p>
+<header class="open">
+  <div class="open-in">
+    <div>
+      <span class="open-name">Dyno</span>
+      <h1>Will that AI model run on your PC?</h1>
+      <p>See if a model fits your graphics card and memory, and about how fast it will write. Nothing is uploaded.</p>
+      <div class="open-go"><a class="main" href="https://github.com/IseetPanja212/dyno/releases/latest">Get the Windows app</a><a href="#plan">Check a model here</a></div>
+    </div>
+    <div id="opening"></div>
   </div>
+  <button id="open-again" class="open-again">Replay</button>
 </header>
 
 <main class="wrap">
-  <div class="inputs">
+  <div class="inputs" id="plan">
     <section class="card">
       <h2>Your model</h2>
       <label id="drop" class="drop" for="file">

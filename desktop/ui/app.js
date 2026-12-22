@@ -238,7 +238,7 @@ async function start() {
   S.mode = st.mode || 'quick'; S.limit = st.limit || 4; setScreen(st.screen || 'test', false);
   document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x.dataset.m === S.mode));
   renderEngines(); fuel(null); idle(); loadRuns(st.runs); chart([]); panel(null);
-  if (st.first) { Tour.welcome(); api().toured(); }
+  if (st.first) { Intro.play(() => Tour.welcome()); api().toured(); }
   $('eng-hint').textContent = 'Looking for engines...'; $('gpu').innerHTML = '<b>Checking your graphics card</b>'; $('fuel-t').textContent = '';
   // looking for engines and the graphics card can take a few seconds, so the window doesn't wait for it
   api().scan().then((r) => {
