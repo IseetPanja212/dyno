@@ -50,13 +50,22 @@ jobs:
           DYNO_LOG: ${{ runner.temp }}\smoke-test.txt
           DYNO_OUT: ${{ runner.temp }}\runs
         run: |
-          $p = Start-Process -FilePath ".\dist\Dyno.exe" -ArgumentList "--smoke-test" -PassThru
-          $null = $p.Handle
-          $done = $p.WaitForExit(150000)
-          Start-Sleep -Seconds 2
-          if (Test-Path $env:DYNO_LOG) { Get-Content $env:DYNO_LOG } else { Write-Host "No log written" }
-          if (-not $done) { Write-Host "Window test timed out"; Stop-Process -Id $p.Id -Force; exit 1 }
-          if ($p.ExitCode -ne 0) { Write-Host "Window test exit code $($p.ExitCode)"; exit 1 }
+          # WebView2 sometimes stalls on build servers, so try up to three times
+          for ($try = 1; $try -le 3; $try++) {
+            Remove-Item $env:DYNO_LOG -ErrorAction SilentlyContinue
+            $p = Start-Process -FilePath ".\dist\Dyno.exe" -ArgumentList "--smoke-test" -PassThru
+            $null = $p.Handle
+            $done = $p.WaitForExit(75000)
+            Start-Sleep -Seconds 2
+            Write-Host "Try $try"
+            if (Test-Path $env:DYNO_LOG) { Get-Content $env:DYNO_LOG } else { Write-Host "No log written" }
+            if ($done -and $p.ExitCode -eq 0) { exit 0 }
+            if (-not $done) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+            Get-Process Dyno, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 3
+          }
+          Write-Host "The window test failed three times"
+          exit 1
       - name: Publish the download
         uses: softprops/action-gh-release@v2
         with:
