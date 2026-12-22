@@ -24,7 +24,9 @@ const Intro = (() => {
     const mine = box; film = Opening(host, { card: true });
     const end = () => setTimeout(() => { if (box === mine) skip(); }, 900);
     if (calm()) { film.seek(Opening.about.still); setTimeout(end, 1500); return; }
-    Opening.ready.then(() => { if (box === mine) film.play({ to: Opening.about.to, speed: Opening.about.speed, done: end }); });
+    // Start within half a second even if the fonts are slow, and never leave anyone stuck here.
+    setTimeout(() => { if (box === mine) skip(); }, 20000);
+    Promise.race([Opening.ready, new Promise((r) => setTimeout(r, 500))]).then(() => { if (box === mine) film.play({ to: Opening.about.to, speed: Opening.about.speed, done: end }); });
   }
   return { play, skip, get open() { return !!box; }, get at() { return film ? film.t : 0; } };
 })();

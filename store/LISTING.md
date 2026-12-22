@@ -99,3 +99,4 @@ The names of engines and models belong to their owners. Dyno is independent and 
 ## Notes for certification
 
 > No sign-in needed. The first launch plays a five-second intro (press "Skip" to pass it), then offers a one-minute tour that works without an AI model: press "Show me" and follow the steps. It shows a sample result, then a real prediction for the test computer. The tour shows once and can be replayed from the sidebar. Predictions: choose Predict, open "Type the numbers instead", enter 8 and press Predict. Results: choose Test and press "See a sample result". Live test: install Ollama from ollama.com, run "ollama pull qwen3:8b", press "Look again", then "Start test". The app uses live generative AI from a model the user installs on their own computer. Users can report content with "Report a bad AI result" in the sidebar, which emails me.
+
