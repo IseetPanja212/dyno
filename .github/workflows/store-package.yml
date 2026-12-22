@@ -38,7 +38,7 @@ jobs:
           # The test copy gets a throwaway certificate. The one for the Store stays unsigned, because Microsoft signs it.
           $publisher = (Get-Content store/identity.json | ConvertFrom-Json).publisher
           $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
-          Export-Certificate $cert -FilePath test.cer | Out-Null
+          Export-Certificate -Cert $cert -FilePath test.cer | Out-Null
           Import-Certificate test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
           Copy-Item Dyno.msix test.msix
           & "$env:BIN\signtool.exe" sign /fd SHA256 /sha1 $cert.Thumbprint test.msix; if ($LASTEXITCODE) { exit 1 }
@@ -49,7 +49,7 @@ jobs:
           foreach ($mode in "--self-test", "--smoke-test") {
             $log = "$env:RUNNER_TEMP\store$mode.txt"
             $start = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-            Set-Content "$env:RUNNER_TEMP\run.cmd" "@echo off`r`nset DYNO_LOG=$log`r`nset LAUNCH_LIMIT=45`r`nset LAUNCHED_AT=$start`r`n`"$($p.InstallLocation)\Dyno.exe`" $mode`r`necho exit %errorlevel%>> `"$log`""
+            Set-Content "$env:RUNNER_TEMP\run.cmd" "@echo off`r`nset DYNO_LOG=$log`r`nset LAUNCH_LIMIT=45`r`nset LAUNCHED_AT=$start`r`n`"$($p.InstallLocation)\Dyno.exe`" $mode`r`n>> `"$log`" echo exit %errorlevel%"
             Invoke-CommandInDesktopPackage -PackageFamilyName $p.PackageFamilyName -AppId App -Command "cmd.exe" -Args "/c `"$env:RUNNER_TEMP\run.cmd`""
             for ($i = 0; $i -lt 120; $i++) { Start-Sleep 1; if ((Test-Path $log) -and (Select-String -Quiet "^exit " $log)) { break } }
             Get-Content $log
