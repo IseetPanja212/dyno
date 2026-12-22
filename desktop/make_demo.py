@@ -27,6 +27,9 @@ def variant(src: dict, name: str, model: str, scale: float, fails: set) -> dict:
 
 extra = [variant(base["results"][0], "llama.cpp", "qwen3-14b-q4_k_m", 1.17, {"letters", "compare", "three", "short", "py_list", "json"}),
          variant(base["results"][1], "LM Studio", "gemma-3-12b", 0.62, {"letters", "time"})]
+extra[1]["quant"] = "Q4_K_M"
+extra[0]["quant"] = "Q4_K_M"
+base["results"][0]["quant"], base["results"][1]["quant"] = "Q4_K_M", "Q4_K_M"
 out = {}
 for n in (1, 2, 3, 4):
     d = copy.deepcopy(base)

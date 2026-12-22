@@ -10,14 +10,14 @@ from pathlib import Path
 from .quality import CATEGORIES, QUESTIONS
 
 COLORS = ["#2f6f9f", "#d08c2c", "#3f8f6b", "#a54a3a", "#6b5aa6", "#4a8a96"]
-FIELDS = [("label", "Engine and model"), ("gen_tps", "Writing speed (tok/s)"), ("gen_tps_short", "Short prompt (tok/s)"),
+FIELDS = [("label", "Engine and model"), ("quant", "File"), ("gen_tps", "Writing speed (tok/s)"), ("gen_tps_short", "Short prompt (tok/s)"),
           ("gen_tps_long", "Long prompt (tok/s)"), ("ttft_short", "First token, short (s)"), ("ttft_long", "First token, long (s)"),
-          ("prompt_tps_long", "Prompt reading (tok/s)"), ("cold_start_s", "Warm-up (s)"), ("quality_pct", "Quality (%)"),
+          ("prompt_tps_long", "Prompt reading (tok/s)"), ("wait_s", "Answer starts (s)"), ("cold_start_s", "Warm-up (s)"), ("quality_pct", "Quality (%)"),
           ("gpu_peak_mib", "Peak video memory (MiB)"), ("ram_peak_gb", "Peak RAM (GB)"), ("errors", "Errors")]
 
 
 def _fmt(v):
-    if v is None:
+    if v is None or v == "":
         return "-"
     if isinstance(v, float):
         return f"{v:,.1f}" if v >= 10 else f"{v:.2f}"

@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -50,13 +51,15 @@ def save_settings(s: dict) -> None:
 
 
 def detect() -> list[dict]:
-    out = []
-    for name, url in client.KNOWN.items():
+    def look(item):
+        name, url = item
         try:
-            out.append({"name": name, "url": url, "up": True, "models": client.list_models(url)})
+            return {"name": name, "url": url, "up": True, "models": client.list_models(url)}
         except (OSError, ValueError):
-            out.append({"name": name, "url": url, "up": False, "models": []})
-    return out
+            return {"name": name, "url": url, "up": False, "models": []}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:  # all at once, so one that's off doesn't hold up the rest
+        return list(pool.map(look, client.KNOWN.items()))
 
 
 def gpu_info() -> dict | None:
@@ -75,6 +78,7 @@ def gpu_info() -> dict | None:
 def view(data: dict, folder: str = "", gpu_total_gb: float | None = None) -> dict:
     """What the dashboard shows for one finished run, with the plain-language reading of it."""
     engines = []
+    starts = [s["gpu_start_mib"] for s in data["summary"] if s.get("gpu_start_mib")]
     for res, s in zip(data["results"], data["summary"]):
         q = res.get("quality", [])
         sp = res.get("speed", {})
@@ -88,6 +92,9 @@ def view(data: dict, folder: str = "", gpu_total_gb: float | None = None) -> dic
             "gpu_peak_gb": round(s["gpu_peak_mib"] / 1024, 1) if s.get("gpu_peak_mib") else None,
             "noise_pct": noise if (data.get("settings", {}).get("runs", 1) > 1) else None,
             "errors": res.get("errors", []),
+            "quant": s.get("quant") or "", "gpu_share": s.get("gpu_share"), "wait": s.get("wait_s"), "ran_out": s.get("ran_out") or 0,
+            # graphics memory something else was holding when this one started
+            "crowded_gb": round((s["gpu_start_mib"] - min(starts)) / 1024, 1) if starts and s.get("gpu_start_mib") else 0,
         })
     mode = "Full" if data.get("settings", {}).get("runs", 1) > 1 else "Quick"
     v = {"started": data["started"], "mode": mode, "engines": engines, "folder": folder}
@@ -110,7 +117,21 @@ def feel(tps: float | None) -> str:
 def page_seconds(e: dict, size: str = "short") -> float | None:
     row = next((b for b in e["by_size"] if b["key"] == size), None) or {}
     tps, wait = row.get("gen_tps") or e["gen_tps"], row.get("ttft") or e["ttft"] or 0
-    return round(PAGE_TOKENS / tps + wait, 1) if tps else None
+    return round(PAGE_TOKENS / tps + wait + thinking(e), 1) if tps else None
+
+
+THINKS = 2.0  # seconds before the answer starts, over and above the first word, that count as thinking
+
+
+def thinking(e: dict) -> float:
+    """Seconds the model spends thinking before it answers a short question."""
+    extra = (e.get("wait") or 0) - (e["ttft"] or 0)
+    return round(extra, 1) if extra >= THINKS else 0
+
+
+def pace(tps: float) -> str:
+    x = tps / READ_TPS
+    return f"{x:.0f} times faster than you read" if x >= 1.5 else "about as fast as you read" if x >= 0.8 else "slower than you read"
 
 
 def names(engines: list[dict]) -> list[str]:
@@ -129,21 +150,22 @@ def _secs(x: float) -> str:
 def explain(v: dict, gpu_total_gb: float | None = None) -> dict:
     es = [e for e in v["engines"] if e["gen_tps"]]
     if not es:
-        return {"headline": "No engine finished the test.", "lines": [], "tasks": [], "next": ["Check the engines are running and a model is loaded, then test again."]}
+        return {"headline": "No engine finished the test.", "lines": [], "fair": [f"{e['name']}: {e['errors'][0]}" for e in v["engines"] if e["errors"]], "tasks": [], "next": ["Check the engines are running and a model is loaded, then test again."]}
     nm = dict(zip((id(e) for e in v["engines"]), names(v["engines"])))
-    rank = sorted(es, key=lambda e: -e["gen_tps"])
+    # when a model thinks first, the time you wait matters more than how fast it types
+    slow_start = any(thinking(e) for e in es)
+    rank = sorted(es, key=(lambda e: page_seconds(e)) if slow_start else (lambda e: -e["gen_tps"]))
     best = rank[0]
     lines, nxt = [], []
 
     if len(rank) == 1:
-        x = best["gen_tps"] / READ_TPS
         headline = (f"{nm[id(best)]} feels {feel(best['gen_tps']).lower()}: a one-page answer takes about {_secs(page_seconds(best))}, "
-                    f"{x:.0f} times faster than you read.")
+                    f"{pace(best['gen_tps'])}.")
     else:
         second = rank[1]
-        gap = round(100 * (best["gen_tps"] / second["gen_tps"] - 1))
+        gap = round(100 * ((page_seconds(second) / page_seconds(best) if slow_start else best["gen_tps"] / second["gen_tps"]) - 1))
         noise = max([e["noise_pct"] for e in rank[:2] if e["noise_pct"] is not None] + [NOISE_FLOOR])
-        both_fast = second["gen_tps"] >= 12
+        both_fast = second["gen_tps"] >= 12 and not slow_start
         ten = lambda e: _secs(10 * PAGE_TOKENS / e["gen_tps"])  # noqa: E731
         if gap < noise:
             headline = f"Too close to call: {nm[id(best)]} and {nm[id(second)]} are {gap}% apart, which is about how much one engine varies between runs."
@@ -151,19 +173,42 @@ def explain(v: dict, gpu_total_gb: float | None = None) -> dict:
         else:
             notice = (f"In chat you won't notice. On a ten-page report it's {ten(best)} against {ten(second)}." if both_fast
                       else "You'll notice it in everyday use.")
+            if slow_start:
+                notice = f"A one-page answer is ready in {_secs(page_seconds(best))} against {_secs(page_seconds(second))}, thinking time included."
             headline = f"Use {nm[id(best)]}. It's {gap}% faster than {nm[id(second)]}. {notice}"
         for e in rank[2:]:
-            lines.append(f"{nm[id(e)]} came in at {round(100 * (1 - e['gen_tps'] / best['gen_tps']))}% slower than {nm[id(best)]}.")
+            behind = (page_seconds(e) / page_seconds(best) if slow_start else best["gen_tps"] / e["gen_tps"]) - 1
+            lines.append(f"{nm[id(e)]} takes {round(100 * behind)}% longer than {nm[id(best)]}.")
 
     for e in (rank if len(rank) > 1 else []):
         ps = page_seconds(e)
-        lines.append(f"{nm[id(e)]}: a one-page answer takes about {_secs(ps)}. That's {e['gen_tps'] / READ_TPS:.0f} times faster than you read.")
+        lines.append(f"{nm[id(e)]}: a one-page answer takes about {_secs(ps)}, {pace(e['gen_tps'])}.")
+
+    for e in rank:
+        if thinking(e):
+            lines.append(f"{nm[id(e)]} thinks before it answers: about {_secs(thinking(e))} on a short question. If you don't need that, look for a no-thinking setting.")
+        if e.get("ran_out"):
+            lines.append(f"{nm[id(e)]} ran out of room while thinking on {e['ran_out']} question{'s' if e['ran_out'] > 1 else ''}, which count as wrong.")
+
+    # anything that makes this an unfair comparison
+    fair = []
+    quants = {e["quant"].upper() for e in es if e.get("quant")}
+    if len(quants) > 1:
+        fair.append("Not like for like: " + ", ".join(f"{nm[id(e)]} ran {e['quant']}" for e in es if e.get("quant")) + ". A smaller file runs faster and can be less accurate.")
+    for e in es:
+        if e.get("gpu_share") is not None and e["gpu_share"] < 0.98:
+            fair.append(f"Only {round(100 * e['gpu_share'])}% of {nm[id(e)]}'s model fit in graphics memory. The rest ran on the processor, which is much slower.")
+        if e.get("crowded_gb", 0) >= 1.5:
+            fair.append(f"Something was still holding {e['crowded_gb']:g} GB of graphics memory while {nm[id(e)]} ran, so its result may be low. Close other apps and test it again.")
+    for e in v["engines"]:
+        if not e["gen_tps"]:
+            fair.append(f"{nm[id(e)]} didn't finish" + (f": {e['errors'][0]}" if e["errors"] else "."))
 
     rights = [e["right"] for e in rank if e["asked"]]
     if len(rights) > 1:
         top = max(rank, key=lambda e: e["right"])
         if max(rights) - min(rights) >= 3:
-            lines.append(f"{nm[id(top)]} got the most answers right, {top['right']} of {top['asked']}. Accuracy differs here, so check it matters more than speed.")
+            lines.append(f"{nm[id(top)]} got the most answers right, {top['right']} of {top['asked']}. Accuracy differs here, so weigh it against speed.")
             if top is not best and len(rank) > 1:
                 headline += f" If accuracy matters more, {nm[id(top)]} got more answers right."
         else:
@@ -177,7 +222,8 @@ def explain(v: dict, gpu_total_gb: float | None = None) -> dict:
         code = e["by_topic"].get("code", [0, 0])
         tasks.append({
             "name": nm[id(e)],
-            "chat": {"label": feel(e["gen_tps"]), "note": f"first word in {e['ttft']:.1f} s" if e["ttft"] is not None else ""},
+            "chat": ({"label": "Thinks first", "note": f"answer starts after {(e.get('wait') or 0):.0f} s"} if thinking(e) >= 5 and feel(e["gen_tps"]) != "Slow"
+                     else {"label": feel(e["gen_tps"]), "note": f"first word in {e['ttft']:.1f} s" if e["ttft"] is not None else ""}),
             "long": ({"label": feel(long["gen_tps"]), "note": f"waits {long['ttft']:.1f} s before it starts"} if long and long.get("gen_tps")
                      else {"label": "Not tested", "note": "run a Full test"}),
             "code": {"label": ("Good" if code[0] == code[1] else "Mixed" if code[0] else "Poor") if code[1] else "Not tested",
@@ -196,7 +242,7 @@ def explain(v: dict, gpu_total_gb: float | None = None) -> dict:
     if len({e["model"] for e in es}) > 1 and len({e["name"] for e in es}) < len(es):
         nxt.append("These are different models, so answers right matters as much as speed.")
     nxt.append("Open Headroom to see which other models fit your graphics card before you download them.")
-    return {"headline": headline, "lines": lines, "tasks": tasks, "next": nxt}
+    return {"headline": headline, "lines": lines, "fair": fair, "tasks": tasks, "next": nxt}
 
 
 def past_runs(limit: int = 12) -> list[dict]:
@@ -246,7 +292,7 @@ def run(targets: list[dict], mode: str, progress=None, stop=None, gpu_total_gb: 
     def counted(*a, **k):
         if stop and stop.is_set():
             raise KeyboardInterrupt
-        t = original(*a, **k)
+        t = original(*a, **k, stop=stop)
         done_e, _ = label(state["step"])
         state["step"] += 1
         e, text = label(min(state["step"], total - 1))
@@ -261,7 +307,13 @@ def run(targets: list[dict], mode: str, progress=None, stop=None, gpu_total_gb: 
     try:
         if progress:
             progress(0, total, label(0)[1], 0, None)
-        data = bench.run_all(tgts, runs=m["runs"], sizes=m["sizes"], quality=True, log=log)
+        def on_target(i: int):
+            """Keeps the counter honest when an engine gives up early."""
+            state["step"] = i * per
+            if progress and i:
+                progress(state["step"], total, label(state["step"])[1], i, None)
+
+        data = bench.run_all(tgts, on_target=on_target, runs=m["runs"], sizes=m["sizes"], quality=True, log=log)
     finally:
         bench.stream_chat = original
     folder = runs_dir() / time.strftime("%Y-%m-%d %H%M%S")

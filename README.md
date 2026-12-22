@@ -33,7 +33,16 @@ Speed in tokens per second means little to most people, so the **What it means**
 - **Time you can feel:** how long a one-page answer and a ten-page report take, and how that compares with reading speed.
 - **A verdict:** which one to use and by how much. When two results are closer than the normal wobble between runs, it says "too close to call" instead of picking one on noise.
 - **By task:** chatting, long documents and code questions, each rated from instant to slow, or right and wrong.
+- **Before you trust this:** a warning when the comparison isn't fair, such as one engine running a Q4 file and the other a Q8, a model that didn't fully fit in graphics memory, or another app holding memory during the test.
 - **What to try next,** such as a smaller version of the model when it's slow or nearly fills your graphics memory, or opening [Headroom](https://iseetpanja212.github.io/model-fit-planner/) to see what else fits your card.
+
+How it keeps the numbers honest:
+
+- **New prompts every run.** Engines cache prompts they have just seen, so repeating one makes the first word look instant. Each run starts with a different line.
+- **One model at a time.** Before testing a model, Dyno asks LM Studio (0.4 or later) and Ollama to unload the others on the bench, so each gets the whole graphics card.
+- **Thinking counts as waiting.** A model that thinks for 20 seconds before answering is ranked on when the answer is ready, not on how fast it types.
+- **No hidden delay on Windows.** It connects to `127.0.0.1`, because looking up `localhost` can add about two seconds to every request.
+- **Stop means stop.** Pressing Stop ends the reply being written, not just the ones after it.
 
 You don't need to install anything, Python included.
 

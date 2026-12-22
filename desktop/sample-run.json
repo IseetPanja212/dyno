@@ -265,7 +265,8 @@
    "memory": {
     "gpu_peak_mib": 5734,
     "ram_peak_gb": 14.2
-   }
+   },
+   "quant": "Q4_K_M"
   },
   {
    "name": "Ollama",
@@ -531,7 +532,8 @@
    "memory": {
     "gpu_peak_mib": 5734,
     "ram_peak_gb": 14.2
-   }
+   },
+   "quant": "Q4_K_M"
   }
  ],
  "summary": [
@@ -543,7 +545,8 @@
    "ttft_short": 0.38,
    "gpu_peak_mib": 5734,
    "quality_pct": 84.0,
-   "errors": 0
+   "errors": 0,
+   "quant": "Q4_K_M"
   },
   {
    "label": "Ollama \u00b7 qwen3:14b",
@@ -553,7 +556,8 @@
    "ttft_short": 0.52,
    "gpu_peak_mib": 5734,
    "quality_pct": 84.0,
-   "errors": 0
+   "errors": 0,
+   "quant": "Q4_K_M"
   }
  ],
  "settings": {

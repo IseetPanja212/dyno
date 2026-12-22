@@ -54,13 +54,19 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    }
   ],
   "folder": "",
   "explain": {
    "headline": "LM Studio feels instant: a one-page answer takes about 16 seconds, 8 times faster than you read.",
    "lines": [],
+   "fair": [],
    "tasks": [
     {
      "name": "LM Studio",
@@ -139,7 +145,12 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    },
    {
     "name": "Ollama",
@@ -192,17 +203,23 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    }
   ],
   "folder": "",
   "explain": {
    "headline": "Use LM Studio. It's 15% faster than Ollama. In chat you won't notice. On a ten-page report it's 2 min 43 s against 3 min 8 s.",
    "lines": [
-    "LM Studio: a one-page answer takes about 16 seconds. That's 8 times faster than you read.",
-    "Ollama: a one-page answer takes about 19 seconds. That's 7 times faster than you read.",
+    "LM Studio: a one-page answer takes about 16 seconds, 8 times faster than you read.",
+    "Ollama: a one-page answer takes about 19 seconds, 7 times faster than you read.",
     "Both got 21 of 25 right, so speed is the real difference."
    ],
+   "fair": [],
    "tasks": [
     {
      "name": "LM Studio",
@@ -295,7 +312,12 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    },
    {
     "name": "Ollama",
@@ -348,7 +370,12 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    },
    {
     "name": "llama.cpp",
@@ -401,19 +428,25 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    }
   ],
   "folder": "",
   "explain": {
    "headline": "Use llama.cpp. It's 17% faster than LM Studio. In chat you won't notice. On a ten-page report it's 2 min 19 s against 2 min 43 s.",
    "lines": [
-    "Ollama came in at 26% slower than llama.cpp.",
-    "llama.cpp: a one-page answer takes about 14 seconds. That's 9 times faster than you read.",
-    "LM Studio: a one-page answer takes about 16 seconds. That's 8 times faster than you read.",
-    "Ollama: a one-page answer takes about 19 seconds. That's 7 times faster than you read.",
+    "Ollama takes 35% longer than llama.cpp.",
+    "llama.cpp: a one-page answer takes about 14 seconds, 9 times faster than you read.",
+    "LM Studio: a one-page answer takes about 16 seconds, 8 times faster than you read.",
+    "Ollama: a one-page answer takes about 19 seconds, 7 times faster than you read.",
     "Answers right were close, 19 to 21 of 25, so speed is the real difference."
    ],
+   "fair": [],
    "tasks": [
     {
      "name": "llama.cpp",
@@ -521,7 +554,12 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    },
    {
     "name": "Ollama",
@@ -574,7 +612,12 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    },
    {
     "name": "llama.cpp",
@@ -627,7 +670,12 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    },
    {
     "name": "LM Studio",
@@ -680,21 +728,27 @@
     },
     "gpu_peak_gb": 5.6,
     "noise_pct": null,
-    "errors": []
+    "errors": [],
+    "quant": "Q4_K_M",
+    "gpu_share": null,
+    "wait": null,
+    "ran_out": 0,
+    "crowded_gb": 0
    }
   ],
   "folder": "",
   "explain": {
    "headline": "Use llama.cpp. It's 17% faster than LM Studio (qwen3-14b-instruct). In chat you won't notice. On a ten-page report it's 2 min 19 s against 2 min 43 s. If accuracy matters more, LM Studio (gemma-3-12b) got more answers right.",
    "lines": [
-    "Ollama came in at 26% slower than llama.cpp.",
-    "LM Studio (gemma-3-12b) came in at 54% slower than llama.cpp.",
-    "llama.cpp: a one-page answer takes about 14 seconds. That's 9 times faster than you read.",
-    "LM Studio (qwen3-14b-instruct): a one-page answer takes about 16 seconds. That's 8 times faster than you read.",
-    "Ollama: a one-page answer takes about 19 seconds. That's 7 times faster than you read.",
-    "LM Studio (gemma-3-12b): a one-page answer takes about 31 seconds. That's 4 times faster than you read.",
-    "LM Studio (gemma-3-12b) got the most answers right, 23 of 25. Accuracy differs here, so check it matters more than speed."
+    "Ollama takes 35% longer than llama.cpp.",
+    "LM Studio (gemma-3-12b) takes 118% longer than llama.cpp.",
+    "llama.cpp: a one-page answer takes about 14 seconds, 9 times faster than you read.",
+    "LM Studio (qwen3-14b-instruct): a one-page answer takes about 16 seconds, 8 times faster than you read.",
+    "Ollama: a one-page answer takes about 19 seconds, 7 times faster than you read.",
+    "LM Studio (gemma-3-12b): a one-page answer takes about 31 seconds, 4 times faster than you read.",
+    "LM Studio (gemma-3-12b) got the most answers right, 23 of 25. Accuracy differs here, so weigh it against speed."
    ],
+   "fair": [],
    "tasks": [
     {
      "name": "llama.cpp",

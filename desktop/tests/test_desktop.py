@@ -102,6 +102,25 @@ class Meaning(unittest.TestCase):
         self.assertEqual(core.names(es)[1], "Ollama")
         self.assertEqual(len(x["tasks"]), 4)
 
+    def test_a_thinker_loses_to_a_slower_typist(self):
+        """Same questions: one types faster but thinks for 30 seconds first."""
+        thinker, plain = dict(self.eng("LM Studio", 45.0), wait=30.4), dict(self.eng("Ollama", 35.0), wait=0.4)
+        x = core.explain({"mode": "Full", "engines": [thinker, plain]})
+        self.assertTrue(x["headline"].startswith("Use Ollama."), x["headline"])
+        self.assertIn("thinking time included", x["headline"])
+        self.assertEqual(next(t for t in x["tasks"] if t["name"] == "LM Studio")["chat"]["label"], "Thinks first")
+
+    def test_unfair_comparisons_are_called_out(self):
+        a = dict(self.eng("LM Studio", 41.0), quant="Q8_0")
+        b = dict(self.eng("Ollama", 9.0), quant="Q4_K_M", gpu_share=0.6, crowded_gb=8.8)
+        c = dict(self.eng("llama.cpp", 1.0), gen_tps=None, errors=["warm-up: connection refused"])
+        fair = " ".join(core.explain({"mode": "Full", "engines": [a, b, c]})["fair"])
+        for bit in ("Not like for like", "Only 60%", "8.8 GB", "llama.cpp didn't finish: warm-up"):
+            self.assertIn(bit, fair)
+
+    def test_slow_models_are_not_called_faster_than_reading(self):
+        self.assertIn("slower than you read", core.explain({"mode": "Quick", "engines": [self.eng("A", 2.0)]})["headline"])
+
     def test_sample_and_preview_data_agree(self):
         import json
         demo = json.loads((HERE / "ui" / "demo.json").read_text(encoding="utf-8"))

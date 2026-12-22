@@ -99,7 +99,7 @@ function gauges(list) {
       <path class="fill" d="${arc(178, A0, A1)}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" style="filter:drop-shadow(0 0 6px ${col})"/>
       <path d="${arc(161, ang(MAX * 0.85), A1)}" fill="none" stroke="#ff3b30" stroke-width="10" opacity=".25"/>${t}
       <g class="needle" style="transform:rotate(${A0}deg)"><path d="M196.5 112 L200 48 L203.5 112 Z" fill="#ff3b30" style="filter:drop-shadow(0 0 4px rgba(255,59,48,.8))"/></g></svg>
-      <div class="read"><b>0.0</b><span>TOK/S</span></div><div class="who"><b style="color:${col}">${esc(g.name)}</b><span>${esc(g.model)}</span></div></div>`;
+      <div class="read"><b>0.0</b><span>TOK/S</span></div><div class="who"><b style="color:${col}">${esc(g.name)}</b><span>${esc(g.model)}${g.quant ? `, ${esc(g.quant)}` : ''}</span></div></div>`;
   }).map((h) => `<div class="gcell">${h}</div>`).join('');
 }
 function setGauge(k, v, count) {
@@ -146,14 +146,14 @@ function idle() {
   if (S.running || S.view) return;
   const list = chosen(); setMax([]); gauges(list);
   $('title').textContent = list.length ? heading(list) : 'Ready to test';
-  $('sub').textContent = list.length ? `${S.mode === 'full' ? 'Full' : 'Quick'} test, the same prompts and 25 checked questions for each. Close other heavy apps for fair numbers.` : 'Add up to four models on the left, then press Start.';
+  $('sub').textContent = list.length ? `${S.mode === 'full' ? 'Full' : 'Quick'} test, the same prompts and 25 checked questions for each.${list.length > 1 ? ' Dyno unloads the other models while it tests each one.' : ''} Close other heavy apps for fair numbers.` : 'Add up to four models on the left, then press Start.';
   panel(null);
 }
 
 // ---------- results panel: what it means, and the speed chart
 function setTab(t) { S.tab = t; document.querySelectorAll('.chart .tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t))); panel(S.view); }
 document.querySelectorAll('.chart .tabs button').forEach((b) => (b.onclick = () => setTab(b.dataset.t)));
-const LBL = { Instant: 'ok', Comfortable: 'ok', Good: 'ok', Readable: 'meh', Mixed: 'meh', Slow: 'bad', Poor: 'bad' };
+const LBL = { Instant: 'ok', Comfortable: 'ok', Good: 'ok', Readable: 'meh', 'Thinks first': 'meh', Mixed: 'meh', Slow: 'bad', Poor: 'bad' };
 function panel(v) {
   const has = !!(v && v.engines.length);
   $('ch-empty').hidden = has; $('means').hidden = !has || S.tab !== 'means'; $('ch').hidden = !has || S.tab !== 'speed';
@@ -161,7 +161,7 @@ function panel(v) {
   if (!has) { $('means').innerHTML = ''; return; }
   const x = v.explain, es = v.engines.slice(0, 4), idx = Object.fromEntries(labels(es).map((n, k) => [n, k])), sh = short(es);
   const cell = (c) => `<td><b class="lb ${LBL[c.label] || 'na'}">${esc(c.label)}</b>${c.note ? `<span>${esc(c.note)}</span>` : ''}</td>`;
-  $('means').innerHTML = `<div class="verdict"><p class="hd">${esc(x.headline)}</p>${x.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+  $('means').innerHTML = `<div class="verdict"><p class="hd">${esc(x.headline)}</p>${(x.fair || []).length ? `<div class="fair"><b>Before you trust this</b>${x.fair.map((l) => `<p>${esc(l)}</p>`).join('')}</div>` : ''}${x.lines.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
     <div class="side2"><table class="tasks"><thead><tr><th></th><th>Chatting</th><th>Long documents</th><th>Code</th></tr></thead><tbody>
       ${x.tasks.map((t) => `<tr><th title="${esc(t.name)}"><i style="background:${COLORS[idx[t.name] ?? 0]}"></i>${esc(sh[idx[t.name]] ?? t.name)}</th>${cell(t.chat)}${cell(t.long)}${cell(t.code)}</tr>`).join('')}</tbody></table>
       <div class="next"><h4>What to try next</h4><ul>${x.next.map((n) => `<li>${esc(n)}</li>`).join('')}</ul><button class="btn" id="headroom">Open Headroom</button></div></div>`;
@@ -199,7 +199,10 @@ $('folder').onclick = () => S.view && api().reveal(S.view.folder);
 
 window.dyno = {
   progress(step, total, text, engine, tps) {
-    $('st-text').textContent = text; $('st-bar').style.width = `${Math.round(100 * step / Math.max(1, total))}%`;
+    // time left, once enough steps are done to judge by
+    if (!step) S.t0 = Date.now();
+    const left = step >= 3 && step < total ? ((Date.now() - S.t0) / step) * (total - step) / 1000 : 0;
+    $('st-text').textContent = text + (left > 90 ? `. About ${Math.round(left / 60)} minutes left` : left > 5 ? `. About ${Math.max(5, Math.round(left / 5) * 5)} seconds left` : ''); $('st-bar').style.width = `${Math.round(100 * step / Math.max(1, total))}%`;
     if (tps) { if (tps > MAX * 0.95) { setMax([tps]); gauges(chosen()); } setGauge(engine, tps, false); }
   },
   vram(gb) { fuel(gb); },

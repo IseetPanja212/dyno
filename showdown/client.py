@@ -21,8 +21,92 @@ THINK = re.compile(r"<think>[\s\S]*?</think>|<think>[\s\S]*$", re.I)
 
 def _req(url: str, body: dict | None = None, timeout: float = 10):
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}, method="POST" if data else "GET")
-    return urllib.request.urlopen(req, timeout=timeout)
+
+    def go(address: str):
+        req = urllib.request.Request(address, data=data, headers={"Content-Type": "application/json"}, method="POST" if data else "GET")
+        return urllib.request.urlopen(req, timeout=timeout)
+
+    # For "localhost", Windows tries IPv6 first and can wait about two seconds before giving up,
+    # which would be added to every "time to first word". Going straight to 127.0.0.1 avoids it.
+    direct = re.sub(r"^http://localhost(?=[:/])", "http://127.0.0.1", url, flags=re.I)
+    try:
+        return go(direct)
+    except urllib.error.HTTPError:
+        raise
+    except urllib.error.URLError as e:
+        if direct == url or not isinstance(e.reason, ConnectionRefusedError):
+            raise
+        return go(url)
+
+
+def _root(base: str) -> str:
+    return re.sub(r"/v1/?$", "", base.rstrip("/"))
+
+
+def _json(url: str, body: dict | None = None, timeout: float = 10):
+    with _req(url, body, timeout) as r:
+        return json.loads(r.read().decode() or "{}")
+
+
+# ---------- things only the engine itself knows ----------
+def model_info(name: str, base: str, model: str) -> dict:
+    """The file behind a model name: its quantization (Q4_K_M, Q8_0) and size, when the engine says."""
+    try:
+        if name == "Ollama":
+            d = _json(_root(base) + "/api/show", {"model": model}).get("details") or {}
+            return {"quant": d.get("quantization_level") or "", "params": d.get("parameter_size") or ""}
+        if name == "LM Studio":
+            m = next((m for m in _json(_root(base) + "/api/v0/models").get("data", []) if m.get("id") == model), {})
+            return {"quant": m.get("quantization") or "", "params": ""}
+    except (OSError, ValueError, AttributeError):
+        pass
+    m = re.search(r"(?<![a-z0-9])(i?q\d(?:_[a-z0-9]+)*|f16|bf16|fp16|\d-?bit)(?![a-z0-9])", model, re.I)
+    return {"quant": m[1].upper() if m else "", "params": ""}
+
+
+def gpu_share(name: str, base: str, model: str) -> float | None:
+    """How much of a loaded model sits in graphics memory, from 0 to 1. Only Ollama reports it."""
+    if name != "Ollama":
+        return None
+    try:
+        for m in _json(_root(base) + "/api/ps").get("models", []):
+            if model in (m.get("name"), m.get("model")) or f"{model}:latest" == m.get("name"):
+                return round(m["size_vram"] / m["size"], 3) if m.get("size") else None
+    except (OSError, ValueError, AttributeError, KeyError):
+        pass
+    return None
+
+
+def unload(name: str, base: str, model: str) -> bool:
+    """Asks an engine to let go of a model's memory, so it doesn't crowd the next one. Engines load it again when needed."""
+    try:
+        if name == "Ollama":  # an empty request with keep_alive 0 is how Ollama's API unloads
+            _json(_root(base) + "/api/generate", {"model": model, "keep_alive": 0}, timeout=30)
+            return True
+        if name == "LM Studio":  # LM Studio 0.4 and later
+            done = False
+            d = _json(_root(base) + "/api/v1/models")
+            for m in d.get("models") or d.get("data") or []:
+                ids = [i.get("id") for i in m.get("loaded_instances") or []]
+                if model in (m.get("key"), m.get("id"), *ids):
+                    for i in ids:
+                        _json(_root(base) + "/api/v1/models/unload", {"instance_id": i}, timeout=30)
+                        done = True
+            return done
+    except (OSError, ValueError, AttributeError):
+        pass
+    return False
+
+
+def load(name: str, base: str, model: str) -> bool:
+    """Loads a model in LM Studio when loading on demand is turned off there."""
+    if name != "LM Studio":
+        return False
+    try:
+        _json(_root(base) + "/api/v1/models/load", {"model": model}, timeout=300)
+        return True
+    except (OSError, ValueError):
+        return False
 
 
 def list_models(base: str, timeout: float = 4) -> list[str]:
@@ -45,7 +129,9 @@ def detect(extra: dict[str, str] | None = None) -> dict[str, list[str]]:
 @dataclass
 class Timing:
     text: str = ""
-    ttft: float | None = None          # seconds until the first word appeared
+    ttft: float | None = None          # seconds until the first word appeared, thinking included
+    answer_at: float | None = None     # seconds until the first word of the answer itself, after any thinking
+    finish: str = ""                   # why the reply ended: "stop", or "length" if it ran out of room
     total: float = 0.0                 # seconds for the whole reply
     output_tokens: int = 0
     prompt_tokens: int | None = None
@@ -74,7 +160,7 @@ class Timing:
 
 
 def stream_chat(base: str, model: str, messages: list[dict], max_tokens: int = 256, temperature: float = 0.0,
-                timeout: float = 600, seed: int | None = 42) -> Timing:
+                timeout: float = 600, seed: int | None = 42, stop=None) -> Timing:
     body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
             "stream": True, "stream_options": {"include_usage": True}}
     if seed is not None:
@@ -85,6 +171,8 @@ def stream_chat(base: str, model: str, messages: list[dict], max_tokens: int = 2
     try:
         with _req(base.rstrip("/") + "/chat/completions", body, timeout=timeout) as r:
             for raw in r:
+                if stop is not None and stop.is_set():  # leaving here closes the connection, so the engine stops writing
+                    raise KeyboardInterrupt
                 line = raw.decode("utf-8", "replace").strip()
                 if not line.startswith("data:"):
                     continue
@@ -108,6 +196,9 @@ def stream_chat(base: str, model: str, messages: list[dict], max_tokens: int = 2
                             t.ttft = time.perf_counter() - start
                         t.text += delta.get("content") or ""
                         deltas += 1
+                        if t.answer_at is None and delta.get("content") and t.answer:
+                            t.answer_at = time.perf_counter() - start
+                    t.finish = choice.get("finish_reason") or t.finish
     except urllib.error.HTTPError as e:
         t.error = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}"
     except (urllib.error.URLError, OSError) as e:

@@ -131,10 +131,6 @@ class Showdown(unittest.TestCase):
         self.assertEqual(main(["run"]), 1)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class App(unittest.TestCase):
     def test_double_click_flow(self):
         import os
@@ -159,3 +155,82 @@ class App(unittest.TestCase):
                     os.chdir(cwd)
         finally:
             srv.shutdown()
+
+
+class Fairness(unittest.TestCase):
+    """An engine that behaves like real ones: it caches prompts, holds memory and can think first."""
+
+    def engine(self, think_s=0.0):
+        seen, calls = [], []
+
+        class H(BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def reply(self, obj, code=200):
+                b = json.dumps(obj).encode()
+                self.send_response(code); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+            def do_GET(self):
+                if self.path == "/api/ps":
+                    return self.reply({"models": [{"name": "test-model", "size": 1000, "size_vram": 600}]})
+                self.reply({"data": [{"id": "test-model"}]})
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                calls.append((self.path, body))
+                if self.path == "/api/show":
+                    return self.reply({"details": {"quantization_level": "Q4_K_M", "parameter_size": "14.8B"}})
+                if self.path == "/api/generate":
+                    return self.reply({"done": True, "done_reason": "unload"})
+                prompt = body["messages"][-1]["content"]
+                cached = any(prompt[:40] == p[:40] for p in seen)
+                seen.append(prompt)
+                time.sleep(0.0 if cached else 0.12)
+                self.send_response(200); self.send_header("Connection", "close"); self.end_headers()
+                def say(**d):
+                    self.wfile.write(f"data: {json.dumps({'choices': [{'delta': d}]})}\n\n".encode()); self.wfile.flush()
+                try:
+                    if think_s:
+                        say(reasoning_content="hmm"); time.sleep(think_s)
+                    for i in range(20):
+                        say(content=f"w{i} "); time.sleep(0.004)
+                    self.wfile.write(b'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n')
+                except OSError:
+                    calls.append(("hung up", None))
+        s, url = serve(H)
+        self.addCleanup(s.shutdown)
+        return url, calls
+
+    def test_repeat_runs_are_not_answered_from_cache(self):
+        url, calls = self.engine()
+        r = run_all([Target("Ollama", url, "test-model")], runs=3, sizes=("medium",), max_tokens=20, quality=False, log=lambda *_: None)
+        waits = [x["ttft"] for x in r["results"][0]["speed"]["medium"]["runs"]]
+        self.assertTrue(all(w > 0.1 for w in waits), f"a cached prompt would answer at once: {waits}")
+
+    def test_others_are_unloaded_and_the_file_is_known(self):
+        a, calls_a = self.engine()
+        b, calls_b = self.engine()
+        r = run_all([Target("Ollama", a, "test-model"), Target("Ollama", b, "test-model")], runs=1, sizes=("short",), quality=False, log=lambda *_: None)
+        self.assertEqual([c[1] for c in calls_a if c[0] == "/api/generate"], [{"model": "test-model", "keep_alive": 0}])
+        self.assertEqual(calls_b[0][0], "/api/generate", "the second engine lets go before the first is tested")
+        self.assertEqual((r["summary"][0]["quant"], r["summary"][0]["gpu_share"]), ("Q4_K_M", 0.6))
+
+    def test_thinking_counts_as_waiting(self):
+        url, _ = self.engine(think_s=0.3)
+        t = stream_chat(url, "test-model", [{"role": "user", "content": "hi"}])
+        self.assertLess(t.ttft, 0.25)
+        self.assertGreater(t.answer_at, 0.35)
+        self.assertEqual(t.finish, "stop")
+
+    def test_stop_cuts_a_reply_short(self):
+        url, _ = self.engine()
+        ev = threading.Event(); ev.set()
+        t0 = time.time()
+        with self.assertRaises(KeyboardInterrupt):
+            stream_chat(url, "test-model", [{"role": "user", "content": "hi"}], stop=ev)
+        self.assertLess(time.time() - t0, 0.5)
+
+    def test_localhost_goes_straight_to_ipv4(self):
+        url, _ = self.engine()
+        self.assertEqual(stream_chat(url.replace("127.0.0.1", "localhost"), "test-model", [{"role": "user", "content": "hi"}]).error, "")
+
+
+if __name__ == "__main__":
+    unittest.main()
