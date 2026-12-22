@@ -169,7 +169,7 @@ document.querySelectorAll('.chart .tabs button').forEach((b) => (b.onclick = () 
 const LBL = { Instant: 'ok', Comfortable: 'ok', Good: 'ok', Readable: 'meh', 'Thinks first': 'meh', Mixed: 'meh', Slow: 'bad', Poor: 'bad' };
 function panel(v) {
   const has = !!(v && v.engines.length);
-  $('ch-empty').hidden = has; $('means').hidden = !has || S.tab !== 'means'; $('ch').hidden = !has || S.tab !== 'speed';
+  $('ch-empty').hidden = has; $('means').hidden = !has || S.tab !== 'means'; $('ch').toggleAttribute('hidden', !has || S.tab !== 'speed');
   $('key').hidden = S.tab !== 'speed';
   if (!has) { $('means').innerHTML = ''; return; }
   const x = v.explain, es = v.engines.slice(0, 4), idx = Object.fromEntries(labels(es).map((n, k) => [n, k])), sh = short(es);

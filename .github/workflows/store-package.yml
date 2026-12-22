@@ -26,10 +26,12 @@ jobs:
           $kit = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
           $bin = $kit.DirectoryName
           & "$bin\makepri.exe" createconfig /cf priconfig.xml /dq en-us /o; if ($LASTEXITCODE) { exit 1 }
-          & "$bin\makepri.exe" new /pr msix /cf priconfig.xml /of msix\resources.pri /mn msix\AppxManifest.xml /o; if ($LASTEXITCODE) { exit 1 }
+          mkdir pri | Out-Null; Copy-Item msix\Assets, msix\AppxManifest.xml pri -Recurse # the index is only for icons, not the app's own files
+          & "$bin\makepri.exe" new /pr pri /cf priconfig.xml /of msix\resources.pri /mn pri\AppxManifest.xml /o; if ($LASTEXITCODE) { exit 1 }
           & "$bin\makeappx.exe" pack /d msix /p Dyno.msix /o; if ($LASTEXITCODE) { exit 1 }
           "BIN=$bin" >> $env:GITHUB_ENV
       - name: Install a test copy the way the Store would, then use it
+        shell: powershell # the packaging commands need Windows' own PowerShell
         env:
           LAUNCH_LIMIT: 45
         run: |

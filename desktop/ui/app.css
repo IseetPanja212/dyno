@@ -126,3 +126,4 @@ label.grp{display:block}
 .learn figcaption i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--a);margin-right:6px}
 .learn figcaption .o{background:none;border:2px solid #7f858f}.learn figcaption .d{height:0;width:16px;border-radius:0;background:none;border-top:2px dashed #7f858f;vertical-align:middle}
 .app{grid-template-rows:minmax(0,1fr)}.main{min-height:0}
+#ai-report{align-self:flex-start;margin:6px 0 0;padding:0}
