@@ -24,7 +24,11 @@ It pairs with [Headroom](https://github.com/IseetPanja212/model-fit-planner), wh
 
 ## Windows app
 
-[Download Dyno.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Dyno.exe). Start LM Studio's server (and any other engines you want to compare), then double-click the app. It finds every engine that's running, asks two quick questions, runs the tests and opens the report in your browser. You don't need to install anything, Python included.
+![Dyno for Windows: two speed dials for LM Studio and Ollama, memory and answer counters, and a chart of speed by prompt length](docs/desktop-app.png)
+
+[Download Dyno.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Dyno.exe). Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, tick the engines, pick Quick or Full and press Start. Each engine gets a dial that follows its replies live, graphics memory shows as a fuel gauge, and the chart draws speed by prompt length when it finishes. Every run is saved in Documents\Dyno with a full report you can open again later.
+
+You don't need to install anything, Python included.
 
 ## Use it from Python
 
