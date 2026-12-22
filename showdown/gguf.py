@@ -22,6 +22,7 @@ SCALARS = {0: "B", 1: "b", 2: "H", 3: "h", 4: "I", 5: "i", 6: "f", 7: "?", 10: "
 EXPERT = re.compile(r"\.ffn_(?:gate|up|down|gate_up)_(?:ch)?exps\b")
 SPLIT = re.compile(r"-(\d{5})-of-(\d{5})\.gguf$", re.I)
 FIRST_READ = 4 * 1024 * 1024
+DEEPEST = 4  # lists inside lists. Real models use one level
 MOST_READ = 512 * 1024 * 1024  # no real header comes near this
 
 
@@ -55,15 +56,17 @@ class _Reader:
         self.p += n
         return s
 
-    def value(self, kind: int):
+    def value(self, kind: int, depth: int = 0):
         if kind in SCALARS:
             return self.take(SCALARS[kind])
         if kind == 8:
             return self.text()
         if kind == 9:
             item, n = self.take("I"), self.take("Q")
+            if depth >= DEEPEST:
+                raise NotGGUF("This file looks damaged (lists nested impossibly deep).")
             if n <= 4096:
-                return [self.value(item) for _ in range(n)]
+                return [self.value(item, depth + 1) for _ in range(n)]
             # The vocabulary runs to hundreds of thousands of entries. Step over it and keep only its length.
             if item in SCALARS:
                 self.p += n * struct.calcsize("<" + SCALARS[item])
@@ -71,7 +74,7 @@ class _Reader:
                     raise _NeedMore
             else:
                 for _ in range(n):
-                    self.value(item)
+                    self.value(item, depth + 1)
             return {"length": n, "skipped": True}
         raise NotGGUF(f"Unknown GGUF value type {kind}. The file may be newer than this app.")
 
@@ -91,9 +94,13 @@ def parse(buf: bytes, file_size: int) -> dict:
     tensors = []
     for _ in range(n_tensors):
         name = r.text()
-        dims = [r.take("Q") for _ in range(r.take("I"))]
+        n_dims = r.take("I")
+        if n_dims > 8:  # the format allows 4
+            raise NotGGUF("This file looks damaged (a tensor has impossibly many sides).")
+        dims = [r.take("Q") for _ in range(n_dims)]
         tensors.append({"name": name, "dims": dims, "type": r.take("I"), "offset": r.take("Q")})
-    align = int(meta.get("general.alignment") or 32)
+    align = meta.get("general.alignment")
+    align = align if type(align) is int and 0 < align <= 1 << 20 else 32
     start = -(-r.p // align) * align
     order = sorted(tensors, key=lambda t: t["offset"])
     for i, t in enumerate(order):
@@ -142,10 +149,14 @@ def summarize(parts: list[dict]) -> dict:
     for p in parts:
         meta.update(p["meta"])
         tensors += p["tensors"]
-    arch = meta.get("general.architecture") or "unknown"
+    arch = meta.get("general.architecture")
+    arch = arch if isinstance(arch, str) and arch else "unknown"
 
     def a(key):
-        return meta.get(f"{arch}.{key}")
+        """A number (or a list of them) about the model. Anything else in that place is ignored."""
+        v = meta.get(f"{arch}.{key}")
+        ok = lambda x: type(x) in (int, float) and 0 <= x < 1e15
+        return v if ok(v) or (isinstance(v, list) and v and all(map(ok, v)) and key.startswith("attention.head_count")) else None
 
     total = experts = embed = elements = 0
     by_type: dict[str, int] = {}
@@ -173,7 +184,7 @@ def summarize(parts: list[dict]) -> dict:
     else:
         kv = layers * (kv_heads or 0) * (key_len + val_len) * 2
     return {
-        "name": meta.get("general.name") or parts[0]["name"], "arch": arch, "files": len(parts),
+        "name": str(meta.get("general.name") or parts[0]["name"])[:200], "arch": arch, "files": len(parts),
         "fileBytes": sum(p["fileSize"] for p in parts), "weightBytes": total, "params": elements,
         "bitsPerWeight": total * 8 / elements if elements else 0,
         "quant": max(by_type, key=by_type.get) if by_type else "",

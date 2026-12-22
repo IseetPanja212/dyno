@@ -13,6 +13,7 @@ import traceback
 import urllib.parse
 
 import core
+import guard
 from showdown import library, monitor, plan, predict
 from showdown.learn import Learner
 
@@ -244,7 +245,7 @@ class Api:
 
     def reveal(self, folder: str) -> bool:
         if sys.platform == "win32":
-            subprocess.Popen(["explorer", os.path.normpath(folder)])
+            subprocess.Popen([guard.explorer(), os.path.normpath(folder)])
         return True
 
 
@@ -303,6 +304,10 @@ def smoke_test() -> int:
                     result["code"] = 0
                     break
             log(f"smoke: gauges and chart lines={n}")
+            if result["code"] == 0:
+                home = guard.still_home(window)
+                log(f"smoke: refused to open another web page: {home}")
+                result["code"] = 0 if home else 4
         except Exception as e:  # noqa: BLE001
             log(f"smoke: {e}")
         finally:
@@ -310,7 +315,7 @@ def smoke_test() -> int:
             log(f"smoke: done, exit {result['code']}")
             os._exit(result["code"])
 
-    api._window = webview.create_window("Dyno", url=str(UI), js_api=api, width=1320, height=860)
+    api._window = guard.lock(webview.create_window("Dyno", url=str(UI), js_api=api, width=1320, height=860))
     log("smoke: window created")
     for name in ("shown", "before_load", "loaded"):
         def noted(name=name):
@@ -328,7 +333,7 @@ def main() -> int:
         return smoke_test()
     import webview
     api = Api()
-    api._window = webview.create_window("Dyno", url=str(UI), js_api=api, width=1340, height=880, min_size=(1100, 700), background_color="#0a0b0d")
+    api._window = guard.lock(webview.create_window("Dyno", url=str(UI), js_api=api, width=1340, height=880, min_size=(1100, 700), background_color="#0a0b0d"))
     start_window()
     return 0
 

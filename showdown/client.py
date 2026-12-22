@@ -19,12 +19,17 @@ KNOWN = {
 THINK = re.compile(r"<think>[\s\S]*?</think>|<think>[\s\S]*$", re.I)
 
 
+DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+HERE = re.compile(r"^http://(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(/|$)", re.I)
+
+
 def _req(url: str, body: dict | None = None, timeout: float = 10):
     data = json.dumps(body).encode() if body is not None else None
 
     def go(address: str):
         req = urllib.request.Request(address, data=data, headers={"Content-Type": "application/json"}, method="POST" if data else "GET")
-        return urllib.request.urlopen(req, timeout=timeout)
+        # an engine on this computer is never reached through a company or VPN proxy, which would see every prompt
+        return (DIRECT.open if HERE.match(address) else urllib.request.urlopen)(req, timeout=timeout)
 
     # For "localhost", Windows tries IPv6 first and can wait about two seconds before giving up,
     # which would be added to every "time to first word". Going straight to 127.0.0.1 avoids it.

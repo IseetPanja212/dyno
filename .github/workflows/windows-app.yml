@@ -5,7 +5,7 @@ on:
     paths: ["showdown/**", "desktop/**", ".github/workflows/windows-app.yml"]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read # only the last job may publish, and it runs none of the build tools
 jobs:
   build:
     runs-on: windows-latest
@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Tests on Windows
         run: |
-          pip install pyinstaller pywebview openpyxl psutil
+          pip install --require-hashes -r desktop/requirements-build.txt
           python -m unittest discover -s tests -v
           cd desktop
           python -m unittest discover -s tests -v
@@ -71,15 +71,43 @@ jobs:
           }
           if ($bad) { Write-Host "The window was slow, stuck or wrong. See the log above."; exit 1 }
           exit 0
-      - name: Publish the download
-        uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
         with:
-          tag_name: windows-app
-          name: Windows app
-          body: |
+          name: Dyno
+          path: desktop/dist/Dyno.exe
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Dyno
+      - name: Sign a record of which code this file was built from
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: Dyno.exe
+      - name: Publish the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NOTES: |
             **Dyno for Windows.** No install and no Python needed.
             Start LM Studio's server (and Ollama, llama.cpp or Magnitude if you want to compare) with the same model loaded in each, then open `Dyno.exe`. Pick the engines, choose Quick or Full and press Start. The dials follow each reply live, and the finished run is saved in Documents\Dyno with a full report. Click "See a sample result" to see it work first.
             **Predict** tells you if a model fits your computer and how fast it should run before you download it: pick a model, or paste a Hugging Face link. It gets better with every test.
-            Windows may warn about an unrecognized app the first time. Click "More info", then "Run anyway". The app is built from this repository's code by GitHub Actions.
-          files: desktop/dist/Dyno.exe
-          make_latest: true
+
+            **Why Windows says "unknown publisher":** the app isn't signed with a paid certificate yet. To check that your copy is the real one, compare it with the `.sha256` file here, or run `gh attestation verify Dyno.exe --repo ${{ github.repository }}`, which proves it was built from this repository's code by GitHub Actions. If it matches, right-click the file, choose Properties, tick Unblock and press OK, and Windows won't ask again.
+        run: |
+          sha256sum Dyno.exe | tee Dyno.exe.sha256
+          printf '%s\n' "$NOTES" > notes.md
+          gh release view windows-app > /dev/null 2>&1 || gh release create windows-app --title "Windows app" --notes "" --target "$GITHUB_SHA"
+          gh release upload windows-app Dyno.exe Dyno.exe.sha256 --clobber
+          gh release edit windows-app --title "Windows app" --notes-file notes.md --latest

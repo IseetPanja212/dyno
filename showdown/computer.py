@@ -4,10 +4,10 @@ from __future__ import annotations
 import ctypes
 import json
 import re
-import shutil
 import subprocess
 import sys
 
+from .monitor import nvidia_smi
 from .plan import GPUS
 
 LANE = {1: 0.25, 2: 0.5, 3: 0.985, 4: 1.969, 5: 3.938, 6: 7.563}  # GB/s for one PCIe lane of each generation
@@ -26,7 +26,7 @@ def match_gpu(name: str) -> tuple | None:
 
 def gpu() -> dict | None:
     """The NVIDIA card with the most memory, or None."""
-    exe = shutil.which("nvidia-smi")
+    exe = nvidia_smi()
     if not exe:
         return None
     def ask(fields):

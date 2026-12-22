@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ctypes
+import os
 import shutil
 import subprocess
 import sys
@@ -9,9 +10,18 @@ import threading
 import time
 
 
+def nvidia_smi() -> str | None:
+    """NVIDIA's own tool, from where its driver puts it. Asking Windows for it by name would also find a copy sitting beside the app."""
+    if sys.platform != "win32":
+        return shutil.which("nvidia-smi")
+    places = (os.path.join(os.environ.get("SystemRoot") or r"C:\Windows", "System32"),
+              os.path.join(os.environ.get("ProgramFiles") or r"C:\Program Files", "NVIDIA Corporation", "NVSMI"))
+    return next((p for p in (os.path.join(d, "nvidia-smi.exe") for d in places) if os.path.isfile(p)), None)
+
+
 def gpu_used_mib() -> float | None:
     """Video memory in use across NVIDIA GPUs, from nvidia-smi. None if there's no NVIDIA GPU."""
-    exe = shutil.which("nvidia-smi")
+    exe = nvidia_smi()
     if not exe:
         return None
     try:

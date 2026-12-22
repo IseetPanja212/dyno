@@ -14,6 +14,8 @@ export const GGML_TYPES = {
 
 class NeedMore extends Error {}
 
+const DEEPEST = 4; // lists inside lists. Real models use one level
+
 class Reader {
   constructor(buf) { this.v = new DataView(buf); this.p = 0; this.td = new TextDecoder(); }
   need(n) { if (this.p + n > this.v.byteLength) throw new NeedMore(); }
@@ -35,18 +37,19 @@ class Reader {
     this.p += n;
     return s;
   }
-  value(type) {
+  value(type, depth = 0) {
     switch (type) {
       case 0: return this.u8(); case 1: return this.i8(); case 2: return this.u16(); case 3: return this.i16();
       case 4: return this.u32(); case 5: return this.i32(); case 6: return this.f32(); case 7: return this.u8() !== 0;
       case 8: return this.str(); case 10: return this.u64(); case 11: return this.i64(); case 12: return this.f64();
       case 9: {
         const itemType = this.u32(), n = this.u64();
+        if (depth >= DEEPEST) throw new Error('This file looks damaged (lists nested impossibly deep).');
         // Big arrays (the tokenizer's vocabulary) are skipped over, keeping only their length.
         const keep = n <= 4096;
         const items = [];
         for (let i = 0; i < n; i++) {
-          const v = this.value(itemType);
+          const v = this.value(itemType, depth + 1);
           if (keep) items.push(v);
         }
         return keep ? items : { length: n, skipped: true };
@@ -73,13 +76,15 @@ export function parseHeader(buf, fileSize = buf.byteLength) {
   for (let i = 0; i < tensorCount; i++) {
     const name = r.str();
     const nd = r.u32();
+    if (nd > 8) throw new Error('This file looks damaged (a tensor has impossibly many sides).'); // the format allows 4
     const dims = [];
     for (let d = 0; d < nd; d++) dims.push(r.u64());
     const type = r.u32();
     const offset = r.u64();
     tensors.push({ name, dims, type, offset });
   }
-  const align = Number(meta['general.alignment'] || 32);
+  let align = meta['general.alignment'];
+  if (!Number.isInteger(align) || align <= 0 || align > 1 << 20) align = 32;
   const dataStart = Math.ceil(r.p / align) * align;
   // Size from the type table; for an unknown type, fall back to the gap to the next tensor.
   const byOffset = [...tensors].sort((a, b) => a.offset - b.offset);
@@ -115,9 +120,12 @@ const EXPERT = /\.ffn_(?:gate|up|down|gate_up)_(?:ch)?exps\b/;
 export function summarize(parts) {
   const meta = Object.assign({}, ...parts.map(p => p.meta));
   const tensors = parts.flatMap(p => p.tensors);
-  const arch = meta['general.architecture'] || 'unknown';
-  const a = k => meta[`${arch}.${k}`];
-  const num = v => (Array.isArray(v) ? v : v == null ? null : Number(v));
+  const named = meta['general.architecture'];
+  const arch = typeof named === 'string' && named ? named : 'unknown';
+  // A number (or a list of them) about the model. Anything else in that place is ignored.
+  const ok = x => typeof x === 'number' && x >= 0 && x < 1e15;
+  const a = k => { const v = meta[`${arch}.${k}`]; return ok(v) || (Array.isArray(v) && v.length && v.every(ok) && k.startsWith('attention.head_count')) ? v : null; };
+  const num = v => v;
 
   let total = 0, experts = 0, embed = 0, elements = 0;
   const byType = {};
@@ -149,7 +157,7 @@ export function summarize(parts) {
 
   const dominant = Object.entries(byType).sort((x, y) => y[1] - x[1])[0]?.[0] || '';
   return {
-    name: meta['general.name'] || parts[0]?.name || 'Model',
+    name: String(meta['general.name'] || parts[0]?.name || 'Model').slice(0, 200),
     arch,
     files: parts.length,
     sizeLabel: meta['general.size_label'] || '',
