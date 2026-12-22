@@ -16,7 +16,8 @@ const mock = (() => {
   const engines = [{ name: 'LM Studio', url: 'u1', up: true, models: ['qwen3-14b-instruct', 'gemma-3-12b'] }, { name: 'Ollama', url: 'u2', up: true, models: ['qwen3:14b'] }, { name: 'llama.cpp', url: 'u4', up: true, models: ['qwen3-14b-q4_k_m'] }, { name: 'Magnitude', url: 'u3', up: false, models: [] }];
   const benches = [['LM Studio', 'u1', 'qwen3-14b-instruct'], ['Ollama', 'u2', 'qwen3:14b'], ['llama.cpp', 'u4', 'qwen3-14b-q4_k_m'], ['LM Studio', 'u1', 'gemma-3-12b']];
   return {
-    async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, screen: new URLSearchParams(location.search).has('predict') ? 'predict' : 'test' }; },
+    async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, screen: new URLSearchParams(location.search).has('predict') ? 'predict' : 'test', first: new URLSearchParams(location.search).has('first') }; },
+    async toured() { return true; },
     async detect() { return engines; },
     async scan() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 } }; },
     async remember() { return true; },
@@ -237,6 +238,7 @@ async function start() {
   S.mode = st.mode || 'quick'; S.limit = st.limit || 4; setScreen(st.screen || 'test', false);
   document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x.dataset.m === S.mode));
   renderEngines(); fuel(null); idle(); loadRuns(st.runs); chart([]); panel(null);
+  if (st.first) { Tour.welcome(); api().toured(); }
   $('eng-hint').textContent = 'Looking for engines...'; $('gpu').innerHTML = '<b>Checking your graphics card</b>'; $('fuel-t').textContent = '';
   // looking for engines and the graphics card can take a few seconds, so the window doesn't wait for it
   api().scan().then((r) => {
@@ -250,6 +252,6 @@ async function start() {
 }
 // Start once Python's side is really there, however long that takes, and try again if the first call fails
 (function boot() {
-  if ((inApp && !bridge()) || typeof setScreen !== 'function') { setTimeout(boot, 20); return; } // predict.js loads after this file
+  if ((inApp && !bridge()) || typeof setScreen !== 'function' || typeof Tour === 'undefined') { setTimeout(boot, 20); return; } // the other scripts load after this file
   start().then(() => { window.appReady = true; window.appReadyAt = Date.now(); }).catch((e) => { console.error(e); start.done = false; setTimeout(boot, 500); });
 })();

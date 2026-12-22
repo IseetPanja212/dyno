@@ -55,6 +55,7 @@ jobs:
           # 3: the app's first launch on a PC that already uses the browser engine
           for ($try = 1; $try -le 3; $try++) {
             $env:LAUNCH_LIMIT = @(0, 45, 6, 10)[$try]
+            $env:FIRST_RUN = @("", "yes", "no", "no")[$try]
             if ($try -eq 3) { Remove-Item "$env:LOCALAPPDATA\Dyno\window" -Recurse -Force -ErrorAction SilentlyContinue }
             Remove-Item $env:DYNO_LOG -ErrorAction SilentlyContinue
             $env:LAUNCHED_AT = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()

@@ -59,6 +59,23 @@ class Desktop(unittest.TestCase):
             srv.shutdown()
 
 
+class FirstRun(unittest.TestCase):
+    def setUp(self):
+        core.save_settings({})
+        p = mock.patch.object(core, "past_runs", return_value=[])
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_walkthrough_shows_once(self):
+        self.assertTrue(app.Api().get_state()["first"])
+        app.Api().toured()
+        self.assertFalse(app.Api().get_state()["first"])
+
+    def test_people_already_using_it_are_left_alone(self):
+        app.Api().remember("quick", [{"name": "Ollama", "url": "u", "model": "m"}])
+        self.assertFalse(app.Api().get_state()["first"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

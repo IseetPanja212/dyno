@@ -52,6 +52,8 @@ Dyno only goes online when you check a Hugging Face link. Nothing about you or y
 
 [Download Dyno.exe](https://github.com/IseetPanja212/dyno/releases/latest/download/Dyno.exe). Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, put up to four models on the bench (different engines, or different models in one engine), pick Quick or Full and press Start. Each one gets a dial that follows its replies live, and the dials rearrange to fit: one large, two side by side, three as two over one, four as a grid. Graphics memory shows as a fuel gauge. Every run is saved in Documents\Dyno with a full report you can open again later.
 
+The first time you open it, a one-minute tour walks you through a sample result and a prediction for your computer. It shows once, and "Take the one-minute tour" in the sidebar brings it back.
+
 Speed in tokens per second means little to most people, so the **What it means** tab turns it into plain language:
 
 - **Time you can feel:** how long a one-page answer and a ten-page report take, and how that compares with reading speed.
