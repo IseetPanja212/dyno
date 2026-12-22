@@ -16,7 +16,7 @@ const mock = (() => {
   const engines = [{ name: 'LM Studio', url: 'u1', up: true, models: ['qwen3-14b-instruct', 'gemma-3-12b'] }, { name: 'Ollama', url: 'u2', up: true, models: ['qwen3:14b'] }, { name: 'llama.cpp', url: 'u4', up: true, models: ['qwen3-14b-q4_k_m'] }, { name: 'Magnitude', url: 'u3', up: false, models: [] }];
   const benches = [['LM Studio', 'u1', 'qwen3-14b-instruct'], ['Ollama', 'u2', 'qwen3:14b'], ['llama.cpp', 'u4', 'qwen3-14b-q4_k_m'], ['LM Studio', 'u1', 'gemma-3-12b']];
   return {
-    async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, headroom: 'https://iseetpanja212.github.io/model-fit-planner/' }; },
+    async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, headroom: 'https://iseetpanja212.github.io/headroom/' }; },
     async detect() { return engines; },
     async scan() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 } }; },
     async remember() { return true; },

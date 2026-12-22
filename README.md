@@ -1,6 +1,6 @@
 # Dyno: a fair benchmark for local AI engines
 
-[![Tests](https://github.com/IseetPanja212/local-engine-showdown/actions/workflows/tests.yml/badge.svg)](https://github.com/IseetPanja212/local-engine-showdown/actions/workflows/tests.yml)
+[![Tests](https://github.com/IseetPanja212/dyno/actions/workflows/tests.yml/badge.svg)](https://github.com/IseetPanja212/dyno/actions/workflows/tests.yml)
 
 A fair, repeatable benchmark for local AI engines. It sends the same prompts to LM Studio, Ollama, Magnitude or a llama.cpp server, and measures:
 
@@ -20,13 +20,13 @@ It writes a report you can open in any browser, plus CSV, JSON and Excel.
 
 New local engines make big speed claims. [Magnitude](https://github.com/magnitudedev/magnitude), for example, runs mixture-of-experts models bigger than your RAM by streaming experts from the SSD. Its published speeds come from its makers, and the benchmarks use 2-bit files without measuring whether answer quality holds up. Speed means little if the answers get worse, and a claim means little if nobody can repeat it. This tool tests both on your own hardware, with the same prompts for every engine.
 
-It pairs with [Headroom](https://github.com/IseetPanja212/model-fit-planner), which estimates how a model should run before you download it. This tool measures what actually happens.
+It pairs with [Headroom](https://github.com/IseetPanja212/headroom), which estimates how a model should run before you download it. This tool measures what actually happens.
 
 ## Windows app
 
 ![Dyno for Windows: two speed dials for LM Studio and Ollama, memory and answer counters, and a chart of speed by prompt length](docs/desktop-app.png)
 
-[Download Dyno.exe](https://github.com/IseetPanja212/local-engine-showdown/releases/latest/download/Dyno.exe). Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, put up to four models on the bench (different engines, or different models in one engine), pick Quick or Full and press Start. Each one gets a dial that follows its replies live, and the dials rearrange to fit: one large, two side by side, three as two over one, four as a grid. Graphics memory shows as a fuel gauge. Every run is saved in Documents\Dyno with a full report you can open again later.
+[Download Dyno.exe](https://github.com/IseetPanja212/dyno/releases/latest/download/Dyno.exe). Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, put up to four models on the bench (different engines, or different models in one engine), pick Quick or Full and press Start. Each one gets a dial that follows its replies live, and the dials rearrange to fit: one large, two side by side, three as two over one, four as a grid. Graphics memory shows as a fuel gauge. Every run is saved in Documents\Dyno with a full report you can open again later.
 
 Speed in tokens per second means little to most people, so the **What it means** tab turns it into plain language:
 
@@ -34,7 +34,7 @@ Speed in tokens per second means little to most people, so the **What it means**
 - **A verdict:** which one to use and by how much. When two results are closer than the normal wobble between runs, it says "too close to call" instead of picking one on noise.
 - **By task:** chatting, long documents and code questions, each rated from instant to slow, or right and wrong.
 - **Before you trust this:** a warning when the comparison isn't fair, such as one engine running a Q4 file and the other a Q8, a model that didn't fully fit in graphics memory, or another app holding memory during the test.
-- **What to try next,** such as a smaller version of the model when it's slow or nearly fills your graphics memory, or opening [Headroom](https://iseetpanja212.github.io/model-fit-planner/) to see what else fits your card.
+- **What to try next,** such as a smaller version of the model when it's slow or nearly fills your graphics memory, or opening [Headroom](https://iseetpanja212.github.io/headroom/) to see what else fits your card.
 
 How it keeps the numbers honest:
 

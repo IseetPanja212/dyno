@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "local-engine-showdown"
+name = "dyno"
 version = "1.0.0"
 description = "Benchmark local AI engines (LM Studio, Ollama, Magnitude, llama.cpp) on the same prompts: speed, time to first token, memory and graded answer quality"
 readme = "README.md"

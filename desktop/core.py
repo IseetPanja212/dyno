@@ -24,7 +24,7 @@ from showdown.report import write_all  # noqa: E402
 
 MODES = {"quick": {"runs": 1, "sizes": ("short", "medium")}, "full": {"runs": 3, "sizes": ("short", "medium", "long")}}
 MAX_BENCH = 4
-HEADROOM = "https://iseetpanja212.github.io/model-fit-planner/"
+HEADROOM = "https://iseetpanja212.github.io/headroom/"
 SIZE_NAMES = {"short": "Short question", "medium": "Medium summary", "long": "Long document"}
 
 
