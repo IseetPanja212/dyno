@@ -1,0 +1,3 @@
+body{margin:0;font:17px/1.6 Georgia,"Times New Roman",serif;color:#1c242c;background:#fff}main{max-width:660px;margin:0 auto;padding:56px 22px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.15rem;margin:34px 0 6px}p,li{margin:0 0 12px}ul{padding-left:22px}a{color:#174f86}.d{color:#5a6672}
+@media(prefers-color-scheme:dark){body{background:#14181d;color:#e4e8ec}a{color:#8fc0f2}.d{color:#9aa6b2}}

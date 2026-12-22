@@ -24,7 +24,7 @@ const mock = (() => {
     async stop() { clearInterval(timer); dyno.failed('Test stopped. Nothing was saved.'); return true; },
     async open_sample() { return (await load())[n()]; }, async open_run() { return (await load())[2]; }, async past_runs() { return []; },
     async open_report() { return true; }, async reveal() { return true; },
-    async screen() { return true; }, async open_hf() { return true; }, async pick_file() { return {}; },
+    async screen() { return true; }, async report() { return true; }, async open_hf() { return true; }, async pick_file() { return {}; },
     async predict_setup() { const p = (await load()).predict, i = new URLSearchParams(location.search).get('predict'); return { ...p.setup, ...(i ? { guess: p.guesses[+i - 1] } : {}) }; },
     async predict_file(path) { return { guess: (await load()).predict.guesses.find((g) => g.source.path === path) }; },
     async predict_numbers() { return { guess: (await load()).predict.guesses[0] }; },
@@ -78,6 +78,7 @@ $('add').onclick = () => {
 function changed() { renderBench(); remember(); idle(); }
 function chosen() { return S.bench.slice(0, S.limit).map((b) => ({ ...b })); }
 function remember() { api().remember(S.mode, S.bench); }
+$('ai-report').onclick = () => api().report();
 function updateStart() { $('start').disabled = S.running ? false : !chosen().length; $('start').innerHTML = S.running ? 'STOP' : 'START<br>TEST'; }
 $('rescan').onclick = async () => { $('eng-hint').textContent = 'Looking for engines...'; S.engines = await api().detect(); renderEngines(); idle(); };
 document.querySelectorAll('#mode b').forEach((b) => { const pick = () => { if (S.running) return; S.mode = b.dataset.m; document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x === b)); remember(); idle(); }; b.onclick = pick; b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }; });

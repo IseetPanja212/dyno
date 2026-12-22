@@ -243,6 +243,12 @@ class Api:
         return {"error": f"{' and '.join(up)} {'is' if len(up) == 1 else 'are'} running but {'does' if len(up) == 1 else 'do'}n't list this model. Load it there first." if up
                 else "No engine is running. Start LM Studio's server or Ollama first."}
 
+    def report(self) -> bool:
+        """Starts an email about something harmful or wrong the AI model wrote. It never includes the person's own text."""
+        if sys.platform == "win32":
+            os.startfile("mailto:iseetpanja.work@gmail.com?subject=Dyno%3A%20bad%20AI%20result&body=What%20the%20model%20wrote%3A%0A%0AWhich%20model%3A%0A")  # noqa: S606
+        return True
+
     def reveal(self, folder: str) -> bool:
         if sys.platform == "win32":
             subprocess.Popen([guard.explorer(), os.path.normpath(folder)])

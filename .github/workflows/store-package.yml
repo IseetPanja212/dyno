@@ -1,0 +1,69 @@
+name: Store package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["store/**", ".github/workflows/store-package.yml"]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the app as a folder, which opens faster than one big file
+        working-directory: desktop
+        run: |
+          pip install --require-hashes -r requirements-build.txt
+          pyinstaller --noconfirm --onedir --windowed --name "Dyno" --icon assets\icon.ico --paths .. --add-data "ui;ui" --add-data "sample-run.json;." app.py
+      - name: Pack it for the Store
+        run: |
+          python store/make_msix.py --app desktop/dist/Dyno --out msix --version "1.0.${{ github.run_number }}.0"
+          $kit = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
+          $bin = $kit.DirectoryName
+          & "$bin\makepri.exe" createconfig /cf priconfig.xml /dq en-us /o; if ($LASTEXITCODE) { exit 1 }
+          & "$bin\makepri.exe" new /pr msix /cf priconfig.xml /of msix\resources.pri /mn msix\AppxManifest.xml /o; if ($LASTEXITCODE) { exit 1 }
+          & "$bin\makeappx.exe" pack /d msix /p Dyno.msix /o; if ($LASTEXITCODE) { exit 1 }
+          "BIN=$bin" >> $env:GITHUB_ENV
+      - name: Install a test copy the way the Store would, then use it
+        env:
+          LAUNCH_LIMIT: 45
+        run: |
+          # The test copy gets a throwaway certificate. The one for the Store stays unsigned, because Microsoft signs it.
+          $publisher = (Get-Content store/identity.json | ConvertFrom-Json).publisher
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          Export-Certificate $cert -FilePath test.cer | Out-Null
+          Import-Certificate test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Copy-Item Dyno.msix test.msix
+          & "$env:BIN\signtool.exe" sign /fd SHA256 /sha1 $cert.Thumbprint test.msix; if ($LASTEXITCODE) { exit 1 }
+          Add-AppxPackage test.msix -ErrorAction Stop
+          $name = (Get-Content store/identity.json | ConvertFrom-Json).name
+          $p = Get-AppxPackage $name
+          Write-Host "Installed $($p.PackageFullName), signature $($p.SignatureKind)"
+          foreach ($mode in "--self-test", "--smoke-test") {
+            $log = "$env:RUNNER_TEMP\store$mode.txt"
+            $start = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+            Set-Content "$env:RUNNER_TEMP\run.cmd" "@echo off`r`nset DYNO_LOG=$log`r`nset LAUNCH_LIMIT=45`r`nset LAUNCHED_AT=$start`r`n`"$($p.InstallLocation)\Dyno.exe`" $mode`r`necho exit %errorlevel%>> `"$log`""
+            Invoke-CommandInDesktopPackage -PackageFamilyName $p.PackageFamilyName -AppId App -Command "cmd.exe" -Args "/c `"$env:RUNNER_TEMP\run.cmd`""
+            for ($i = 0; $i -lt 120; $i++) { Start-Sleep 1; if ((Test-Path $log) -and (Select-String -Quiet "^exit " $log)) { break } }
+            Get-Content $log
+            if (-not (Select-String -Quiet "^exit 0" $log)) { Write-Host "$mode failed inside the package"; exit 1 }
+          }
+          # and once more the way a person opens it, from Start
+          Start-Process "shell:AppsFolder\$($p.PackageFamilyName)!App"
+          Start-Sleep 12
+          $w = Get-Process Dyno -ErrorAction SilentlyContinue | Where-Object MainWindowTitle
+          if (-not $w) { Write-Host "No window opened from Start"; exit 1 }
+          Write-Host "Opened from Start: '$($w[0].MainWindowTitle)' running from $($w[0].Path)"
+          Get-Process Dyno | Stop-Process -Force
+          Remove-AppxPackage $p.PackageFullName
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dyno-for-the-Store
+          path: Dyno.msix
+          retention-days: 30
