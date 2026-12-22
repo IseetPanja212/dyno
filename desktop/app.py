@@ -139,7 +139,9 @@ def smoke_test() -> int:
         except Exception as e:  # noqa: BLE001
             log(f"smoke: {e}")
         finally:
-            window.destroy()
+            # exit straight away with the result; closing the WebView2 window can keep the process alive
+            log(f"smoke: done, exit {result['code']}")
+            os._exit(result["code"])
 
     api.window = webview.create_window("Dyno", url=str(UI), js_api=api, width=1320, height=860)
     log("smoke: window created")
