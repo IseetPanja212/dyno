@@ -18,6 +18,7 @@ const mock = (() => {
   return {
     async get_state() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 }, runs: [{ folder: 'x', started: '2026-12-18 22:05', mode: 'Full', engines: ['LM Studio', 'Ollama'] }], mode: 'quick', bench: benches.slice(0, n()).map(([name, url, model]) => ({ name, url, model })), limit: 4, headroom: 'https://iseetpanja212.github.io/model-fit-planner/' }; },
     async detect() { return engines; },
+    async scan() { return { engines, gpu: { name: 'RTX 5070 Ti Laptop GPU', total_gb: 12 } }; },
     async remember() { return true; },
     async start(t) { const d = await load(); let step = 0; const per = 20, total = per * t.length; timer = setInterval(() => { step++; const e = Math.min(t.length - 1, Math.floor(step / per)); dyno.progress(step, total, `${t[e].name}: run ${step % per} of ${per}`, e, 30 + Math.random() * 12); dyno.vram(4 + Math.random() * 1.6); if (step >= total) { clearInterval(timer); dyno.finished(d[t.length]); } }, 80); return { ok: true }; },
     async stop() { clearInterval(timer); dyno.failed('Test stopped. Nothing was saved.'); return true; },
@@ -25,7 +26,10 @@ const mock = (() => {
     async open_report() { return true; }, async reveal() { return true; }, async open_headroom() { return true; },
   };
 })();
-const api = () => (window.pywebview && window.pywebview.api) || mock;
+// Inside the app (WebView2) this waits for Python. The stand-in is only for looking at the page in an ordinary browser.
+const inApp = !!(window.chrome && window.chrome.webview);
+const bridge = () => !!(window.pywebview && window.pywebview.api && window.pywebview.api.get_state);
+const api = () => (inApp || bridge() ? window.pywebview.api : mock);
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 4000); }
 
 // ---------- engines and the bench (up to four models)
@@ -221,12 +225,22 @@ async function loadRuns(list) {
 async function start() {
   if (start.done) return; start.done = true;
   const st = await api().get_state();
-  S.engines = st.engines; S.gpu = st.gpu; S.mode = st.mode || 'quick'; S.limit = st.limit || 4; S.headroom = st.headroom;
-  S.bench = Array.isArray(st.bench) ? st.bench : [];
-  if (!S.bench.length) S.bench = S.engines.filter((e) => e.up && e.models.length).slice(0, S.limit).map((e) => ({ name: e.name, url: e.url, model: e.models[0] }));
+  S.mode = st.mode || 'quick'; S.limit = st.limit || 4; S.headroom = st.headroom;
   document.querySelectorAll('#mode b').forEach((x) => x.classList.toggle('on', x.dataset.m === S.mode));
-  $('gpu').innerHTML = st.gpu ? `<b>${esc(st.gpu.name)}</b>${st.gpu.total_gb} GB graphics memory` : '<b>No NVIDIA graphics card found</b>Speed tests still work. Memory use is shown for NVIDIA cards.';
   renderEngines(); fuel(null); idle(); loadRuns(st.runs); chart([]); panel(null);
+  $('eng-hint').textContent = 'Looking for engines...'; $('gpu').innerHTML = '<b>Checking your graphics card</b>'; $('fuel-t').textContent = '';
+  // looking for engines and the graphics card can take a few seconds, so the window doesn't wait for it
+  api().scan().then((r) => {
+    S.engines = r.engines; S.gpu = r.gpu;
+    S.bench = Array.isArray(st.bench) ? st.bench : [];
+    if (!S.bench.length) S.bench = S.engines.filter((e) => e.up && e.models.length).slice(0, S.limit).map((e) => ({ name: e.name, url: e.url, model: e.models[0] }));
+    $('gpu').innerHTML = S.gpu ? `<b>${esc(S.gpu.name)}</b>${S.gpu.total_gb} GB graphics memory` : '<b>No NVIDIA graphics card found</b>Speed tests still work. Memory use is shown for NVIDIA cards.';
+    renderEngines(); if (!S.view) { fuel(null); idle(); }
+  }).catch((e) => { $('eng-hint').textContent = `Couldn't look for engines: ${e.message || e}. Press Look again.`; });
   if (new URLSearchParams(location.search).has('sample')) $('sample').click();
 }
-if (window.pywebview) start(); else { addEventListener('pywebviewready', start); setTimeout(() => { if (!window.pywebview) start(); }, 400); }
+// Start once Python's side is really there, however long that takes, and try again if the first call fails
+(function boot() {
+  if (inApp && !bridge()) { setTimeout(boot, 50); return; }
+  start().then(() => { window.appReady = true; }).catch((e) => { console.error(e); start.done = false; setTimeout(boot, 500); });
+})();

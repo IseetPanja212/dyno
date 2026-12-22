@@ -24,10 +24,12 @@ def log(msg: str) -> None:
             f.write(msg + "\n")
     print(msg)
 
+LAUNCH_LIMIT = 15  # seconds from double-click to usable, on a slow build server
+
 
 class Api:
     def __init__(self):
-        self.window = None
+        self._window = None  # the underscore matters: pywebview walks every public attribute at launch, and walking a window freezes it
         self._stop = threading.Event()
         self._busy = False
         self._gpu = None
@@ -38,14 +40,18 @@ class Api:
         return self._gpu.get("total_gb")
 
     def _js(self, fn: str, *args) -> None:
-        if self.window:
-            self.window.evaluate_js(f"dyno.{fn}(" + ",".join(json.dumps(a) for a in args) + ")")
+        if self._window:
+            self._window.evaluate_js(f"dyno.{fn}(" + ",".join(json.dumps(a) for a in args) + ")")
 
     def get_state(self) -> dict:
+        """Only what's quick to read, so the window is usable straight away. scan() does the slow looking."""
         s = core.settings()
+        return {"runs": core.past_runs(), "mode": s.get("mode", "quick"), "bench": s.get("bench", []),
+                "limit": core.MAX_BENCH, "headroom": core.HEADROOM}
+
+    def scan(self) -> dict:
         self._gpu = core.gpu_info() or {}
-        return {"engines": core.detect(), "gpu": self._gpu or None, "runs": core.past_runs(), "mode": s.get("mode", "quick"),
-                "bench": s.get("bench", []), "limit": core.MAX_BENCH, "headroom": core.HEADROOM}
+        return {"engines": core.detect(), "gpu": self._gpu or None}
 
     def detect(self) -> list:
         return core.detect()
@@ -123,7 +129,7 @@ class Api:
 def self_test() -> int:
     api = Api()
     v = api.open_sample()
-    st = api.get_state()
+    st = dict(api.get_state(), **api.scan())
     ok = len(v["engines"]) == 2 and v["engines"][0]["gen_tps"] > 0 and "engines" in st
     log(f"Dyno self-test: sample engines={len(v['engines'])} engines checked={len(st['engines'])} gpu={st['gpu']}")
     return 0 if ok else 1
@@ -134,13 +140,22 @@ def smoke_test() -> int:
     import webview
     result = {"code": 1}
     api = Api()
-    log("smoke: starting")
+    # the build passes the moment it started the .exe, so unpacking counts too
+    began = float(os.environ.get("LAUNCHED_AT") or time.time() * 1000) / 1000
+    log(f"smoke: starting, {time.time() - began:.1f} seconds after launch")
 
     def run(window):
         try:
             log("smoke: window thread running")
-            log(f"smoke: page loaded={window.events.loaded.wait(30)}")
-            time.sleep(2)
+            ready = False
+            while not ready and time.time() - began < 60:
+                ready = window.evaluate_js("window.appReady === true")
+                time.sleep(0.05)
+            took = time.time() - began
+            log(f"smoke: ready to use {took:.1f} seconds after launch (limit {LAUNCH_LIMIT})")
+            if not ready or took > LAUNCH_LIMIT:
+                log("smoke: too slow to launch")
+                return
             window.evaluate_js("document.getElementById('sample').click()")
             for _ in range(40):
                 time.sleep(0.5)
@@ -156,11 +171,11 @@ def smoke_test() -> int:
             log(f"smoke: done, exit {result['code']}")
             os._exit(result["code"])
 
-    api.window = webview.create_window("Dyno", url=str(UI), js_api=api, width=1320, height=860)
+    api._window = webview.create_window("Dyno", url=str(UI), js_api=api, width=1320, height=860)
     log("smoke: window created")
     threading.Timer(90, lambda: (log("smoke: gave up after 90 seconds"), os._exit(3))).start()
     import tempfile
-    webview.start(run, api.window, gui="edgechromium" if sys.platform == "win32" else None, private_mode=True, storage_path=tempfile.mkdtemp())
+    webview.start(run, api._window, gui="edgechromium" if sys.platform == "win32" else None, private_mode=True, storage_path=tempfile.mkdtemp())
     return result["code"]
 
 
@@ -171,7 +186,7 @@ def main() -> int:
         return smoke_test()
     import webview
     api = Api()
-    api.window = webview.create_window("Dyno", url=str(UI), js_api=api, width=1340, height=880, min_size=(1100, 700), background_color="#0a0b0d")
+    api._window = webview.create_window("Dyno", url=str(UI), js_api=api, width=1340, height=880, min_size=(1100, 700), background_color="#0a0b0d")
     webview.start(gui="edgechromium" if sys.platform == "win32" else None, debug=bool(os.environ.get("DYNO_DEBUG")))
     return 0
 

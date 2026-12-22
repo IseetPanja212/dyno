@@ -50,9 +50,10 @@ jobs:
           DYNO_LOG: ${{ runner.temp }}\smoke-test.txt
           DYNO_OUT: ${{ runner.temp }}\runs
         run: |
-          # WebView2 sometimes stalls on build servers, so try up to three times
-          for ($try = 1; $try -le 3; $try++) {
+          # One try only: a slow or stuck launch here is a slow or stuck launch for people too
+          for ($try = 1; $try -le 1; $try++) {
             Remove-Item $env:DYNO_LOG -ErrorAction SilentlyContinue
+            $env:LAUNCHED_AT = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
             $p = Start-Process -FilePath ".\dist\Dyno.exe" -ArgumentList "--smoke-test" -PassThru
             $null = $p.Handle
             $done = $p.WaitForExit(75000)
@@ -64,7 +65,7 @@ jobs:
             Get-Process Dyno, msedgewebview2 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
             Start-Sleep -Seconds 3
           }
-          Write-Host "The window test failed three times"
+          Write-Host "The window was slow, stuck or wrong. See the log above."
           exit 1
       - name: Publish the download
         uses: softprops/action-gh-release@v2

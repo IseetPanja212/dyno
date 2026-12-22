@@ -43,7 +43,8 @@ class Desktop(unittest.TestCase):
 
     def test_sample_and_state(self):
         st = app.Api().get_state()
-        self.assertIn("engines", st)
+        self.assertNotIn("engines", st, "looking for engines is slow, so the window must not wait for it")
+        self.assertEqual(len(app.Api().scan()["engines"]), 4)
         self.assertEqual(len(app.Api().open_sample()["engines"]), 2)
 
     def test_stop(self):
@@ -126,3 +127,16 @@ class Meaning(unittest.TestCase):
         demo = json.loads((HERE / "ui" / "demo.json").read_text(encoding="utf-8"))
         self.assertEqual(demo["2"]["explain"], core.sample_run(12)["explain"])
         self.assertEqual([len(demo[k]["engines"]) for k in "1234"], [1, 2, 3, 4])
+
+
+class Launch(unittest.TestCase):
+    def test_nothing_public_for_the_window_library_to_walk(self):
+        """pywebview scans public attributes when the window opens. A window object there froze every launch."""
+        api = app.Api()
+        api._window = object()
+        import inspect
+        for name in dir(api):
+            if name.startswith("_"):
+                continue
+            v = getattr(api, name)
+            self.assertTrue(inspect.ismethod(v) or type(v).__module__ == "builtins", f"{name} would be scanned at launch")

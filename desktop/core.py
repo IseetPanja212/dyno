@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -50,10 +51,24 @@ def save_settings(s: dict) -> None:
     (data_dir() / "settings.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
 
 
+def listening(url: str, wait: float = 0.4) -> bool:
+    """Whether anything answers at a local address. Windows can take seconds to say no, so don't wait for it."""
+    port = int(re.search(r":(\d+)", url.split("//", 1)[1])[1])
+    for host in ("127.0.0.1", "::1"):
+        try:
+            socket.create_connection((host, port), wait).close()
+            return True
+        except OSError:
+            continue
+    return False
+
+
 def detect() -> list[dict]:
     def look(item):
         name, url = item
         try:
+            if not listening(url):
+                raise OSError("nothing there")
             return {"name": name, "url": url, "up": True, "models": client.list_models(url)}
         except (OSError, ValueError):
             return {"name": name, "url": url, "up": False, "models": []}
