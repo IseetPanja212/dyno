@@ -306,14 +306,14 @@ def smoke_test() -> int:
                 log("smoke: the welcome should show on the first launch and never again")
                 return
             if welcome:  # the opening plays, and skipping it leads to the welcome
-                at, began = 0, time.monotonic()
-                while time.monotonic() - began < 15:
+                at, rolled = 0, time.monotonic()
+                while time.monotonic() - rolled < 15:
                     at = window.evaluate_js("Intro.at") or 0
                     if at > 2 or not window.evaluate_js("Intro.open"):
                         break
                     time.sleep(0.25)
                 window.evaluate_js("Intro.skip(); 1")
-                log(f"smoke: opening played to {at:.1f} in {time.monotonic() - began:.1f} seconds, then the welcome showed: {window.evaluate_js('Tour.open')}")
+                log(f"smoke: opening played to {at:.1f} in {time.monotonic() - rolled:.1f} seconds, then the welcome showed: {window.evaluate_js('Tour.open')}")
                 if at <= 2 or not window.evaluate_js("Tour.open"):
                     return
             window.evaluate_js("Tour.end(); 1")
