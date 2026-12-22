@@ -2,13 +2,14 @@ name: Windows app
 on:
   push:
     branches: [main]
-    paths: ["showdown/**", "app.py", ".github/workflows/windows-app.yml"]
+    paths: ["showdown/**", "desktop/**", ".github/workflows/windows-app.yml"]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,19 +17,45 @@ jobs:
           python-version: "3.12"
       - name: Tests on Windows
         run: |
-          pip install pyinstaller openpyxl psutil
+          pip install pyinstaller pywebview openpyxl psutil
           python -m unittest discover -s tests -v
-      - name: Build
-        run: pyinstaller --onefile --console --name "Dyno" app.py
-      - name: Try it on Windows (no engines here, so it should explain how to start one)
-        env:
-          NO_PAUSE: "1"
-          NO_OPEN: "1"
+          cd desktop
+          python -m unittest discover -s tests -v
+      - name: Build the app
+        working-directory: desktop
         run: |
-          $out = & ".\dist\Dyno.exe" | Out-String
-          Write-Output $out
-          if ($out -notmatch "None found") { exit 1 }
-          exit 0
+          pyinstaller --noconfirm --onefile --windowed --name "Dyno" --icon assets\icon.ico `
+            --paths .. --add-data "ui;ui" --add-data "sample-run.json;." app.py
+      - name: Check the engine with the sample run
+        working-directory: desktop
+        env:
+          DYNO_LOG: ${{ runner.temp }}\self-test.txt
+          DYNO_OUT: ${{ runner.temp }}\runs
+        run: |
+          $p = Start-Process -FilePath ".\dist\Dyno.exe" -ArgumentList "--self-test" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(120000)) { Write-Host "Self-test timed out"; Stop-Process -Id $p.Id -Force; exit 1 }
+          Get-Content $env:DYNO_LOG
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Make sure WebView2 is installed (Windows 10 and 11 have it; build servers may not)
+        run: |
+          $k = "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+          if (Test-Path $k) { Write-Host "WebView2 $((Get-ItemProperty $k).pv) already installed" } else {
+            Invoke-WebRequest "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile "$env:RUNNER_TEMP\wv2.exe"
+            $i = Start-Process "$env:RUNNER_TEMP\wv2.exe" -ArgumentList "/silent /install" -PassThru; $null = $i.Handle; $i.WaitForExit(300000) | Out-Null
+          }
+      - name: Open the real window and load the sample
+        working-directory: desktop
+        env:
+          DYNO_LOG: ${{ runner.temp }}\smoke-test.txt
+          DYNO_OUT: ${{ runner.temp }}\runs
+        run: |
+          $p = Start-Process -FilePath ".\dist\Dyno.exe" -ArgumentList "--smoke-test" -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(150000)) { Write-Host "Window test timed out"; Stop-Process -Id $p.Id -Force; exit 1 }
+          Start-Sleep -Seconds 2
+          if (Test-Path $env:DYNO_LOG) { Get-Content $env:DYNO_LOG }
+          if ($p.ExitCode -ne 0) { Write-Host "Window test exit code $($p.ExitCode)"; exit 1 }
       - name: Publish the download
         uses: softprops/action-gh-release@v2
         with:
@@ -36,7 +63,7 @@ jobs:
           name: Windows app
           body: |
             **Dyno for Windows.** No install and no Python needed.
-            Start LM Studio's server (and Ollama or Magnitude if you want to compare them) with the same model loaded in each, then double-click `Dyno.exe`. It finds them, asks two quick questions, runs the tests and opens the report in your browser. Results are saved in a "Dyno results" folder next to the app.
+            Start LM Studio's server (and Ollama, llama.cpp or Magnitude if you want to compare) with the same model loaded in each, then open `Dyno.exe`. Pick the engines, choose Quick or Full and press Start. The dials follow each reply live, and the finished run is saved in Documents\Dyno with a full report. Click "See a sample result" to see it work first.
             Windows may warn about an unrecognized app the first time. Click "More info", then "Run anyway". The app is built from this repository's code by GitHub Actions.
-          files: dist/Dyno.exe
+          files: desktop/dist/Dyno.exe
           make_latest: true

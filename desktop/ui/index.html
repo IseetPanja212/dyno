@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dyno</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+<nav class="side">
+  <div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="none" stroke="#f1ede3" stroke-width="2.5" stroke-dasharray="70 30" transform="rotate(130 20 22)"/><path d="M20 22l9-8" stroke="#ff3b30" stroke-width="3" stroke-linecap="round"/></svg>Dyno</div>
+  <div class="grp row">Engines<button class="link" id="rescan">Look again</button></div>
+  <div id="engines"></div>
+  <p class="hint" id="eng-hint"></p>
+  <div class="grp">Past runs</div>
+  <div id="runs"></div>
+  <div class="foot" id="gpu"></div>
+</nav>
+<main class="main">
+  <div class="top">
+    <div class="tt"><h1 id="title">Ready to test</h1><p id="sub">Pick the engines on the left, load the same model in each, then press Start.</p></div>
+    <div class="seg" id="mode" role="group" aria-label="Test length"><b data-m="quick" class="on" tabindex="0">Quick<small>about 3 min each</small></b><b data-m="full" tabindex="0">Full<small>about 10 min each</small></b></div>
+    <button class="start" id="start" aria-label="Start test">START<br>TEST</button>
+  </div>
+  <div class="status" id="status" hidden><span id="st-text"></span><div class="track"><span id="st-bar"></span></div><button class="link" id="stop">Stop</button></div>
+  <div class="dash">
+    <div class="gauges" id="gauges"></div>
+    <div class="cl">
+      <div class="box"><h3>Graphics memory</h3><div class="fuel" id="fuel"></div><div><span>E</span><span id="fuel-t">Waiting</span><span>F</span></div></div>
+      <div class="box"><h3>Answers right</h3><div id="answers" class="vs">Shows after a test</div></div>
+      <div class="box"><h3>First word</h3><div id="first" class="vs">Shows after a test</div></div>
+    </div>
+  </div>
+  <section class="chart">
+    <header><h2>Speed by prompt length</h2><span>tokens per second</span><div class="key" id="key"></div>
+      <div class="acts" id="acts" hidden><button class="btn" id="report">Open full report</button><button class="btn" id="folder">Show folder</button></div></header>
+    <svg id="ch" viewBox="0 0 900 210" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="empty" id="ch-empty"><p>Nothing on the chart yet.</p><button class="link" id="sample">See a sample result</button></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

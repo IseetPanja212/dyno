@@ -1,3 +1,7 @@
-__pycache__/
-showdown-results/
 *.egg-info/
+*.pyc
+*.spec
+__pycache__/
+desktop/build/
+desktop/dist/
+showdown-results/

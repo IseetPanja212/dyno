@@ -1,0 +1,569 @@
+{
+ "started": "2026-12-21 19:42",
+ "results": [
+  {
+   "name": "LM Studio",
+   "url": "",
+   "model": "qwen3-14b-instruct",
+   "errors": [],
+   "speed": {
+    "short": {
+     "runs": [
+      {
+       "gen_tps": 41.8,
+       "ttft": 0.38,
+       "prompt_tps": null,
+       "tokens": 256,
+       "prompt_tokens": null,
+       "counted": false,
+       "total": 7.0
+      }
+     ],
+     "gen_tps": 41.8,
+     "ttft": 0.38,
+     "prompt_tps": null,
+     "gen_tps_spread": null
+    },
+    "medium": {
+     "runs": [
+      {
+       "gen_tps": 41.2,
+       "ttft": 0.51,
+       "prompt_tps": null,
+       "tokens": 256,
+       "prompt_tokens": null,
+       "counted": false,
+       "total": 7.0
+      }
+     ],
+     "gen_tps": 41.2,
+     "ttft": 0.51,
+     "prompt_tps": null,
+     "gen_tps_spread": null
+    },
+    "long": {
+     "runs": [
+      {
+       "gen_tps": 39.9,
+       "ttft": 0.72,
+       "prompt_tps": null,
+       "tokens": 256,
+       "prompt_tokens": null,
+       "counted": false,
+       "total": 7.0
+      }
+     ],
+     "gen_tps": 39.9,
+     "ttft": 0.72,
+     "prompt_tps": null,
+     "gen_tps_spread": null
+    }
+   },
+   "quality": [
+    {
+     "id": "q0",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q1",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q2",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q3",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q4",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q5",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q6",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q7",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q8",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q9",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q10",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q11",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q12",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q13",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q14",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q15",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q16",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q17",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q18",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q19",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q20",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q21",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q22",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q23",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q24",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    }
+   ],
+   "cold_start_s": 3.1,
+   "memory": {
+    "gpu_peak_mib": 5734,
+    "ram_peak_gb": 14.2
+   }
+  },
+  {
+   "name": "Ollama",
+   "url": "",
+   "model": "qwen3:14b",
+   "errors": [],
+   "speed": {
+    "short": {
+     "runs": [
+      {
+       "gen_tps": 36.2,
+       "ttft": 0.52,
+       "prompt_tps": null,
+       "tokens": 256,
+       "prompt_tokens": null,
+       "counted": false,
+       "total": 7.0
+      }
+     ],
+     "gen_tps": 36.2,
+     "ttft": 0.52,
+     "prompt_tps": null,
+     "gen_tps_spread": null
+    },
+    "medium": {
+     "runs": [
+      {
+       "gen_tps": 35.7,
+       "ttft": 0.7,
+       "prompt_tps": null,
+       "tokens": 256,
+       "prompt_tokens": null,
+       "counted": false,
+       "total": 7.0
+      }
+     ],
+     "gen_tps": 35.7,
+     "ttft": 0.7,
+     "prompt_tps": null,
+     "gen_tps_spread": null
+    },
+    "long": {
+     "runs": [
+      {
+       "gen_tps": 34.6,
+       "ttft": 0.99,
+       "prompt_tps": null,
+       "tokens": 256,
+       "prompt_tokens": null,
+       "counted": false,
+       "total": 7.0
+      }
+     ],
+     "gen_tps": 34.6,
+     "ttft": 0.99,
+     "prompt_tps": null,
+     "gen_tps_spread": null
+    }
+   },
+   "quality": [
+    {
+     "id": "q0",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q1",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q2",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q3",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q4",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q5",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q6",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q7",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q8",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q9",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q10",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q11",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q12",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q13",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q14",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q15",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q16",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q17",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q18",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q19",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q20",
+     "category": "math",
+     "passed": true,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q21",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q22",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q23",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    },
+    {
+     "id": "q24",
+     "category": "math",
+     "passed": false,
+     "answer": "",
+     "seconds": 1.0,
+     "error": ""
+    }
+   ],
+   "cold_start_s": 3.1,
+   "memory": {
+    "gpu_peak_mib": 5734,
+    "ram_peak_gb": 14.2
+   }
+  }
+ ],
+ "summary": [
+  {
+   "label": "LM Studio \u00b7 qwen3-14b-instruct",
+   "engine": "LM Studio",
+   "model": "qwen3-14b-instruct",
+   "gen_tps": 41.2,
+   "ttft_short": 0.38,
+   "gpu_peak_mib": 5734,
+   "quality_pct": 84.0,
+   "errors": 0
+  },
+  {
+   "label": "Ollama \u00b7 qwen3:14b",
+   "engine": "Ollama",
+   "model": "qwen3:14b",
+   "gen_tps": 35.7,
+   "ttft_short": 0.52,
+   "gpu_peak_mib": 5734,
+   "quality_pct": 84.0,
+   "errors": 0
+  }
+ ],
+ "settings": {
+  "runs": 3,
+  "sizes": [
+   "short",
+   "medium",
+   "long"
+  ],
+  "quality": true
+ },
+ "sample": true
+}
