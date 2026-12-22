@@ -50,8 +50,12 @@ jobs:
           DYNO_LOG: ${{ runner.temp }}\smoke-test.txt
           DYNO_OUT: ${{ runner.temp }}\runs
         run: |
-          # Two launches, and both must pass: the first on a fresh PC, the second like every one after it
-          for ($try = 1; $try -le 2; $try++) {
+          # 1: a brand-new server where Windows' browser engine has never run, so it gets longer
+          # 2: an everyday launch
+          # 3: the app's first launch on a PC that already uses the browser engine
+          for ($try = 1; $try -le 3; $try++) {
+            $env:LAUNCH_LIMIT = @(0, 45, 6, 10)[$try]
+            if ($try -eq 3) { Remove-Item "$env:LOCALAPPDATA\Dyno\window" -Recurse -Force -ErrorAction SilentlyContinue }
             Remove-Item $env:DYNO_LOG -ErrorAction SilentlyContinue
             $env:LAUNCHED_AT = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
             $p = Start-Process -FilePath ".\dist\Dyno.exe" -ArgumentList "--smoke-test" -PassThru

@@ -24,7 +24,7 @@ def log(msg: str) -> None:
             f.write(msg + "\n")
     print(msg)
 
-LAUNCH_LIMIT = 15  # seconds from double-click to usable, on a slow build server
+LAUNCH_LIMIT = float(os.environ.get("LAUNCH_LIMIT") or 10)  # seconds from double-click to usable
 
 
 def start_window(*args) -> None:
@@ -162,7 +162,7 @@ def smoke_test() -> int:
             took = time.time() - began
             t = window.evaluate_js("({page: performance.timeOrigin, parsed: performance.timing.domContentLoadedEventEnd, ready: window.appReadyAt || 0})") or {}
             log("smoke: seconds after launch: " + ", ".join(f"{k} {v / 1000 - began:.1f}" for k, v in t.items() if v))
-            log(f"smoke: ready to use {took:.1f} seconds after launch (limit {LAUNCH_LIMIT})")
+            log(f"smoke: ready to use {took:.1f} seconds after launch (limit {LAUNCH_LIMIT:g})")
             if not ready or took > LAUNCH_LIMIT:
                 log("smoke: too slow to launch")
                 return
