@@ -4,7 +4,7 @@
 
 Dyno predicts how a local AI model will run on your computer before you download it, tests how fast it really runs, and learns from each test so the next prediction is closer.
 
-**[Try a prediction in your browser](https://iseetpanja212.github.io/dyno/)** or **[download the Windows app](https://github.com/IseetPanja212/dyno/releases/latest/download/Dyno.exe)**.
+**[Try a prediction in your browser](https://iseetpanja212.github.io/dyno/)** or **[get the Windows app from the Microsoft Store](https://apps.microsoft.com/detail/9N5XXKQ1FF55)**.
 
 The test is a fair, repeatable benchmark. It sends the same prompts to LM Studio, Ollama, Magnitude or a llama.cpp server, and measures:
 
@@ -50,7 +50,7 @@ Dyno only goes online when you check a Hugging Face link. Nothing about you or y
 
 ![Dyno for Windows: two speed dials for LM Studio and Ollama, memory and answer counters, and a chart of speed by prompt length](docs/desktop-app.png)
 
-[Download Dyno.exe](https://github.com/IseetPanja212/dyno/releases/latest/download/Dyno.exe). Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, put up to four models on the bench (different engines, or different models in one engine), pick Quick or Full and press Start. Each one gets a dial that follows its replies live, and the dials rearrange to fit: one large, two side by side, three as two over one, four as a grid. Graphics memory shows as a fuel gauge. Every run is saved in Documents\Dyno with a full report you can open again later.
+**[Get Dyno from the Microsoft Store](https://apps.microsoft.com/detail/9N5XXKQ1FF55)**. It's free, and it's called Dyno Bench there. Start LM Studio's server, and Ollama, llama.cpp or Magnitude if you want to compare, with the same model loaded in each. Open the app, put up to four models on the bench (different engines, or different models in one engine), pick Quick or Full and press Start. Each one gets a dial that follows its replies live, and the dials rearrange to fit: one large, two side by side, three as two over one, four as a grid. Graphics memory shows as a fuel gauge. Every run is saved in Documents\Dyno with a full report you can open again later.
 
 The first time you open it, a one-minute tour walks you through a sample result and a prediction for your computer. It shows once, and "Take the one-minute tour" in the sidebar brings it back.
 
