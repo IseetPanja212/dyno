@@ -12,3 +12,5 @@
 .open-again{position:absolute;right:24px;bottom:16px;min-height:44px;padding:0 10px;background:none;border:0;color:var(--os);font:600 14px Pub,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:820px){.open-in{grid-template-columns:minmax(0,1fr);padding:28px 20px 56px}.open p{font-size:17px}#opening{margin:0 -8px}}
 .open{background:radial-gradient(circle at 70% 50%,#1d2025,#0a0b0d 62%);color:#f1ede3;--of:Bar;--os:#b6bac1;--ol:rgba(255,255,255,.3);--ob:#e5261b;--ot:#fff}
+:root{--wb:#0f1114;--wl:rgba(255,255,255,.14);--wi:#c9ccd2;--wg:#e5261b;--wt:#fff}
+.maths{padding-top:36px;padding-bottom:28px}.maths h2{margin:0 0 10px;font:700 28px/1.15 Bar}.maths p{max-width:74ch;margin:0 0 12px;font-size:16px;line-height:1.6}
