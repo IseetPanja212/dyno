@@ -25,7 +25,8 @@ class Window(unittest.TestCase):
 
     def test_page_rules(self):
         html = (Path(guard.__file__).parent / "ui" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("default-src 'none'; script-src 'self'", html)
+        # pywebview joins the page to Python with new Function() and eval(). Without 'unsafe-eval' every button goes dead.
+        self.assertIn("default-src 'none'; script-src 'self' 'unsafe-eval';", html)
 
 
 if __name__ == "__main__":
